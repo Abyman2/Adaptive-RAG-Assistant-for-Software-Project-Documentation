@@ -80,8 +80,9 @@ def main():
 
     v1 = validate_dataset(Path("evaluation/dev_v2.json"), chunks)
     v2 = validate_dataset(Path("evaluation/held_out_v2.json"), chunks)
+    v3 = validate_dataset(Path("evaluation/train_bandit.json"), chunks)
 
-    if v1 and v2:
+    if v1 and v2 and v3:
         print("\n*** ALL GOLD EVIDENCE LABELS STRICTLY VALIDATED (SECTION + CHUNK ID + SNIPPET) ***")
     else:
         raise ValueError("Gold label validation failed!")

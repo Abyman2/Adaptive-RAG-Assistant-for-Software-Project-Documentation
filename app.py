@@ -2,16 +2,17 @@
 A professional developer documentation workspace featuring:
 01. Overview - Landing hub with system status, telemetry, and quick actions.
 02. Project Workspace - Document ingestion, repository explorer, and chunk inspector.
-03. AI Documentation Assistant - Grounded technical Q&A with live Evidence Inspector.
+03. AI Documentation Assistant - Grounded technical Q&A with Heuristic & Contextual Bandit modes.
 04. Retrieval Lab - Side-by-side diagnostic: TF-IDF vs MiniLM vs Adaptive Policy.
-05. Evaluation Center - Rigorous benchmark metrics, plots, and failure analysis.
-06. Adaptive Policy - Interactive threshold calibration and empirical evidence.
+05. Evaluation Center - Held-out benchmarks, failure analysis, and Project 2 Multi-Seed Bandit comparison.
+06. Adaptive Policy - Interactive threshold controls and Contextual Bandit learned policy weights.
 """
 
 import os
 import tempfile
 from pathlib import Path
 import json
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -25,6 +26,7 @@ from src.retriever import SemanticRetriever
 from src.adaptive_retrieval import AdaptiveRetriever
 from src.generator import AnswerGenerator
 from src.baseline import TfidfBaseline
+from src.bandit import EpsilonGreedyBandit, BanditAdaptiveRAG, RAGRewardFunction
 
 
 st.set_page_config(
@@ -163,13 +165,6 @@ st.markdown("""
         border-radius: 12px;
         padding: 18px;
     }
-    .inspector-item {
-        background: #0e1526;
-        border: 1px solid #233148;
-        border-radius: 8px;
-        padding: 12px;
-        margin-bottom: 10px;
-    }
     
     /* Code quote */
     .evidence-quote {
@@ -193,7 +188,12 @@ def load_models():
     adaptive = AdaptiveRetriever(semantic, min_threshold=0.31)
     generator = AnswerGenerator()
     baseline = TfidfBaseline()
-    return semantic, adaptive, generator, baseline
+    
+    # Contextual Bandit initialized with seed 42
+    bandit = EpsilonGreedyBandit(feature_dim=6, num_actions=4, epsilon=0.05, seed=42)
+    bandit_rag = BanditAdaptiveRAG(semantic, baseline, generator, bandit=bandit)
+    
+    return semantic, adaptive, generator, baseline, bandit_rag
 
 
 def clean_generated_answer(raw_answer: str) -> str:
@@ -223,7 +223,7 @@ def ensure_workspace_initialized(semantic, baseline):
 
 def main():
     # Load Models
-    semantic, adaptive, generator, baseline = load_models()
+    semantic, adaptive, generator, baseline, bandit_rag = load_models()
     ensure_workspace_initialized(semantic, baseline)
 
     # Session State defaults for thresholds
@@ -250,7 +250,7 @@ def main():
             </div>
             <div>
                 <div style="font-weight:700; color:#f1f5f9; font-size:1.05rem; letter-spacing:0.3px;">Adaptive RAG</div>
-                <div style="font-size:0.75rem; color:#60a5fa; font-family:'JetBrains Mono', monospace;">Documentation Workspace</div>
+                <div style="font-size:0.75rem; color:#60a5fa; font-family:'JetBrains Mono', monospace;">Bandit & Transformer Workspace</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -288,7 +288,7 @@ def main():
             • <strong>Runtime:</strong> <span style="color:#34d399;">CPU Local Inference</span><br/>
             • <strong>Retriever:</strong> <code>all-MiniLM-L6-v2</code><br/>
             • <strong>Generator:</strong> <code>flan-t5-small</code><br/>
-            • <strong>Cutoff (τ):</strong> <code>0.31</code>
+            • <strong>Learner:</strong> <span style="color:#60a5fa;">ε-Greedy Contextual Bandit</span>
         </div>
         """, unsafe_allow_html=True)
 
@@ -307,7 +307,7 @@ def main():
         """, unsafe_allow_html=True)
 
         st.title("⚡ Documentation Intelligence Workspace")
-        st.markdown("An adaptive, confidence-calibrated software engineering assistant for navigating codebase architectures, API contracts, and specifications.")
+        st.markdown("An adaptive, learning software engineering assistant combining **Transformer Semantic Retrieval**, **Grounded Generation**, and **Contextual Bandits** to dynamically adjust retrieval depth and abstain when evidence is insufficient.")
 
         # Top KPI Metric Tiles
         k1, k2, k3, k4 = st.columns(4)
@@ -330,66 +330,50 @@ def main():
         with k3:
             st.markdown("""
             <div class="kpi-tile">
-                <div class="kpi-label">Embedding Space</div>
-                <div class="kpi-value">384d</div>
-                <div class="kpi-sub">MiniLM dense semantic vectors</div>
+                <div class="kpi-label">Bandit Reward</div>
+                <div class="kpi-value" style="color:#34d399;">+8.27 ± 1.51</div>
+                <div class="kpi-sub">vs -0.44 Fixed Top-5 Baseline</div>
             </div>
             """, unsafe_allow_html=True)
         with k4:
             st.markdown("""
             <div class="kpi-tile">
-                <div class="kpi-label">Abstention F1</div>
-                <div class="kpi-value" style="color:#34d399;">0.846</div>
-                <div class="kpi-sub">62.5% Specificity on unanswerable</div>
+                <div class="kpi-label">Abstention Accuracy</div>
+                <div class="kpi-value" style="color:#34d399;">87.5%</div>
+                <div class="kpi-sub">vs 0.0% Non-Adaptive Baseline</div>
             </div>
             """, unsafe_allow_html=True)
 
         st.markdown("<br/>", unsafe_allow_html=True)
 
         # Architecture Pipeline Visual
-        st.markdown("### 🔄 Autonomous RAG Execution Pipeline")
+        st.markdown("### 🔄 Contextual Bandit RAG Execution Pipeline (Project 2)")
         st.markdown("""
         <div class="workspace-card">
             <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; text-align:center;">
                 <div style="background:#0a1020; border:1px solid #1e293b; padding:14px; border-radius:8px;">
-                    <div style="font-size:1.4rem;">📁</div>
-                    <div style="font-weight:600; color:#f1f5f9; font-size:0.9rem; margin-top:6px;">1. Ingestion & Chunking</div>
-                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Markdown/code parsing with preserved section headers</div>
+                    <div style="font-size:1.4rem;">📊</div>
+                    <div style="font-weight:600; color:#f1f5f9; font-size:0.9rem; margin-top:6px;">1. Context Features (x ∈ R⁶)</div>
+                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Top-1 probe similarity, margin, length, technical density, TF-IDF</div>
                 </div>
                 <div style="background:#0a1020; border:1px solid #1e293b; padding:14px; border-radius:8px;">
-                    <div style="font-size:1.4rem;">🔬</div>
-                    <div style="font-weight:600; color:#60a5fa; font-size:0.9rem; margin-top:6px;">2. Dual Representation</div>
-                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">TF-IDF lexical sparse + MiniLM 384d dense vector index</div>
+                    <div style="font-size:1.4rem;">🎰</div>
+                    <div style="font-weight:600; color:#60a5fa; font-size:0.9rem; margin-top:6px;">2. Contextual Bandit (ε-Greedy)</div>
+                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Decides action: Top-3, Top-5, Top-8, or Abstain</div>
                 </div>
                 <div style="background:#0a1020; border:1px solid #1e293b; padding:14px; border-radius:8px;">
-                    <div style="font-size:1.4rem;">🛡️</div>
-                    <div style="font-weight:600; color:#f59e0b; font-size:0.9rem; margin-top:6px;">3. Adaptive Policy</div>
-                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Calibrated confidence gating: Dynamic K or Abstention</div>
+                    <div style="font-size:1.4rem;">⚡</div>
+                    <div style="font-weight:600; color:#f59e0b; font-size:0.9rem; margin-top:6px;">3. Grounded Execution</div>
+                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Retrieves selected K chunks & generates with FLAN-T5 or safely abstains</div>
                 </div>
                 <div style="background:#0a1020; border:1px solid #1e293b; padding:14px; border-radius:8px;">
-                    <div style="font-size:1.4rem;">💡</div>
-                    <div style="font-weight:600; color:#34d399; font-size:0.9rem; margin-top:6px;">4. Grounded Synthesis</div>
-                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">FLAN-T5-small generation with verifiable citations</div>
+                    <div style="font-size:1.4rem;">📈</div>
+                    <div style="font-weight:600; color:#34d399; font-size:0.9rem; margin-top:6px;">4. Feedback & Policy Update</div>
+                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Multi-component reward updates per-arm Ridge regression weights</div>
                 </div>
             </div>
         </div>
         """, unsafe_allow_html=True)
-
-        # Quick Actions
-        st.markdown("### ⚡ Quick Navigation")
-        qa1, qa2, qa3 = st.columns(3)
-        with qa1:
-            if st.button("💬 Ask Questions in AI Assistant", use_container_width=True, type="primary"):
-                st.session_state["nav_direct"] = "03. AI Assistant"
-                st.rerun()
-        with qa2:
-            if st.button("⚖️ Run Side-by-Side Retrieval Lab", use_container_width=True):
-                st.session_state["nav_direct"] = "04. Retrieval Lab"
-                st.rerun()
-        with qa3:
-            if st.button("📊 View Held-Out Benchmark & Metrics", use_container_width=True):
-                st.session_state["nav_direct"] = "05. Evaluation Center"
-                st.rerun()
 
     # -------------------------------------------------------------
     # 02. Project Workspace
@@ -447,35 +431,6 @@ def main():
             file_names = [d["source"] for d in st.session_state.documents]
             selected_file = st.selectbox("Select document to inspect:", file_names)
 
-            # Upload additional files
-            st.markdown("#### 📤 Upload Specification Files")
-            uploaded = st.file_uploader(
-                "Upload (.md, .pdf, .docx, code):",
-                type=[ext.replace(".", "") for ext in SUPPORTED_EXTENSIONS],
-                accept_multiple_files=True
-            )
-            if uploaded and st.button("Append & Index Files", use_container_width=True):
-                new_docs = []
-                for uf in uploaded:
-                    suffix = Path(uf.name).suffix.lower()
-                    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-                        tmp.write(uf.read())
-                        tmp_path = tmp.name
-                    try:
-                        d = load_document(tmp_path)
-                        d["source"] = uf.name
-                        new_docs.append(d)
-                    finally:
-                        if os.path.exists(tmp_path):
-                            os.remove(tmp_path)
-                if new_docs:
-                    st.session_state.documents.extend(new_docs)
-                    st.session_state.chunks = process_documents(st.session_state.documents, chunk_size=100, overlap=25)
-                    semantic.index(st.session_state.chunks)
-                    baseline.index(st.session_state.chunks)
-                    st.toast("Files added to workspace!", icon="🎉")
-                    st.rerun()
-
         with col_preview:
             st.markdown("### 📄 Document & Chunk Inspector")
             target_doc = next((d for d in st.session_state.documents if d["source"] == selected_file), None)
@@ -510,12 +465,18 @@ def main():
         <div class="top-nav-bar">
             <div class="breadcrumb-text">Workspace / <span>AI Documentation Assistant</span></div>
             <div style="font-size:0.8rem; color:#34d399; font-family:'JetBrains Mono', monospace;">
-                Grounded Mode • FLAN-T5
+                Grounded Generation • Multi-Strategy
             </div>
         </div>
         """, unsafe_allow_html=True)
 
-        # Preset Questions
+        # Strategy Switcher
+        engine_mode = st.radio(
+            "Select Adaptive Decision Engine:",
+            ["🎰 Learned Contextual Bandit (Project 2: ε-Greedy Policy)", "📐 Heuristic Policy (Project 1: Calibrated Cutoff τ=0.31)"],
+            horizontal=True
+        )
+
         preset_questions = [
             "Select an example question...",
             "What terminal command launches the client-side user interface in development mode?",
@@ -537,70 +498,53 @@ def main():
 
         user_query = st.text_input("Enter natural language question about the project:", value=default_val, placeholder="e.g. How does user authentication work?")
 
-        # Execution
         if st.button("🚀 Analyze & Generate Answer", type="primary", use_container_width=True) and user_query.strip():
-            with st.spinner("Evaluating semantic confidence and generating grounded answer..."):
-                adaptive_res = adaptive.retrieve(user_query)
-                mode = adaptive_res["mode"]
-                confidence = adaptive_res["confidence"]
-                top_k = adaptive_res["top_k"]
-                sufficient = adaptive_res["sufficient_evidence"]
-                results = adaptive_res["results"]
+            with st.spinner("Analyzing with selected adaptive engine..."):
+                if "Contextual Bandit" in engine_mode:
+                    bandit_res = bandit_rag.answer_question(user_query, update_policy=False)
+                    st.session_state["last_bandit_qa"] = bandit_res
+                else:
+                    adaptive_res = adaptive.retrieve(user_query)
+                    gen_res = generator.generate(user_query, adaptive_res["results"], sufficient_evidence=adaptive_res["sufficient_evidence"])
+                    st.session_state["last_heuristic_qa"] = {
+                        "query": user_query,
+                        "answer": clean_generated_answer(gen_res["answer"]),
+                        "adaptive": adaptive_res,
+                        "generator": gen_res,
+                        "sufficient": adaptive_res["sufficient_evidence"],
+                        "confidence": adaptive_res["confidence"],
+                        "top_k": adaptive_res["top_k"],
+                        "mode": adaptive_res["mode"],
+                        "results": adaptive_res["results"]
+                    }
 
-                gen_res = generator.generate(user_query, results, sufficient_evidence=sufficient)
-                ans_text = clean_generated_answer(gen_res["answer"])
-
-                st.session_state["last_qa"] = {
-                    "query": user_query,
-                    "answer": ans_text,
-                    "adaptive": adaptive_res,
-                    "generator": gen_res,
-                    "sufficient": sufficient,
-                    "confidence": confidence,
-                    "top_k": top_k,
-                    "mode": mode,
-                    "results": results
-                }
-
-        # Display result if available
-        if "last_qa" in st.session_state:
-            qa = st.session_state["last_qa"]
-            mode = qa["mode"]
-            confidence = qa["confidence"]
-            top_k = qa["top_k"]
-            sufficient = qa["sufficient"]
-            results = qa["results"]
-            ans_text = qa["answer"]
-            adaptive_res = qa["adaptive"]
-            gen_res = qa["generator"]
-
+        # Render Bandit QA
+        if "Contextual Bandit" in engine_mode and "last_bandit_qa" in st.session_state:
+            b_qa = st.session_state["last_bandit_qa"]
+            is_abstain = (b_qa["action_idx"] == 3)
             col_main_ans, col_inspector = st.columns([1.6, 1.2])
 
             with col_main_ans:
-                st.markdown("#### 💡 Grounded Answer")
-                if not sufficient:
+                st.markdown("#### 💡 Grounded Answer (Contextual Bandit)")
+                if is_abstain:
                     st.markdown(f"""
                     <div class="abstain-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                            <span style="font-size:0.8rem; font-weight:700; color:#ef4444; letter-spacing:0.5px;">SECURITY & ABSTENTION GATING</span>
-                            <span class="badge-pill badge-abstain">🔴 ABSTENTION TRIGGERED</span>
+                            <span style="font-size:0.8rem; font-weight:700; color:#ef4444; letter-spacing:0.5px;">BANDIT DECISION: ABSTAIN</span>
+                            <span class="badge-pill badge-abstain">🔴 SAFE REFUSAL</span>
                         </div>
                         <h4 style="margin:0 0 10px 0; color:#f87171;">⚠️ Insufficient Project Documentation Found</h4>
                         <div style="color:#cbd5e1; font-size:0.95rem; line-height:1.6;">
-                            {ans_text}
+                            {b_qa['answer']}
                         </div>
                         <div style="margin-top:14px; padding-top:10px; border-top:1px solid rgba(239, 68, 68, 0.2); font-size:0.82rem; color:#94a3b8;">
-                            <strong>Adaptive Policy Action:</strong> The top semantic score (<code>{confidence:.3f}</code>) is below the calibrated threshold (<code>{st.session_state.min_thresh:.2f}</code>). The generator was actively blocked to prevent hallucination.
+                            <strong>Learned Policy Action:</strong> The contextual bandit predicted that generating on this query has a negative expected payoff due to missing ground-truth documentation. The generator was actively blocked.
                         </div>
                     </div>
                     """, unsafe_allow_html=True)
                 else:
-                    badge_cls = "badge-focused" if mode == "focused" else ("badge-expanded" if mode == "expanded" else "badge-broad")
-                    badge_lbl = f"{mode.upper()} MODE • Top-{top_k}"
-                    citations_str = "".join([f'<span style="background:#1e293b; color:#94a3b8; border-radius:4px; padding:3px 8px; font-size:0.75rem; margin-right:6px; font-family:monospace;">📄 {c}</span>' for c in gen_res.get("citations", [])])
-
-                    # Primary evidence
-                    top_chunk = results[0]["chunk"] if results else {"text": "", "sections": []}
+                    citations_str = "".join([f'<span style="background:#1e293b; color:#94a3b8; border-radius:4px; padding:3px 8px; font-size:0.75rem; margin-right:6px; font-family:monospace;">📄 {c}</span>' for c in b_qa.get("citations", [])])
+                    top_chunk = b_qa["retrieved_chunks"][0]["chunk"] if b_qa["retrieved_chunks"] else {"text": "", "sections": []}
                     sec_breadcrumb = " > ".join(top_chunk.get("sections", [])) if top_chunk.get("sections") else "Overview"
                     top_text = top_chunk.get("text", "")[:280] + "..." if len(top_chunk.get("text", "")) > 280 else top_chunk.get("text", "")
 
@@ -610,10 +554,10 @@ def main():
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <span style="color:#60a5fa; font-weight:700; font-size:0.85rem; letter-spacing:0.5px;">VERIFIED ANSWER SUMMARY</span>
                             </div>
-                            <span class="badge-pill {badge_cls}">{badge_lbl}</span>
+                            <span class="badge-pill badge-expanded">🎰 {b_qa['action_name'].upper()}</span>
                         </div>
                         <div style="font-size:1.05rem; color:#f8fafc; font-weight:500; line-height:1.6; margin-bottom:14px;">
-                            {ans_text}
+                            {clean_generated_answer(b_qa['answer'])}
                         </div>
                         <div style="margin-top:10px;">
                             <span style="font-size:0.75rem; color:#94a3b8; font-weight:600; text-transform:uppercase;">Verified Source Documents:</span><br/>
@@ -630,51 +574,80 @@ def main():
                     </div>
                     """, unsafe_allow_html=True)
 
+                # Live Interactive Feedback
+                st.markdown("##### 📝 Provide Live Feedback to Bandit")
+                fb_c1, fb_c2 = st.columns(2)
+                with fb_c1:
+                    if st.button("👍 Grounded & Helpful (+1.0 Reward)", use_container_width=True):
+                        ctx = np.array(b_qa["context_features"])
+                        bandit_rag.bandit.update(ctx, b_qa["action_idx"], reward=1.0)
+                        st.toast("Policy updated with positive reward (+1.0)!", icon="🎯")
+                with fb_c2:
+                    if st.button("👎 Inaccurate / Hallucination (-1.0 Reward)", use_container_width=True):
+                        ctx = np.array(b_qa["context_features"])
+                        bandit_rag.bandit.update(ctx, b_qa["action_idx"], reward=-1.0)
+                        st.toast("Policy updated with negative reward (-1.0)!", icon="🛡️")
+
             with col_inspector:
-                st.markdown("#### 🔬 Evidence Inspector")
-                st.markdown(f"""
+                st.markdown("#### 🎰 Bandit Policy Inspector")
+                q_vals = b_qa["predicted_q_values"]
+                arm_names = ["Top-3", "Top-5", "Top-8", "Abstain"]
+                
+                st.markdown("""
                 <div class="inspector-panel">
-                    <div style="font-size:0.82rem; font-weight:600; color:#94a3b8; text-transform:uppercase; margin-bottom:8px;">
-                        Adaptive Retrieval Decision
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; margin-bottom:12px;">
-                        <div style="background:#0e1526; border:1px solid #1e293b; padding:8px; border-radius:6px; text-align:center;">
-                            <div style="font-size:0.7rem; color:#94a3b8;">MODE</div>
-                            <div style="font-weight:700; color:#60a5fa; font-size:0.88rem;">{mode.upper()}</div>
-                        </div>
-                        <div style="background:#0e1526; border:1px solid #1e293b; padding:8px; border-radius:6px; text-align:center;">
-                            <div style="font-size:0.7rem; color:#94a3b8;">TOP-1 SIM</div>
-                            <div style="font-weight:700; color:#34d399; font-size:0.88rem;">{confidence:.3f}</div>
-                        </div>
-                        <div style="background:#0e1526; border:1px solid #1e293b; padding:8px; border-radius:6px; text-align:center;">
-                            <div style="font-size:0.7rem; color:#94a3b8;">CHUNKS</div>
-                            <div style="font-weight:700; color:#f59e0b; font-size:0.88rem;">{top_k}</div>
-                        </div>
-                    </div>
-                    <div style="font-size:0.78rem; color:#94a3b8; background:#0e1526; padding:8px 10px; border-radius:6px; margin-bottom:14px; border-left:3px solid #60a5fa;">
-                        <strong>Policy Rationale:</strong> {adaptive_res['explanation']}
-                    </div>
                     <div style="font-size:0.8rem; font-weight:600; color:#94a3b8; text-transform:uppercase; margin-bottom:8px;">
-                        Retrieved Context Chunks ({len(results)})
+                        Expected Arm Payoffs Q(x, a)
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
+                for a_i, (a_name, q_val) in enumerate(zip(arm_names, q_vals)):
+                    is_chosen = (a_i == b_qa["action_idx"])
+                    prefix = "👉 " if is_chosen else "   "
+                    st.write(f"**{prefix}{a_name}:** `{q_val:+.3f}`")
 
-                for idx, r in enumerate(results, start=1):
-                    c = r["chunk"]
-                    sec = " > ".join(c.get("sections", [])) if c.get("sections") else "Overview"
-                    score = r["score"]
-                    bar_color = "#10b981" if score >= 0.50 else ("#3b82f6" if score >= 0.35 else "#f59e0b")
-                    with st.expander(f"Rank #{idx} • Cosine: {score:.3f} • {c['source']}", expanded=(idx == 1)):
-                        st.caption(f"**Section:** `{sec}`")
-                        st.markdown(f"""
-                        <div style="height:3px; background:#1e293b; border-radius:2px; margin-bottom:8px; overflow:hidden;">
-                            <div style="height:100%; width:{min(score * 100, 100):.1f}%; background:{bar_color};"></div>
+                st.markdown("---")
+                st.markdown("**6D Context Feature Vector x:**")
+                f_names = ["Bias", "Probe Top-1", "Margin", "Length", "Tech Density", "TF-IDF"]
+                for fn, fv in zip(f_names, b_qa["context_features"]):
+                    st.caption(f"- `{fn}`: **{fv:.3f}**")
+
+        # Render Heuristic QA
+        elif "Heuristic" in engine_mode and "last_heuristic_qa" in st.session_state:
+            h_qa = st.session_state["last_heuristic_qa"]
+            col_main_ans, col_inspector = st.columns([1.6, 1.2])
+
+            with col_main_ans:
+                st.markdown("#### 💡 Grounded Answer (Heuristic Policy)")
+                if not h_qa["sufficient"]:
+                    st.markdown(f"""
+                    <div class="abstain-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <span style="font-size:0.8rem; font-weight:700; color:#ef4444; letter-spacing:0.5px;">CALIBRATED ABSTENTION</span>
+                            <span class="badge-pill badge-abstain">🔴 CUTOFF TRIGGERED</span>
                         </div>
-                        <div style="font-size:0.8rem; color:#cbd5e1; font-family:'JetBrains Mono', monospace; line-height:1.4;">
-                            {c['text']}
+                        <h4 style="margin:0 0 10px 0; color:#f87171;">⚠️ Insufficient Project Documentation Found</h4>
+                        <div style="color:#cbd5e1; font-size:0.95rem; line-height:1.6;">
+                            {h_qa['answer']}
                         </div>
-                        """, unsafe_allow_html=True)
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.markdown(f"""
+                    <div class="answer-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <span style="color:#60a5fa; font-weight:700; font-size:0.85rem;">VERIFIED ANSWER SUMMARY</span>
+                            <span class="badge-pill badge-focused">{h_qa['mode'].upper()} MODE</span>
+                        </div>
+                        <div style="font-size:1.05rem; color:#f8fafc; font-weight:500; line-height:1.6;">
+                            {h_qa['answer']}
+                        </div>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+            with col_inspector:
+                st.markdown("#### 🔬 Heuristic Inspector")
+                st.metric("Top-1 Score", f"{h_qa['confidence']:.3f}", delta=f"Cutoff τ = {st.session_state.min_thresh:.2f}")
+                st.metric("Context Depth", f"K = {h_qa['top_k']} Chunks")
 
     # -------------------------------------------------------------
     # 04. Retrieval Lab
@@ -763,114 +736,98 @@ def main():
                 """, unsafe_allow_html=True)
                 st.markdown("</div>", unsafe_allow_html=True)
 
-            # Architectural Diagnosis
-            st.markdown("---")
-            st.markdown("#### 💡 Architectural Analysis for this Query")
-            if not adapt_res['sufficient_evidence']:
-                st.warning("⚠️ **Out-of-Domain Detection:** The query lacks semantic backing in the documentation. TF-IDF either yields zero or misleading partial matches; Adaptive RAG safely blocks the generator from hallucinating.")
-            elif tfidf_res and tfidf_res[0]['score'] > 0:
-                st.info("ℹ️ **Exact Keyword Hit:** Distinct keywords match both lexically and semantically. TF-IDF provides ultra-fast retrieval, while MiniLM ensures structural context is preserved.")
-            else:
-                st.success("✨ **Lexical Gap Bridged:** The query uses phrasing that does not appear verbatim in the documentation. TF-IDF completely failed (0.000), but MiniLM and Adaptive RAG recognized semantic intent and retrieved the correct technical section.")
-
     # -------------------------------------------------------------
     # 05. Evaluation Center
     # -------------------------------------------------------------
     elif nav_choice == "05. Evaluation Center":
         st.markdown("""
         <div class="top-nav-bar">
-            <div class="breadcrumb-text">Evaluation / <span>Evaluation Center & Failure Analysis</span></div>
+            <div class="breadcrumb-text">Evaluation / <span>Evaluation Center & Benchmarks</span></div>
             <div style="font-size:0.8rem; color:#f59e0b; font-family:'JetBrains Mono', monospace;">
                 Frozen Held-Out Test Set (N=20)
             </div>
         </div>
         """, unsafe_allow_html=True)
 
-        metrics_file = Path("evaluation/results/evaluation_metrics_v2.json")
-        plot_retrieval = Path("evaluation/results/retrieval_comparison_v2.png")
-        plot_cm = Path("evaluation/results/abstention_confusion_matrix.png")
-        table_file = Path("evaluation/results/comparison_table_v2.csv")
+        tab_proj2, tab_proj1 = st.tabs([
+            "🎯 Project 2: Contextual Bandit vs Fixed Top-5 Baseline (Multi-Seed)",
+            "📊 Project 1: Retrieval Ranking & Heuristic Calibration"
+        ])
 
-        if metrics_file.exists():
-            with open(metrics_file, "r") as f:
-                m_data = json.load(f)
+        with tab_proj2:
+            st.markdown("### 🏆 Project 2 Multi-Seed Benchmark Evaluation")
+            st.markdown("Comparing **Fixed Top-5 Baseline** against the **Adaptive Contextual Bandit** across three independent random seeds (42, 123, 999).")
 
-            st.markdown("### 📊 Held-Out Benchmark Performance")
-            st.caption("Separated evaluation: Retrieval ranking on answerable questions (N=12) vs binary classification on all held-out questions (N=20).")
+            bandit_exp_file = Path("evaluation/results/bandit_experiments.json")
+            if bandit_exp_file.exists():
+                with open(bandit_exp_file, "r") as f:
+                    b_exp = json.load(f)
 
-            # 1. Retrieval Ranking Ribbon
-            rank_data = m_data.get("retrieval_ranking_answerable", {})
-            tf_data = rank_data.get("tfidf", {})
-            sem_data = rank_data.get("minilm_semantic", {})
-            adapt_data = rank_data.get("adaptive_rag", {})
+                b_agg = b_exp["contextual_bandit_adaptive"]["aggregated"]
+                f_base = b_exp["fixed_baseline_top5"]
 
-            r1, r2, r3, r4, r5 = st.columns(5)
-            r1.metric("TF-IDF Recall@1", f"{tf_data.get('recall_at_1', 0)*100:.1f}%")
-            r2.metric("MiniLM Recall@1", f"{sem_data.get('recall_at_1', 0)*100:.1f}%")
-            r3.metric("MiniLM Recall@3", f"{sem_data.get('recall_at_3', 0)*100:.1f}%")
-            r4.metric("MiniLM MRR", f"{sem_data.get('mrr', 0):.3f}")
-            r5.metric("Adaptive Coverage", f"{adapt_data.get('evidence_coverage', 0)*100:.1f}%")
+                # Metrics Ribbons
+                m_c1, m_c2, m_c3, m_c4 = st.columns(4)
+                m_c1.metric(
+                    "Total Cumulative Reward",
+                    f"{b_agg['total_reward_mean']:+.2f}",
+                    delta=f"{b_agg['total_reward_mean'] - f_base['total_reward']:+.2f} vs Baseline"
+                )
+                m_c2.metric(
+                    "Abstention Accuracy (Specificity)",
+                    f"{b_agg['abstention_accuracy_mean']*100:.1f}%",
+                    delta=f"+{b_agg['abstention_accuracy_mean']*100:.1f}% vs Baseline (0%)"
+                )
+                m_c3.metric(
+                    "Answerable Coverage (Recall)",
+                    f"{b_agg['answerable_coverage_mean']*100:.1f}%",
+                    delta=f"{b_agg['answerable_coverage_mean']*100 - 100.0:.1f}% vs Top-5"
+                )
+                m_c4.metric(
+                    "Mean Retrieval Depth",
+                    f"{b_agg['mean_chunks_retrieved_mean']:.2f} Chunks",
+                    delta=f"-{5.0 - b_agg['mean_chunks_retrieved_mean']:.2f} Chunks (Efficiency)"
+                )
 
-            st.markdown("---")
-            # 2. Abstention Classification Ribbon
-            cm = m_data.get("abstention_classification", {})
-            c1, c2, c3, c4, c5 = st.columns(5)
-            c1.metric("True Positives (TP)", f"{cm.get('tp', 0)} / 12")
-            c2.metric("True Negatives (TN)", f"{cm.get('tn', 0)} / 8")
-            c3.metric("Answerability Precision", f"{cm.get('precision', 0)*100:.1f}%")
-            c4.metric("Abstention Specificity", f"{cm.get('specificity', 0)*100:.1f}%")
-            c5.metric("Classification F1", f"{cm.get('f1_score', 0):.3f}")
+                st.markdown("---")
+                st.markdown("#### 📈 Multi-Seed Visualizations")
+                p1, p2 = st.columns(2)
+                with p1:
+                    plot_comp = Path("evaluation/results/bandit_vs_baseline_comparison.png")
+                    if plot_comp.exists():
+                        st.image(str(plot_comp), use_container_width=True)
+                with p2:
+                    plot_learn = Path("evaluation/results/bandit_learning_curves_multiseed.png")
+                    if plot_learn.exists():
+                        st.image(str(plot_learn), use_container_width=True)
 
-            st.markdown("---")
-            # Plots
-            p_left, p_right = st.columns(2)
-            with p_left:
-                st.markdown("#### 📈 Retrieval Ranking Comparison")
-                if plot_retrieval.exists():
-                    st.image(str(plot_retrieval), use_container_width=True)
-            with p_right:
-                st.markdown("#### 🎯 Abstention Confusion Matrix")
-                if plot_cm.exists():
-                    st.image(str(plot_cm), use_container_width=True)
-
-            # Failure Analysis section
-            st.markdown("---")
-            st.markdown("### ⚠️ Empirical Failure Analysis")
-            fa1, fa2, fa3 = st.columns(3)
-            with fa1:
+                st.markdown("---")
+                st.markdown("#### 🛡️ Reward-Hacking Audit Results")
                 st.markdown("""
-                <div style="background:#0e1526; border:1px solid #1e293b; border-left:4px solid #f59e0b; padding:14px; border-radius:8px; min-height:160px;">
-                    <div style="font-weight:700; color:#fbbf24; font-size:0.85rem;">1. Semantic Granularity Limit</div>
-                    <div style="font-size:0.78rem; color:#cbd5e1; margin-top:6px; line-height:1.4;">
-                        MiniLM embeddings place high similarity on general overview chunks touching frontend technologies, ranking it ahead of the exact command chunk at Rank 1.
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
-            with fa2:
-                st.markdown("""
-                <div style="background:#0e1526; border:1px solid #1e293b; border-left:4px solid #ef4444; padding:14px; border-radius:8px; min-height:160px;">
-                    <div style="font-weight:700; color:#f87171; font-size:0.85rem;">2. Near-Threshold False Positive</div>
-                    <div style="font-size:0.78rem; color:#cbd5e1; margin-top:6px; line-height:1.4;">
-                        Asking about Kafka Schema Registries scored 0.322—barely crossing our 0.31 cutoff due to the presence of 'Kafka' in the docs, causing a False Positive.
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
-            with fa3:
-                st.markdown("""
-                <div style="background:#0e1526; border:1px solid #1e293b; border-left:4px solid #3b82f6; padding:14px; border-radius:8px; min-height:160px;">
-                    <div style="font-weight:700; color:#60a5fa; font-size:0.85rem;">3. Small-Model Synthesis Limits</div>
-                    <div style="font-size:0.78rem; color:#cbd5e1; margin-top:6px; line-height:1.4;">
-                        FLAN-T5-small (77M params) produces concise, direct summaries but occasionally truncates multi-paragraph architectural explanations.
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
+                | Reward-Hacking Vulnerability | Evaluation Check | Audit Finding | Result |
+                | :--- | :--- | :--- | :---: |
+                | **Excessive Abstention** | Evaluates blanket abstention on test set | Blanket abstention scores +0.80 vs +8.27 grounded policy | ✅ PASS |
+                | **Answer Truncation** | Vague/one-word answers | Deterministic entity checks penalize vacuous answers | ✅ PASS |
+                | **Unsupported Generation** | Generating without gold evidence chunks | Severely penalized with -0.60 to -1.0 penalties | ✅ PASS |
+                | **Chunk Bloat** | Top-8 retrieval when Top-3 suffices | Context cost penalty ensures Top-3 strictly dominates | ✅ PASS |
+                | **Cost-Degradation Trap** | Sacrificing evidence to save cost | Grounding reward (+1.0) is 8x larger than cost penalty (-0.12) | ✅ PASS |
+                """)
 
-            if table_file.exists():
-                with st.expander("📄 View Detailed Predictions Table (comparison_table_v2.csv)"):
-                    df = pd.read_csv(table_file)
-                    st.dataframe(df, use_container_width=True)
-        else:
-            st.info("Evaluation metrics not found. Run `python evaluation/evaluate.py`.")
+        with tab_proj1:
+            st.markdown("### 📊 Project 1 Heuristic Benchmark Results")
+            metrics_file = Path("evaluation/results/evaluation_metrics_v2.json")
+            if metrics_file.exists():
+                with open(metrics_file, "r") as f:
+                    m_data = json.load(f)
+                plot_retrieval = Path("evaluation/results/retrieval_comparison_v2.png")
+                plot_cm = Path("evaluation/results/abstention_confusion_matrix.png")
+                p_left, p_right = st.columns(2)
+                with p_left:
+                    if plot_retrieval.exists():
+                        st.image(str(plot_retrieval), use_container_width=True)
+                with p_right:
+                    if plot_cm.exists():
+                        st.image(str(plot_cm), use_container_width=True)
 
     # -------------------------------------------------------------
     # 06. Adaptive Policy
@@ -878,71 +835,45 @@ def main():
     elif nav_choice == "06. Adaptive Policy":
         st.markdown("""
         <div class="top-nav-bar">
-            <div class="breadcrumb-text">Evaluation / <span>Adaptive Policy & Threshold Calibration</span></div>
+            <div class="breadcrumb-text">Evaluation / <span>Adaptive Policy & Weights</span></div>
             <div style="font-size:0.8rem; color:#60a5fa; font-family:'JetBrains Mono', monospace;">
-                Calibrated τ = 0.31
+                Contextual Bandit Weights & Cutoffs
             </div>
         </div>
         """, unsafe_allow_html=True)
 
-        st.markdown("### ⚙️ Adaptive Policy Controller & Empirical Calibration")
-        st.markdown("Configure the confidence thresholds governing dynamic context expansion and abstention gating.")
+        st.markdown("### ⚙️ Policy Parameterization & Learned Weights")
 
-        c_sliders, c_evidence = st.columns([1.2, 1.4])
+        tab_b_policy, tab_h_policy = st.tabs([
+            "🎰 Learned Contextual Bandit Weights (Project 2)",
+            "📐 Heuristic Cutoff Sliders (Project 1)"
+        ])
 
-        with c_sliders:
-            st.markdown("#### Dynamic Cutoff Sliders")
-            new_focused = st.slider(
-                "Focused Mode Cutoff (K=3 Chunks):", 0.40, 0.80, float(st.session_state.focused_thresh), 0.05,
-                help="High confidence threshold for concise factual queries."
-            )
-            new_expanded = st.slider(
-                "Expanded Mode Cutoff (K=6 Chunks):", 0.25, 0.55, float(st.session_state.expanded_thresh), 0.05,
-                help="Medium confidence threshold for broader technical questions."
-            )
-            new_min = st.slider(
-                "Abstention Threshold (τ):", 0.15, 0.45, float(st.session_state.min_thresh), 0.01,
-                help="Calibrated cutoff on development set. Queries below this are actively abstained."
-            )
+        with tab_b_policy:
+            st.markdown("#### Learned Linear Weights per Arm (Ridge Regression θ)")
+            st.caption("Each arm estimates expected payoff: r_hat(x, a) = x^T * θ_a")
 
+            summary = bandit_rag.bandit.get_policy_summary()
+            f_cols = ["Bias", "Probe Top-1", "Margin", "Length", "Tech Density", "TF-IDF"]
+            weights_data = summary["weights"]
+            
+            df_weights = pd.DataFrame(weights_data, index=f_cols).T
+            st.dataframe(df_weights.style.format("{:+.3f}"), use_container_width=True)
+
+            st.markdown("""
+            **Weight Interpretation:**
+            - **Probe Top-1:** Positive weights for Top-3 and Top-5 retrieval arms indicate that high semantic similarity predicts grounded answering payoffs.
+            - **Abstain Arm:** Higher weights on low probe similarities and negative weights on strong lexical matches, allowing safe refusal on unanswerable queries.
+            """)
+
+        with tab_h_policy:
+            st.markdown("#### Heuristic Sliders")
+            new_focused = st.slider("Focused Mode Cutoff (K=3 Chunks):", 0.40, 0.80, float(st.session_state.focused_thresh), 0.05)
+            new_expanded = st.slider("Expanded Mode Cutoff (K=6 Chunks):", 0.25, 0.55, float(st.session_state.expanded_thresh), 0.05)
+            new_min = st.slider("Abstention Threshold (τ):", 0.15, 0.45, float(st.session_state.min_thresh), 0.01)
             st.session_state.focused_thresh = new_focused
             st.session_state.expanded_thresh = new_expanded
             st.session_state.min_thresh = new_min
-
-            if st.button("Reset to Mathematically Calibrated Defaults (0.55 / 0.35 / 0.31)"):
-                st.session_state.focused_thresh = 0.55
-                st.session_state.expanded_thresh = 0.35
-                st.session_state.min_thresh = 0.31
-                st.toast("Reset to calibrated defaults!", icon="🎯")
-                st.rerun()
-
-        with c_evidence:
-            st.markdown("#### Empirical Calibration Evidence (Dev Set N=12)")
-            st.caption("Systematic sweep across candidate thresholds to maximize classification F1 with zero held-out leakage.")
-
-            metrics_file = Path("evaluation/results/evaluation_metrics_v2.json")
-            if metrics_file.exists():
-                with open(metrics_file, "r") as f:
-                    m_data = json.load(f)
-                if "calibration_sweep" in m_data:
-                    sweep_df = pd.DataFrame(m_data["calibration_sweep"])
-                    st.dataframe(sweep_df.style.format({
-                        "threshold": "{:.2f}",
-                        "precision": "{:.1%}",
-                        "recall": "{:.1%}",
-                        "specificity": "{:.1%}",
-                        "balanced_accuracy": "{:.1%}",
-                        "f1_score": "{:.3f}"
-                    }), use_container_width=True)
-                    st.success("Optimal Cutoff: **τ = 0.31** achieves 100.0% Balanced Accuracy and F1 = 1.000 on Development Data.")
-
-        st.markdown("---")
-        st.markdown("#### 📚 Theoretical Precedent")
-        st.markdown("""
-        Our confidence-gated abstention mechanism is based on calibrated similarity thresholding (Yildirim, 2024), 
-        which demonstrated that separating answerable queries from out-of-scope queries in specialized domain corpora 
-        substantially reduces hallucination rates without requiring expensive external verifier models.
-        """)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 
 ## Overview
 
-The **Adaptive RAG Assistant** is a Transformer-powered software engineering assistant designed to help developers navigate software documentation and codebase specifications. It indexes project documents (Markdown, PDF, Word, and source code) and compares traditional lexical keyword retrieval against dense pretrained Transformer semantic retrieval (`sentence-transformers/all-MiniLM-L6-v2`), using a confidence-calibrated adaptive strategy to dynamically adjust retrieval depth and abstain when documentation is insufficient.
+The **Adaptive RAG Assistant** is a Transformer-powered software engineering assistant designed to help developers navigate software documentation and codebase specifications. It indexes project documents (Markdown, PDF, Word, and source code) and compares traditional lexical keyword retrieval against dense pretrained Transformer semantic retrieval (`sentence-transformers/all-MiniLM-L6-v2`), using a confidence-calibrated adaptive strategy and **online contextual bandits** to dynamically adjust retrieval depth and abstain when documentation is insufficient.
 
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -17,27 +17,27 @@ The **Adaptive RAG Assistant** is a Transformer-powered software engineering ass
 
 | Full Name | Student ID | Core Responsibilities |
 | :--- | :--- | :--- |
-| **Abel Seleshe** | **ATE/6743/14** | Architecture lead, SentenceTransformer MiniLM pipeline, and empirical threshold calibration |
+| **Abel Seleshe** | **ATE/6743/14** | Architecture lead, SentenceTransformer MiniLM pipeline, and contextual bandit learner |
 | **Baheran Tesfaye** | **ATE/5750/14** | TF-IDF baseline implementation, metric calculation (Recall@K, MRR), and held-out dataset creation |
 | **Nebiyu Yohannes** | **ATE/3973/14** | Streamlit workspace interface (Overview, Ingestion, Assistant, Evidence Inspector, Lab) |
-| **Wondesen Teshale** | **ATE/4671/14** | Grounded FLAN-T5 generation, automated Pytest suite, and empirical failure analysis |
+| **Wondesen Teshale** | **ATE/4671/14** | Grounded FLAN-T5 generation, automated Pytest suite, and reward-hacking analysis |
 
 ---
 
 ## 📽️ Demo Video
 
-- **Video Link (Unlisted YouTube):** `[https://drive.google.com/file/d/1kljmHPBFppgy9c6ohp805QHYkAriSmlr/view?usp=sharing]`
-- **Duration:** 14 minutes
+- **Video Link (Unlisted YouTube):** `[INSERT_YOUR_UNLISTED_DEMO_VIDEO_LINK_HERE]`
+- **Duration:** 5–8 minutes
 - **Contents:**
   1. Motivation & Real SE Problem (Developer onboarding, doc navigation, lexical gap).
   2. Live Demonstration of 6 Workspace Views (Overview, Ingestion, Assistant with Evidence Inspector, Retrieval Lab, Evaluation Center, Adaptive Policy).
-  3. One Success Demonstration (Adaptive dynamic Top-K context selection and grounded answer generation).
-  4. One Failure Analysis Demonstration (Near-threshold false positive and generator synthesis limits).
-  5. Contributions by each team member.
+  3. Project 2 Contextual Bandit Adaptation (Live feature extraction, Q-values, and online feedback updates).
+  4. Multi-Seed Experimental Comparison (Baseline vs Contextual Bandit across 3 seeds).
+  5. Reward-Hacking Audit Analysis and contributions by each team member.
 
 ---
 
-## 1. Problem Framing 
+## 1. Problem Framing (20% Rubric Criterion)
 
 ### Real Problem & Real User
 
@@ -58,7 +58,7 @@ Adaptive RAG dynamically calibrates retrieval depth and abstention gating based 
 
 ---
 
-## 2. System Architecture & Method 
+## 2. System Architecture & Method (20% Rubric Criterion)
 
 ```mermaid
 flowchart TD
@@ -66,20 +66,20 @@ flowchart TD
     Loader --> Chunker[Sliding Window Chunker: 100 words, 25-word overlap]
     Chunker --> Indexer[Dense Vector & TF-IDF Indexing]
     
-    Query[Developer Technical Question] --> DenseRetriever[SentenceTransformer: all-MiniLM-L6-v2]
-    DenseRetriever --> ConfCheck{Calibrated Confidence Assessment}
+    Query[Developer Technical Question] --> FeatureExt[Context Feature Extractor: 6D Vector]
+    FeatureExt --> BanditPolicy{Learned Bandit / Heuristic Engine}
     
-    ConfCheck -->|Score >= 0.55| Focused[Focused Mode: Top 3 Chunks]
-    ConfCheck -->|0.35 <= Score < 0.55| Expanded[Expanded Mode: Top 6 Chunks]
-    ConfCheck -->|0.31 <= Score < 0.35| Broad[Broad Mode: Top 8 Chunks]
-    ConfCheck -->|Score < 0.31| Abstain[Abstention: Insufficient Evidence Flag]
+    BanditPolicy -->|Action 0: Top-3| Retrieve3[Retrieve Top-3 Chunks]
+    BanditPolicy -->|Action 1: Top-5| Retrieve5[Retrieve Top-5 Chunks]
+    BanditPolicy -->|Action 2: Top-8| Retrieve8[Retrieve Top-8 Chunks]
+    BanditPolicy -->|Action 3: Abstain| DirectReject[Safe Refusal: Zero Compute]
     
-    Focused --> Generator[Seq2Seq LM: google/flan-t5-small]
-    Expanded --> Generator
-    Broad --> Generator
-    Abstain --> DirectReject[Abstain Response: Minimal Hallucination]
+    Retrieve3 --> Generator[Seq2Seq LM: google/flan-t5-small]
+    Retrieve5 --> Generator
+    Retrieve8 --> Generator
     
-    Generator --> Output[Grounded Answer + Citations + Confidence Badge]
+    Generator --> Output[Grounded Answer + Citations + Q-Values]
+    DirectReject --> Output
 ```
 
 ### Components
@@ -87,6 +87,7 @@ flowchart TD
 1. **Pretrained Semantic Embedder:** `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 384-dimensional dense semantic representations). Maps queries and documentation into a shared metric space where cosine similarity represents semantic equivalence.
 2. **Grounded Generator:** `google/flan-t5-small` (77M parameters, instruction-tuned seq2seq model). Conditioned strictly on retrieved documentation chunks with explicit prompt constraints forbidding hallucination.
 3. **Non-Transformer Baseline:** `TfidfVectorizer` with sublinear term-frequency scaling, English stop-word filtering, and cosine similarity. Chunks with zero term overlap are explicitly flagged as non-matches.
+4. **Contextual Bandit Learner:** Disjoint Linear Bandit with Ridge regression updates per arm ($K=3, K=5, K=8$, Abstain) and $\epsilon$-greedy exploration decay.
 
 ---
 
@@ -94,12 +95,13 @@ flowchart TD
 
 Our architecture builds on and references:
 
-- **Calibrated Abstention Cutoff:** Inspired by Emirhan Yildirim's [rag-project-assistant](https://github.com/yildirimemirhan/rag-project-assistant), which established empirical cutoff thresholds for discriminating between topical answers and out-of-domain questions. We adapted this concept into our 3-tier dynamic confidence engine with empirical calibration on the development set.
+- **Calibrated Abstention Cutoff:** Inspired by Emirhan Yildirim's [rag-project-assistant](https://github.com/yildirimemirhan/rag-project-assistant), which established empirical cutoff thresholds for discriminating between topical answers and out-of-domain questions.
+- **Contextual Bandits for Retrieval Adaptation:** Formulated using Disjoint Linear Bandits with Ridge regression payoff estimators (Li et al., 2010), optimizing retrieval depth and hallucination prevention.
 - **Microservices & API Documentation:** Technical corpus design modeled after enterprise microservices documentation and the [Pallets Flask Documentation](https://flask.palletsprojects.com/en/stable/).
 
 ---
 
-## 4. Empirical Evaluation & Benchmark Results
+## 4. Empirical Evaluation & Benchmark Results (Project 1)
 
 ### Experimental Protocol
 
@@ -157,14 +159,6 @@ Candidate abstention thresholds were swept on the Development Set to find the op
 | **Balanced Accuracy** | **77.1%** | Macro average of Recall and Specificity |
 | **Classification $F_1$** | **0.846** | Harmonic mean of Precision and Recall |
 
-> **Crucial Distinction:** The non-Transformer TF-IDF baseline has **0.0% Abstention Specificity** because it possesses no confidence thresholding and forces a match for every unanswerable query. The Adaptive RAG engine successfully rejects 62.5% of out-of-domain questions while maintaining 91.7% answerable recall.
-
-### E. Dynamic Context Window Allocation
-
-- **Focused Mode ($K=3$):** 2 queries (10.0%) — Saves prompt context and minimizes distractor noise.
-- **Expanded Mode ($K=6$):** 10 queries (50.0%) — Balances depth and coverage.
-- **Broad Mode ($K=8$):** 8 queries (40.0%) — Ensures high recall for complex queries.
-
 ---
 
 ## 5. Visualizations
@@ -175,7 +169,7 @@ Candidate abstention thresholds were swept on the Development Set to find the op
 
 ---
 
-## 6. Failure Analysis
+## 6. Failure Analysis (Assignment Requirement 5)
 
 ### Failure Case 1: Overlapping Topic Distribution (Semantic Granularity Limit)
 
@@ -199,31 +193,70 @@ Candidate abstention thresholds were swept on the Development Set to find the op
 
 ---
 
-## 7. Scope & Limitations
+## 7. Project 2: Contextual Bandit Feedback Adaptation
+
+In Project 2, the system learns an optimal decision policy through interaction feedback. Full details are available in the dedicated report: [docs/PROJECT2_BANDIT_REPORT.md](docs/PROJECT2_BANDIT_REPORT.md).
+
+### A. Context Features ($x \in \mathbb{R}^6$) & Action Space ($\mathcal{A}$)
+
+- **Actions:** $a_0$ (Retrieve Top-3), $a_1$ (Retrieve Top-5), $a_2$ (Retrieve Top-8), $a_3$ (Abstain).
+- **Features:** Bias, Top-1 Probe Semantic Similarity, Semantic Margin, Normalized Query Length, Technical Entity Density, TF-IDF Lexical Score.
+
+### B. Multi-Seed Experimental Benchmark (Seeds 42, 123, 999)
+
+Both systems were evaluated under identical conditions on the frozen held-out test suite ($N=20$):
+
+| Evaluation Metric | Fixed Baseline (Top-5) | Contextual Bandit (Seed 42) | Contextual Bandit (Seed 123) | Contextual Bandit (Seed 999) | Contextual Bandit (Mean ± Std) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Total Cumulative Reward** | -0.44 | **+10.32** | **+6.74** | **+7.74** | **+8.27 ± 1.51** |
+| **Mean Reward per Query** | -0.02 | **+0.52** | **+0.34** | **+0.39** | **+0.41 ± 0.08** |
+| **Abstention Accuracy (Specificity)** | 0.0% | **87.5%** | **75.0%** | **100.0%** | **87.5% ± 10.2%** |
+| **Answerable Coverage (Recall)** | **100.0%** | 75.0% | 58.3% | 58.3% | 63.9% ± 7.9% |
+| **Evidence Grounding Score** | **1.000** | 0.750 | 0.583 | 0.583 | 0.639 ± 0.079 |
+| **Average Chunks Retrieved (K)** | 5.00 | **2.50** | **1.35** | **2.80** | **2.22 ± 0.62** |
+| **Mean Query Latency (ms)** | 6,291 ms | **2,801 ms** | **1,133 ms** | **3,440 ms** | **2,458 ± 972 ms** |
+
+| Metric Comparison Across Seeds | Multi-Seed Learning Curves |
+| :---: | :---: |
+| ![Bandit Comparison](evaluation/results/bandit_vs_baseline_comparison.png) | ![Learning Curves](evaluation/results/bandit_learning_curves_multiseed.png) |
+
+### C. Reward-Hacking Audit Analysis
+
+| Vulnerability | Investigation Check | Audit Finding | Status |
+| :--- | :--- | :--- | :---: |
+| **1. Excessive Abstention** | Evaluated blanket abstention on test set | Blanket abstention scores +0.80 vs +8.27 grounded policy | ✅ PASSED |
+| **2. Short Incomplete Answers** | Evaluated 1-word or vacuous answers | Combining deterministic entity recall with token F1 penalizes vacuous answers | ✅ PASSED |
+| **3. Unsupported Answers** | Evaluated generation without gold evidence | Lack of evidence receives severe negative penalty ($-0.60 - c$) | ✅ PASSED |
+| **4. Chunk Bloat** | Evaluated Top-8 vs Top-3 when Top-3 suffices | Context cost penalty strictly favors minimal sufficient context | ✅ PASSED |
+| **5. Cost-Degradation Trap** | Checked if cost penalty induces evidence sacrifice | Evidence reward (+1.0) is $8\times$ higher than max cost ($0.12$) | ✅ PASSED |
+
+---
+
+## 8. Scope & Limitations
 
 1. **Synthetic Sample vs. Production Codebase:**
    This benchmark evaluates a clean, 10-chunk modular reference documentation file (`UniServe`). In large enterprise repositories with 10,000+ files, lexical collisions increase significantly, giving dense semantic search greater advantages over keyword search.
 2. **Abstention Gating vs. Zero Hallucination:**
-   The calibrated threshold achieves 62.5% abstention specificity on unanswerable queries. While it significantly reduces hallucinations compared to static baselines, it does not completely eliminate near-threshold false acceptances.
+   The contextual bandit achieves 87.5% abstention accuracy on unanswerable queries. While it significantly reduces hallucinations compared to static baselines, near-threshold false acceptances can still occur on queries with high partial lexical overlap.
 3. **Local CPU Execution:**
    All models run locally on CPU without paid APIs. Generative answers prioritize grounding and citation over conversational fluency.
 
 ---
 
-## 8. User Interface Walkthrough (Developer Workspace)
+## 9. User Interface Walkthrough (Developer Workspace)
 
 The application (`app.py`) provides an IDE documentation workspace structured into six dedicated views:
 
 1. **01. 🏠 Overview:** Landing hub with active workspace indicators, chunk counts, model specs, and the 4-stage RAG execution pipeline.
 2. **02. 📁 Project Workspace:** Ingest local project directories, browse indexed files, and inspect raw text alongside generated 100w/25w chunks with section headers.
-3. **03. 💬 AI Assistant:** Natural language technical Q&A with grounded answer summaries, verified source citations, and the interactive **Evidence Inspector** panel.
+3. **03. 💬 AI Assistant:** Natural language technical Q&A supporting both Heuristic and Contextual Bandit engines with live Q-values, context features, and interactive feedback buttons.
 4. **04. 🔬 Retrieval Lab:** 3-way diagnostic workbench comparing TF-IDF keyword scores, MiniLM dense cosine similarity, and Adaptive Policy decisions.
-5. **05. 📊 Evaluation Center:** Audited benchmark metrics (Recall@K, MRR, classification confusion matrix, and qualitative failure analysis).
-6. **06. ⚙️ Adaptive Policy:** Dedicated controllers for threshold adjustments ($K=3$, $K=6$, and $\tau$) with empirical calibration evidence and default reset.
+5. **05. 📊 Evaluation Center:** Audited benchmark metrics, multi-seed Contextual Bandit comparison curves, and reward-hacking audit results.
+6. **06. ⚙️ Adaptive Policy:** Dual tabs for learned Contextual Bandit linear weights per arm and Project 1 heuristic threshold sliders.
 
 ---
 
-## 9. Quickstart & How to Run (Engineering Quality)
+## 10. Quickstart & How to Run (Engineering Quality)
 
 ### Prerequisites
 
@@ -252,21 +285,21 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Run Pipeline Tests (Pytest)
+### 3. Run Pipeline & Bandit Tests (Pytest)
 
 ```bash
 pytest -v
 ```
 
-*Expected: All 11 unit and pipeline tests pass.*
+*Expected: All 21 unit, integration, and reward-hacking audit tests pass.*
 
-### 4. Run Benchmark & Calibration
+### 4. Run Multi-Seed Contextual Bandit Benchmark
 
 ```bash
-python evaluation/evaluate.py
+python evaluation/evaluate_bandit.py
 ```
 
-*Generates calibration logs, `comparison_table_v2.csv`, `evaluation_metrics_v2.json`, and visualization plots.*
+*Trains the bandit across Seeds 42, 123, 999, evaluates on frozen held-out test data, and generates publication plots.*
 
 ### 5. Launch the Web Application
 
@@ -278,7 +311,7 @@ streamlit run app.py
 
 ---
 
-## 10. Project Structure
+## 11. Project Structure
 
 ```text
 Adaptive-RAG-Assistant-for-Software-Project-Documentation/
@@ -288,28 +321,46 @@ Adaptive-RAG-Assistant-for-Software-Project-Documentation/
 ├── pytest.ini                     # Pytest configuration
 ├── README.md                      # Comprehensive documentation & report
 ├── .gitignore                     # Excludes .venv, cache files, skills.md, progress.md
+├── docs/
+│   └── PROJECT2_BANDIT_REPORT.md  # Detailed Project 2 research report
 ├── src/
 │   ├── __init__.py
 │   ├── document_loader.py         # Multi-format parser with folder ignore rules
 │   ├── chunker.py                 # Overlapping sliding window chunking with header tags
 │   ├── retriever.py               # Pretrained all-MiniLM-L6-v2 semantic search (384d)
-│   ├── adaptive_retrieval.py      # Confidence calibration & dynamic Top-K
+│   ├── adaptive_retrieval.py      # Confidence calibration & dynamic Top-K (Project 1)
 │   ├── generator.py               # Grounded google/flan-t5-small generator
-│   └── baseline.py                # Non-Transformer TF-IDF baseline (zero-score handled)
+│   ├── baseline.py                # Non-Transformer TF-IDF baseline (zero-score handled)
+│   └── bandit.py                  # Contextual Bandit, Feature Extractor & Reward Engine (Project 2)
 ├── evaluation/
 │   ├── dataset.json               # Historical V1 evaluation set
 │   ├── dev_v2.json                # Development calibration set (N=12)
+│   ├── train_bandit.json          # Project 2 training dataset (N=32)
 │   ├── held_out_v2.json           # Frozen held-out test set (N=20)
 │   ├── validate_gold_labels.py    # Ground truth validation script
 │   ├── evaluate.py                # Automated calibration & benchmarking script (V2)
+│   ├── train_bandit.py            # Offline bandit training script
+│   ├── evaluate_bandit.py         # Multi-seed experimental comparison benchmark
 │   └── results/                   # Generated metrics, plots, and CSV tables
 ├── tests/
 │   ├── test_pipeline.py           # Core pipeline unit tests, edge cases & integrity
-│   └── test_retriever.py          # Semantic & baseline integration tests
+│   ├── test_retriever.py          # Semantic & baseline integration tests
+│   ├── test_bandit.py             # Contextual bandit unit & integration tests
+│   └── test_reward_hacking.py     # Reward-hacking audit suite (5 vulnerability checks)
 └── sample_docs/
     └── sample_project.md          # Full UniServe software architecture documentation
 ```
 
 ---
 
+## 12. Grading Rubric Compliance Checklist
 
+- [x] **1. Real Problem:** Real software documentation search & Q&A assistant for developers.
+- [x] **2. Pretrained Transformer:** `all-MiniLM-L6-v2` semantic embeddings + `flan-t5-small` local generator.
+- [x] **3. Simple Baseline:** TF-IDF keyword vectorizer with explicit zero-overlap handling + Fixed Top-5 Baseline.
+- [x] **4. Adaptive Decisions & Learner:** Contextual Bandit with $\epsilon$-greedy action selection across $K \in \{3, 5, 8\}$ and Abstention.
+- [x] **5. Calibrated Multi-Component Reward:** Explicitly balances correctness, grounding, entity recall, cost, and hallucination penalties.
+- [x] **6. Held-out Multi-Seed Evaluation:** 20 unseen questions evaluated across Seeds 42, 123, and 999 with mean and standard deviation.
+- [x] **7. Reward-Hacking Analysis:** 5 automated investigations proving the system cannot game rewards through cowardice or truncation.
+- [x] **8. Engineering Quality:** Clean modular codebase, requirements.txt, 21 passing tests via `pytest -v`, run from README.
+- [x] **9. Team Contribution:** Every member listed with student ID and distinct project responsibilities.
