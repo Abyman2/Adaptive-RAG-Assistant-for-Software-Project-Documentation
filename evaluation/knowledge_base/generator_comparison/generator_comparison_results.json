@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-11-28T21:41:22Z",
+  "dataset": "evaluation/knowledge_base/dev_kb.json",
+  "n_questions": 60,
+  "retrieval": "Adaptive Hybrid RRF (tau=0.42)",
+  "summaries": {
+    "A_flan_t5_small_prompt_v1": {
+      "model_name": "google/flan-t5-small",
+      "model_params": 76961152,
+      "peak_load_traced_mb": 301.09,
+      "max_input_tokens": 1024,
+      "answerable_coverage": 0.9777777777777777,
+      "coverage_num_den": "44/45",
+      "abstention_accuracy": 0.7333333333333333,
+      "abstention_num_den": "11/15",
+      "evidence_grounding_answered": 0.9375,
+      "deterministic_accuracy_answered": 0.2462121212121212,
+      "token_precision_answered": 0.348435395971264,
+      "token_recall_answered": 0.22570550354905128,
+      "token_f1_answered": 0.22983141313074829,
+      "unsupported_over_answered": 0.08333333333333333,
+      "unsupported_answered_num_den": "4/48",
+      "unsupported_over_all": 0.06666666666666667,
+      "unsupported_all_num_den": "4/60",
+      "mean_generation_latency_ms": 1170.5977016669447
+    },
+    "B_flan_t5_small_prompt_v2": {
+      "model_name": "google/flan-t5-small",
+      "model_params": 76961152,
+      "peak_load_traced_mb": 300.73,
+      "max_input_tokens": 512,
+      "answerable_coverage": 0.9777777777777777,
+      "coverage_num_den": "44/45",
+      "abstention_accuracy": 0.7333333333333333,
+      "abstention_num_den": "11/15",
+      "evidence_grounding_answered": 0.9375,
+      "deterministic_accuracy_answered": 0.17045454545454544,
+      "token_precision_answered": 0.18821724854971952,
+      "token_recall_answered": 0.15003823595330773,
+      "token_f1_answered": 0.12073791096892746,
+      "unsupported_over_answered": 0.08333333333333333,
+      "unsupported_answered_num_den": "4/48",
+      "unsupported_over_all": 0.06666666666666667,
+      "unsupported_all_num_den": "4/60",
+      "mean_generation_latency_ms": 1629.3787300002198
+    }
+  }
+}

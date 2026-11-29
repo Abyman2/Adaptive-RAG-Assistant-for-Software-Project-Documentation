@@ -1,0 +1,2052 @@
+{
+  "version": "kb-v2-blind",
+  "frozen": true,
+  "questions": [
+    {
+      "id": "bv2_001",
+      "question": "What final commitment activity does NASA SE 4.1.1.2.8 specify after expectations are validated?",
+      "answerable": true,
+      "expected_answer": "Obtain Stakeholder Commitments to the Validated Set of Expectations.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_stakeholder_expectations.md"
+      ],
+      "gold_section": [
+        "4.1.1.2.8 Obtain Stakeholder Commitments to the Validated Set of Expectations"
+      ],
+      "gold_evidence": [
+        "Stakeholder Commitments",
+        "Validated Set of Expectations"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_002",
+      "question": "What traceability chain do well-written Needs, Goals, and Objectives (NGOs) provide in NASA SE 4.1?",
+      "answerable": true,
+      "expected_answer": "Clear traceability from the needs, then to the goals, and then to objectives.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_stakeholder_expectations.md"
+      ],
+      "gold_section": [
+        "4.1.1.2 Process Activities"
+      ],
+      "gold_evidence": [
+        "from the needs",
+        "to the goals",
+        "to objectives"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_003",
+      "question": "How does NASA SE 4.2 say requirements from non-obvious stakeholders can benefit a project?",
+      "answerable": true,
+      "expected_answer": "They may not directly support the current mission and its objectives, but instead provide an opportunity to gain additional value.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_technical_requirements.md"
+      ],
+      "gold_section": [
+        "4.2.1.2 Process Activities"
+      ],
+      "gold_evidence": [
+        "non-obvious stakeholders",
+        "additional"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "conceptual",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_004",
+      "question": "Why should assumptions be documented when writing technical requirements in NASA SE 4.2?",
+      "answerable": true,
+      "expected_answer": "If a requirement was written assuming completion of a technology development program or a successful technology mission, the assumption should be documented.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_technical_requirements.md"
+      ],
+      "gold_section": [
+        "4.2.1.2 Process Activities"
+      ],
+      "gold_evidence": [
+        "Document Assumptions",
+        "technology development program"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_005",
+      "question": "What does NASA SE 4.2 mean by asking 'Are the Requirements Feasible?'",
+      "answerable": true,
+      "expected_answer": "All requirements should make technical sense and be possible to achieve.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_technical_requirements.md"
+      ],
+      "gold_section": [
+        "4.2.1.2.4 Validate Technical Requirements"
+      ],
+      "gold_evidence": [
+        "Are the Requirements Feasible?",
+        "technical sense",
+        "possible to achieve"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_006",
+      "question": "How do ConOps in NASA SE 4.1 and feasibility validation in NASA SE 4.2 jointly shape architecture and requirements?",
+      "answerable": true,
+      "expected_answer": "ConOps captures stakeholder expectations and helps define requirements and architecture, while SE 4.2 validates that resulting technical requirements make technical sense and are feasible to achieve.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_stakeholder_expectations.md",
+        "01_requirements_engineering/nasa_technical_requirements.md"
+      ],
+      "gold_section": [
+        "4.1.1.2.4",
+        "4.2.1.2.4"
+      ],
+      "gold_evidence": [
+        "ConOps",
+        "architecture of a project",
+        "Are the Requirements Feasible?"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "multi_doc",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_007",
+      "question": "Which ReqIF XML attribute stores requirement verification method enums in NASA SE 4.2?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: ReqIF XML schema is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "01_requirements_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_008",
+      "question": "What Kano model satisfaction curve classifies delighter requirements in NASA SE 4.1?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: The Kano model is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "01_requirements_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_009",
+      "question": "Which INCOSE GtWR v4 rule number prohibits compound 'and/or' clauses in requirements?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: INCOSE GtWR v4 rule numbers are not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "01_requirements_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_010",
+      "question": "What does Section 05 (Building Block View) and Section 07 (Deployment View) of arc42 document?",
+      "answerable": true,
+      "expected_answer": "Section 05 documents abstractions of source code (blackboxes and whiteboxes), and Section 07 documents hardware and technical infrastructure for deployment.",
+      "gold_source": [
+        "02_software_architecture/arc42_overview.md"
+      ],
+      "gold_section": [
+        "The template sections"
+      ],
+      "gold_evidence": [
+        "Section 05",
+        "Building Block View",
+        "Section 07",
+        "Deployment View"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_011",
+      "question": "Which arc42 section records important, expensive, risky, or contentious architecture decisions, and which tracks risks and technical debt?",
+      "answerable": true,
+      "expected_answer": "Section 09 (Architecture Decisions) records important, expensive, risky, or contentious decisions, and Section 11 (Risks and Technical Debt) tracks known problems, risks, and technical debt.",
+      "gold_source": [
+        "02_software_architecture/arc42_overview.md"
+      ],
+      "gold_section": [
+        "The template sections"
+      ],
+      "gold_evidence": [
+        "Section 09",
+        "Architecture Decisions",
+        "Section 11",
+        "Risks and Technical Debt"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_012",
+      "question": "How many practical tips are listed for Section 01 (Introduction and Goals) and Section 05 (Building Block View) on the arc42 overview?",
+      "answerable": true,
+      "expected_answer": "25 tips for Section 01 and 28 tips for Section 05.",
+      "gold_source": [
+        "02_software_architecture/arc42_overview.md"
+      ],
+      "gold_section": [
+        "The template sections"
+      ],
+      "gold_evidence": [
+        "25 tips",
+        "28 tips"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_013",
+      "question": "What is the purpose of a 'Manual override' in the Azure Circuit Breaker pattern?",
+      "answerable": true,
+      "expected_answer": "When recovery time for a failing operation is extremely variable, a manual reset option enables an administrator to close a circuit breaker.",
+      "gold_source": [
+        "02_software_architecture/azure_circuit_breaker_pattern.md"
+      ],
+      "gold_section": [
+        "Problems and considerations"
+      ],
+      "gold_evidence": [
+        "Manual override",
+        "manual reset",
+        "administrator"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_014",
+      "question": "Why might a Circuit Breaker not fully protect an application from external services with long time-out periods?",
+      "answerable": true,
+      "expected_answer": "If the time-out period is long, concurrent requests can remain blocked holding critical resources before the circuit breaker trips.",
+      "gold_source": [
+        "02_software_architecture/azure_circuit_breaker_pattern.md"
+      ],
+      "gold_section": [
+        "Problems and considerations"
+      ],
+      "gold_evidence": [
+        "Inappropriate time-outs",
+        "long time-out periods"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "troubleshooting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_015",
+      "question": "How do Azure Monitor and the Circuit Breaker pattern work together in the Azure Architecture Center example?",
+      "answerable": true,
+      "expected_answer": "Azure Monitor acts as the centralized monitoring solution aggregating activity logs and alerting on demand spikes, while the application enforces circuit breaker policies and returns default or cached responses when short-circuited.",
+      "gold_source": [
+        "02_software_architecture/azure_circuit_breaker_pattern.md"
+      ],
+      "gold_section": [
+        "Example"
+      ],
+      "gold_evidence": [
+        "Azure Monitor",
+        "centralized monitoring",
+        "short-circuited"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "conceptual",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_016",
+      "question": "Which Envoy Proxy outlier detection parameter ejects upstream hosts after consecutive 5xx responses?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Envoy Proxy outlier detection is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "02_software_architecture",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_017",
+      "question": "What MADR (Markdown Architectural Decision Records) YAML frontmatter field tracks superseded ADRs?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: MADR YAML frontmatter is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "02_software_architecture",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_018",
+      "question": "How does the Outbox Pattern use Debezium CDC to publish domain events?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Outbox Pattern and Debezium CDC are not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "02_software_architecture",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_019",
+      "question": "What Minimum CommonMark specification version must OpenAPI v3.1 tooling support for rich text fields?",
+      "answerable": true,
+      "expected_answer": "CommonMark 0.27.",
+      "gold_source": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "Rich Text Formatting"
+      ],
+      "gold_evidence": [
+        "CommonMark 0.27"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_020",
+      "question": "In OpenAPI v3.1, which two fields in the License Object are mutually exclusive?",
+      "answerable": true,
+      "expected_answer": "The `identifier` field and the `url` field.",
+      "gold_source": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "License Object"
+      ],
+      "gold_evidence": [
+        "identifier",
+        "mutually exclusive",
+        "url"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "api_design",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_021",
+      "question": "What regex pattern must fixed field keys inside the OpenAPI v3.1 Components Object match?",
+      "answerable": true,
+      "expected_answer": "`^[a-zA-Z0-9\\.\\-_]+$`.",
+      "gold_source": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "Components Object"
+      ],
+      "gold_evidence": [
+        "Components Object",
+        "^[a-zA-Z0-9"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "api_design",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_022",
+      "question": "Why does OpenAPI v3.1 say `requestBody` SHOULD be avoided on GET, HEAD, and DELETE operations?",
+      "answerable": true,
+      "expected_answer": "In those HTTP methods the HTTP 1.1 specification (RFC7231) is vague and `requestBody` does not have well-defined semantics.",
+      "gold_source": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "Operation Object"
+      ],
+      "gold_evidence": [
+        "GET",
+        "HEAD",
+        "DELETE",
+        "well-defined semantics"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "api_design",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_023",
+      "question": "What happens to `allowEmptyValue` in an OpenAPI v3.1 Parameter Object when `style` is used and behavior is `n/a`?",
+      "answerable": true,
+      "expected_answer": "The value of `allowEmptyValue` SHALL be ignored (and its use is NOT RECOMMENDED).",
+      "gold_source": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "Parameter Object"
+      ],
+      "gold_evidence": [
+        "allowEmptyValue",
+        "SHALL be ignored"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "api_design",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_024",
+      "question": "What diagnostic information does FastAPI's `RequestValidationError` contain for logging invalid requests?",
+      "answerable": true,
+      "expected_answer": "It contains the file name and line where the validation error happens.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_handling_errors.md"
+      ],
+      "gold_section": [
+        "Use the RequestValidationError body"
+      ],
+      "gold_evidence": [
+        "RequestValidationError",
+        "file name and line"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "troubleshooting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_025",
+      "question": "Why does the FastAPI error handling tutorial recommend raising `HTTPException` instead of returning an error value?",
+      "answerable": true,
+      "expected_answer": "Because it is a Python exception, raising it immediately short-circuits execution, which becomes especially useful with Dependencies and Security.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_handling_errors.md"
+      ],
+      "gold_section": [
+        "Use HTTPException"
+      ],
+      "gold_evidence": [
+        "raising an exception over returning a value",
+        "Dependencies and Security"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_026",
+      "question": "In FastAPI's OAuth2 JWT guide, how can you avoid ID collisions in the JWT `sub` claim?",
+      "answerable": true,
+      "expected_answer": "Prefix the value of the `sub` key, for example with `username:`.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_oauth2_jwt.md"
+      ],
+      "gold_section": [
+        "Technical details about the JWT subject sub"
+      ],
+      "gold_evidence": [
+        "avoid ID collisions",
+        "sub",
+        "username:"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "api_design",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_027",
+      "question": "How do FastAPI dependencies integrate with OpenAPI schemas?",
+      "answerable": true,
+      "expected_answer": "All request declarations, validations, and requirements of dependencies and sub-dependencies are automatically integrated into the same OpenAPI schema.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_dependencies.md",
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "Integrated with OpenAPI",
+        "OpenAPI Object"
+      ],
+      "gold_evidence": [
+        "sub-dependencies",
+        "integrated in the same OpenAPI schema"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "multi_doc",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_028",
+      "question": "How does FastAPI `BackgroundTasks` differ from Celery task queues for retry persistence?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Celery task queues are not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "03_api_and_backend",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_029",
+      "question": "Which Pydantic v2 `@field_validator(mode='before')` argument receives raw JSON input?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Pydantic v2 @field_validator is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "03_api_and_backend",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_030",
+      "question": "What Spring WebFlux `WebClient` ExchangeFilterFunction logs HTTP 5xx retries?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Spring WebFlux WebClient is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "03_api_and_backend",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_031",
+      "question": "Why did Firefox 87 introduce the `network.cors_preflight.allow_client_cert` preference according to MDN?",
+      "answerable": true,
+      "expected_answer": "To allow TLS client certificates to be sent in CORS preflight requests for enterprise authentication services, even though it violates the Fetch specification.",
+      "gold_source": [
+        "04_frontend_engineering/mdn_cors_guide.md"
+      ],
+      "gold_section": [
+        "Preflighted requests"
+      ],
+      "gold_evidence": [
+        "network.cors_preflight.allow_client_cert",
+        "TLS client certificates"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "troubleshooting",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_032",
+      "question": "How do you configure the browser `Request` constructor in JavaScript to send cookies on a cross-origin CORS fetch?",
+      "answerable": true,
+      "expected_answer": "Pass `{ credentials: \"include\" }` to `new Request(url, { credentials: \"include\" })`.",
+      "gold_source": [
+        "04_frontend_engineering/mdn_cors_guide.md"
+      ],
+      "gold_section": [
+        "Requests with credentials"
+      ],
+      "gold_evidence": [
+        "credentials",
+        "include"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_033",
+      "question": "Since when has CORS been widely available across browsers according to the MDN guide?",
+      "answerable": true,
+      "expected_answer": "July 2015.",
+      "gold_source": [
+        "04_frontend_engineering/mdn_cors_guide.md"
+      ],
+      "gold_section": [
+        "Cross-Origin Resource Sharing (CORS)"
+      ],
+      "gold_evidence": [
+        "July 2015"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_034",
+      "question": "In Thinking in React, why is data that can be computed from existing state or props NOT state?",
+      "answerable": true,
+      "expected_answer": "If you can compute it based on existing state or props in your component, it definitely isn't state (keeping state minimal).",
+      "gold_source": [
+        "04_frontend_engineering/react_thinking_in_react.md"
+      ],
+      "gold_section": [
+        "Step 3: Find the minimal but complete representation of UI state"
+      ],
+      "gold_evidence": [
+        "compute it based on existing state or props",
+        "isn't state"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_035",
+      "question": "What is the first sub-step of Step 4 in Thinking in React when deciding where state should live?",
+      "answerable": true,
+      "expected_answer": "Identify every component that renders something based on that state.",
+      "gold_source": [
+        "04_frontend_engineering/react_thinking_in_react.md"
+      ],
+      "gold_section": [
+        "Step 4: Identify where your state should live"
+      ],
+      "gold_evidence": [
+        "Identify every component that renders something based on that state"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_036",
+      "question": "In Thinking in React, what is the difference between props and state regarding mutability?",
+      "answerable": true,
+      "expected_answer": "Props are passed into a component like function arguments and don't change inside it, whereas state is like a component's memory that lets it keep track of changing data.",
+      "gold_source": [
+        "04_frontend_engineering/react_thinking_in_react.md"
+      ],
+      "gold_section": [
+        "Props vs State"
+      ],
+      "gold_evidence": [
+        "Props vs State",
+        "component"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "comparison",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_037",
+      "question": "How does React Server Components (`'use server'`) serialize Promise props across the network boundary?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: React Server Components serialization is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "04_frontend_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_038",
+      "question": "Which MDN Cross-Origin-Opener-Policy (`COOP`) value isolates `SharedArrayBuffer` contexts?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: COOP / SharedArrayBuffer is not in the MDN CORS guide.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "04_frontend_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_039",
+      "question": "What TanStack Query `staleTime` default triggers background refetches on window focus?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: TanStack Query is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "04_frontend_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_040",
+      "question": "What is a self-referential foreign key in PostgreSQL?",
+      "answerable": true,
+      "expected_answer": "A foreign key constraint where the referenced ('other') table is the same table.",
+      "gold_source": [
+        "05_database_engineering/postgres_constraints.md"
+      ],
+      "gold_section": [
+        "5.5.5. Foreign Keys"
+      ],
+      "gold_evidence": [
+        "self-referential foreign key",
+        "same table"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_041",
+      "question": "What is the default `ON DELETE` action on a PostgreSQL foreign key if none is specified?",
+      "answerable": true,
+      "expected_answer": "`ON DELETE NO ACTION` (which allows deletion unless a referencing row still exists when checked).",
+      "gold_source": [
+        "05_database_engineering/postgres_constraints.md"
+      ],
+      "gold_section": [
+        "5.5.5. Foreign Keys"
+      ],
+      "gold_evidence": [
+        "default ON DELETE action",
+        "NO ACTION"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_042",
+      "question": "How do you define a PostgreSQL UNIQUE constraint across a group of columns?",
+      "answerable": true,
+      "expected_answer": "Write it as a table constraint with the column names separated by commas.",
+      "gold_source": [
+        "05_database_engineering/postgres_constraints.md"
+      ],
+      "gold_section": [
+        "5.5.3. Unique Constraints"
+      ],
+      "gold_evidence": [
+        "table constraint",
+        "column names separated by commas"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_043",
+      "question": "Why does PostgreSQL say creating an explicit NOT NULL constraint is preferable to `CHECK (column_name IS NOT NULL)`?",
+      "answerable": true,
+      "expected_answer": "While functionally equivalent, creating an explicit not-null constraint is more efficient in PostgreSQL.",
+      "gold_source": [
+        "05_database_engineering/postgres_constraints.md"
+      ],
+      "gold_section": [
+        "5.5.2. Not-Null Constraints"
+      ],
+      "gold_evidence": [
+        "functionally equivalent",
+        "explicit not-null constraint"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "comparison",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_044",
+      "question": "After creating a PostgreSQL index, does the developer need to manually keep it synchronized on table writes?",
+      "answerable": true,
+      "expected_answer": "No; once an index is created, the system updates the index automatically when the table is modified.",
+      "gold_source": [
+        "05_database_engineering/postgres_indexes.md"
+      ],
+      "gold_section": [
+        "11.1. Introduction"
+      ],
+      "gold_evidence": [
+        "update the index when the table is modified"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_045",
+      "question": "What happens in PostgreSQL when an error occurs inside a transaction block, and which commands are allowed afterward?",
+      "answerable": true,
+      "expected_answer": "The transaction enters an aborted state where all commands except `COMMIT` and `ROLLBACK` are rejected.",
+      "gold_source": [
+        "05_database_engineering/postgres_transactions.md"
+      ],
+      "gold_section": [
+        "3.4. Transactions"
+      ],
+      "gold_evidence": [
+        "aborted state",
+        "COMMIT",
+        "ROLLBACK"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "troubleshooting",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_046",
+      "question": "What happens to a PostgreSQL savepoint after you roll back to it, and how do you remove one you no longer need?",
+      "answerable": true,
+      "expected_answer": "After rolling back to a savepoint it continues to be defined so you can roll back to it again, or you can release it with `RELEASE SAVEPOINT`.",
+      "gold_source": [
+        "05_database_engineering/postgres_transactions.md"
+      ],
+      "gold_section": [
+        "3.4. Transactions"
+      ],
+      "gold_evidence": [
+        "continues to be defined",
+        "savepoint"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "procedural",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_047",
+      "question": "How does PostgreSQL `BRIN` index `pages_per_range` trade off index size for scan speed?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: BRIN pages_per_range is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "05_database_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_048",
+      "question": "Which `pg_basebackup` flag streams WAL files in parallel during a physical backup?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: pg_basebackup flags are not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "05_database_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_049",
+      "question": "What PostgreSQL `SERIALIZABLE` isolation error SQLSTATE code indicates a serialization failure?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: SQLSTATE 40001 / SERIALIZABLE isolation is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "05_database_engineering",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_050",
+      "question": "Which two passwordless protocols were created by the FIDO Alliance according to the OWASP Authentication Cheat Sheet?",
+      "answerable": true,
+      "expected_answer": "The Universal Authentication Framework (UAF) protocol and the Universal Second Factor (U2F) / FIDO2 protocols.",
+      "gold_source": [
+        "06_security/owasp_authentication_cheatsheet.md"
+      ],
+      "gold_section": [
+        "Use of authentication protocols that require no password"
+      ],
+      "gold_evidence": [
+        "FIDO",
+        "Universal Authentication Framework",
+        "UAF"
+      ],
+      "category": "06_security",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_051",
+      "question": "Why does OWASP Authentication Cheat Sheet require current password verification during a password-change flow?",
+      "answerable": true,
+      "expected_answer": "To ensure that the legitimate user is changing the password (e.g., mitigating abuse if a user left a session logged in on a public computer).",
+      "gold_source": [
+        "06_security/owasp_authentication_cheatsheet.md"
+      ],
+      "gold_section": [
+        "Change Password"
+      ],
+      "gold_evidence": [
+        "Current password verification",
+        "legitimate user"
+      ],
+      "category": "06_security",
+      "question_type": "troubleshooting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_052",
+      "question": "How does Relationship-Based Access Control (ReBAC) differ from RBAC in the OWASP Authorization Cheat Sheet?",
+      "answerable": true,
+      "expected_answer": "ReBAC assigns relationships between direct objects and direct users rather than only roles, enabling fine-grained permissions.",
+      "gold_source": [
+        "06_security/owasp_authorization_cheatsheet.md"
+      ],
+      "gold_section": [
+        "Recommendations"
+      ],
+      "gold_evidence": [
+        "ReBAC",
+        "direct objects",
+        "fine-grained permissions"
+      ],
+      "category": "06_security",
+      "question_type": "comparison",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_053",
+      "question": "What does the OWASP Authorization Cheat Sheet recommend regarding securing static resources?",
+      "answerable": true,
+      "expected_answer": "Static resources are often overlooked and must also be protected by proper authorization controls rather than assuming only databases need protection.",
+      "gold_source": [
+        "06_security/owasp_authorization_cheatsheet.md"
+      ],
+      "gold_section": [
+        "Recommendations"
+      ],
+      "gold_evidence": [
+        "securing static resources",
+        "overlooked"
+      ],
+      "category": "06_security",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_054",
+      "question": "How does OWASP CSRF Prevention recommend handling intentional cross-origin API endpoints when using Fetch Metadata?",
+      "answerable": true,
+      "expected_answer": "Whitelist explicit cross-origin flows (such as CORS JSON APIs, third-party integrations, or webhooks) and exempt those specific paths.",
+      "gold_source": [
+        "06_security/owasp_csrf_prevention_cheatsheet.md"
+      ],
+      "gold_section": [
+        "How to treat Fetch Metadata headers on the server-side"
+      ],
+      "gold_evidence": [
+        "Whitelist explicit cross-origin flows",
+        "webhooks"
+      ],
+      "category": "06_security",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_055",
+      "question": "When using `X-Forwarded-Host` in CSRF origin verification, what precaution does OWASP require?",
+      "answerable": true,
+      "expected_answer": "Use the `X-Forwarded-Host` header value only from trusted proxies, configuring the application to trust only known proxies.",
+      "gold_source": [
+        "06_security/owasp_csrf_prevention_cheatsheet.md"
+      ],
+      "gold_section": [
+        "Verifying Origin With Standard Headers"
+      ],
+      "gold_evidence": [
+        "X-Forwarded-Host",
+        "trusted proxies"
+      ],
+      "category": "06_security",
+      "question_type": "troubleshooting",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_056",
+      "question": "What minimum Argon2id parameters does the OWASP Password Storage Cheat Sheet recommend?",
+      "answerable": true,
+      "expected_answer": "19 MiB of memory, an iteration count of 2, and 1 degree of parallelism.",
+      "gold_source": [
+        "06_security/owasp_password_storage_cheatsheet.md"
+      ],
+      "gold_section": [
+        "Argon2id"
+      ],
+      "gold_evidence": [
+        "19 MiB",
+        "iteration count of 2",
+        "1 degree of parallelism"
+      ],
+      "category": "06_security",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_057",
+      "question": "Why should PBKDF2 be preferred when NIST SP 800-63B-4 or FIPS-140 compliance is required?",
+      "answerable": true,
+      "expected_answer": "Because PBKDF2 is permitted by NIST SP 800-63B-4 and has FIPS-140 validated implementations.",
+      "gold_source": [
+        "06_security/owasp_password_storage_cheatsheet.md"
+      ],
+      "gold_section": [
+        "PBKDF2"
+      ],
+      "gold_evidence": [
+        "PBKDF2",
+        "NIST SP 800-63B-4",
+        "FIPS-140"
+      ],
+      "category": "06_security",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_058",
+      "question": "What is a Hardware Security Module (HSM) according to the OWASP Secrets Management Cheat Sheet?",
+      "answerable": true,
+      "expected_answer": "A hardened, tamper-resistant physical device designed to securely generate, store, and manage cryptographic keys and perform cryptographic operations.",
+      "gold_source": [
+        "06_security/owasp_secrets_management_cheatsheet.md"
+      ],
+      "gold_section": [
+        "Hardware Security Module"
+      ],
+      "gold_evidence": [
+        "Hardware Security Module",
+        "tamper-resistant physical device"
+      ],
+      "category": "06_security",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_059",
+      "question": "Why does binding stored procedure arguments NOT automatically prevent SQL injection inside the procedure?",
+      "answerable": true,
+      "expected_answer": "Binding procedure arguments protects the call itself, not dynamic SQL constructed inside the stored procedure.",
+      "gold_source": [
+        "06_security/owasp_sql_injection_cheatsheet.md"
+      ],
+      "gold_section": [
+        "SQL Injection inside stored Procedures and Functions"
+      ],
+      "gold_evidence": [
+        "Binding procedure arguments protects the call",
+        "dynamic SQL constructed inside the procedure"
+      ],
+      "category": "06_security",
+      "question_type": "troubleshooting",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_060",
+      "question": "Why is `document.createElement()` considered a dangerous sink in OWASP XSS prevention if given untrusted input?",
+      "answerable": true,
+      "expected_answer": "Its argument selects the element name, so untrusted input must not be passed directly; use a constant or allowlist instead.",
+      "gold_source": [
+        "06_security/owasp_xss_prevention_cheatsheet.md"
+      ],
+      "gold_section": [
+        "DOM-based XSS Prevention"
+      ],
+      "gold_evidence": [
+        "document.createElement()",
+        "not a text sink",
+        "allowlist"
+      ],
+      "category": "06_security",
+      "question_type": "api_design",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_061",
+      "question": "Which OWASP GraphQL Cheat Sheet depth-limiting library prevents nested alias DoS queries?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: OWASP GraphQL Cheat Sheet is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "06_security",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_062",
+      "question": "What HTTP Strict-Transport-Security `max-age` seconds are required for HSTS preload submission?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: HSTS preload max-age is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "06_security",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_063",
+      "question": "Which WebAuthn `attestation` conveyance preference validates hardware TPM endorsements?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: WebAuthn attestation conveyance is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "06_security",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_064",
+      "question": "What OWASP Deserialization Cheat Sheet Java `ObjectInputFilter` pattern blocks gadget chains?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: OWASP Deserialization Cheat Sheet is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "06_security",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_065",
+      "question": "In pytest's parameterized SMTP fixture example, how many times do the two test functions run across different App and SMTP server instances?",
+      "answerable": true,
+      "expected_answer": "Each of the two test functions runs twice, against the different App instances and respective SMTP servers.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_fixtures_howto.rst"
+      ],
+      "gold_section": [
+        "Parametrizing fixtures"
+      ],
+      "gold_evidence": [
+        "two test functions each ran twice",
+        "smtp servers"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_066",
+      "question": "How many instances of a fixture does pytest cache at a time?",
+      "answerable": true,
+      "expected_answer": "Pytest only caches one instance of a fixture at a time.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_fixtures_howto.rst"
+      ],
+      "gold_section": [
+        "Scope"
+      ],
+      "gold_evidence": [
+        "caches one instance of a fixture at a time"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_067",
+      "question": "How does pytest's `usefixtures` marker attach a fixture like `cleandir` without passing it as a function argument?",
+      "answerable": true,
+      "expected_answer": "By decorating the test or class with `@pytest.mark.usefixtures('cleandir')`, pytest invokes the fixture without requiring a function parameter.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_fixtures_howto.rst"
+      ],
+      "gold_section": [
+        "usefixtures"
+      ],
+      "gold_evidence": [
+        "usefixtures",
+        "cleandir"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_068",
+      "question": "What does pytest's advanced assertion introspection do when a standard Python `assert` fails?",
+      "answerable": true,
+      "expected_answer": "It intelligently reports intermediate values of the assert expression.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_getting_started.rst"
+      ],
+      "gold_section": [
+        "Asserting that a certain exception is raised"
+      ],
+      "gold_evidence": [
+        "Advanced assertion introspection",
+        "intermediate values"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_069",
+      "question": "Why does pytest create a new class instance for each test method instead of sharing one instance across a test class?",
+      "answerable": true,
+      "expected_answer": "Sharing the same class instance would be detrimental to test isolation and promote poor test practices.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_getting_started.rst"
+      ],
+      "gold_section": [
+        "Grouping multiple tests in a class"
+      ],
+      "gold_evidence": [
+        "detrimental to test isolation",
+        "poor test practices"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_070",
+      "question": "What warning does pytest give about attributes added at the class level in a test class?",
+      "answerable": true,
+      "expected_answer": "Attributes added at class level are class attributes, so they will be shared between tests.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_getting_started.rst"
+      ],
+      "gold_section": [
+        "Grouping multiple tests in a class"
+      ],
+      "gold_evidence": [
+        "class attributes",
+        "shared between tests"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "troubleshooting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_071",
+      "question": "Which `pytest-cov` CLI option fails the build when branch coverage drops below 80%?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: pytest-cov is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "07_testing_and_quality",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_072",
+      "question": "What `unittest.mock.patch` `autospec=True` behavior validates mocked method signatures?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: unittest.mock.patch autospec is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "07_testing_and_quality",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_073",
+      "question": "How does Docker BuildKit handle unused stages in a multi-stage Dockerfile when `--target` is specified?",
+      "answerable": true,
+      "expected_answer": "BuildKit only builds the stages that the target stage depends on, skipping unrelated stages (e.g., if there is no dependency on `stage1`, it is skipped).",
+      "gold_source": [
+        "08_devops_and_cloud/docker_multistage_builds.md"
+      ],
+      "gold_section": [
+        "Differences between legacy builder and BuildKit"
+      ],
+      "gold_evidence": [
+        "BuildKit",
+        "skipped"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_074",
+      "question": "How are stages numbered by default in a Docker multi-stage build if you do not name them with `AS`?",
+      "answerable": true,
+      "expected_answer": "By integer number starting with 0 for the first `FROM` instruction.",
+      "gold_source": [
+        "08_devops_and_cloud/docker_multistage_builds.md"
+      ],
+      "gold_section": [
+        "Use multi-stage builds"
+      ],
+      "gold_evidence": [
+        "starting with 0",
+        "FROM instruction"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_075",
+      "question": "Which Kubernetes addon collects and stores container metrics?",
+      "answerable": true,
+      "expected_answer": "Container Resource Monitoring (Metrics Server / monitoring addon).",
+      "gold_source": [
+        "08_devops_and_cloud/k8s_cluster_components.md"
+      ],
+      "gold_section": [
+        "Addons"
+      ],
+      "gold_evidence": [
+        "collecting and storing container metrics"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_076",
+      "question": "What is the role of the container runtime in a Kubernetes cluster?",
+      "answerable": true,
+      "expected_answer": "Software responsible for running containers on nodes.",
+      "gold_source": [
+        "08_devops_and_cloud/k8s_cluster_components.md"
+      ],
+      "gold_section": [
+        "Node Components"
+      ],
+      "gold_evidence": [
+        "responsible for running containers"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_077",
+      "question": "At most how many backend endpoints does Kubernetes store in an `Endpoints` object before truncating?",
+      "answerable": true,
+      "expected_answer": "At most 1,000 possible backend endpoints.",
+      "gold_source": [
+        "08_devops_and_cloud/k8s_services.md"
+      ],
+      "gold_section": [
+        "EndpointSlices"
+      ],
+      "gold_evidence": [
+        "1000 possible backend endpoints",
+        "truncates"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "direct_factual",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_078",
+      "question": "What Docker-compatible environment variables does Kubernetes populate inside Pods for Services?",
+      "answerable": true,
+      "expected_answer": "Kubernetes provides environment variables compatible with Docker links for Services, provided the Services exist before the client Pods start.",
+      "gold_source": [
+        "08_devops_and_cloud/k8s_services.md"
+      ],
+      "gold_section": [
+        "Environment variables"
+      ],
+      "gold_evidence": [
+        "variables that are compatible with Docker",
+        "client Pods"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "conceptual",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_079",
+      "question": "Why does Kubernetes define the Service `type` field using nested functionality?",
+      "answerable": true,
+      "expected_answer": "Each level adds onto the previous level (e.g., NodePort builds on ClusterIP, LoadBalancer builds on NodePort).",
+      "gold_source": [
+        "08_devops_and_cloud/k8s_services.md"
+      ],
+      "gold_section": [
+        "Publishing Services (ServiceTypes)"
+      ],
+      "gold_evidence": [
+        "nested functionality",
+        "each level"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_080",
+      "question": "How do Docker Compose and Kubernetes Services both simplify multi-service networking for developers?",
+      "answerable": true,
+      "expected_answer": "Docker Compose manages services, networks, and volumes in a single YAML file across environments, while Kubernetes Services provide stable discovery and Docker-compatible environment variables for Pods.",
+      "gold_source": [
+        "08_devops_and_cloud/docker_compose_intro.md",
+        "08_devops_and_cloud/k8s_services.md"
+      ],
+      "gold_section": [
+        "Docker Compose",
+        "Services in Kubernetes"
+      ],
+      "gold_evidence": [
+        "services, networks, and volumes",
+        "compatible with Docker"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "multi_doc",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_081",
+      "question": "Which Kubernetes `NetworkPolicy` `podSelector` rule blocks egress to metadata IP 169.254.169.254?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: NetworkPolicy egress rules are not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "08_devops_and_cloud",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_082",
+      "question": "What `docker compose watch` action triggers an automatic container rebuild on `package.json` changes?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: docker compose watch is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "08_devops_and_cloud",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_083",
+      "question": "Which ArgoCD sync-wave annotation orders CRD installation before Deployment manifests?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: ArgoCD sync-wave annotations are not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "08_devops_and_cloud",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_084",
+      "question": "What Kubernetes `HorizontalPodAutoscaler` v2 `stabilizationWindowSeconds` prevents scale-down thrashing?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: HorizontalPodAutoscaler v2 is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "08_devops_and_cloud",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_085",
+      "question": "What are the five valid `mode` values for an entry in the GitHub Create a Tree API?",
+      "answerable": true,
+      "expected_answer": "`100644` (file blob), `100755` (executable blob), `040000` (subdirectory tree), `160000` (submodule commit), and `120000` (symlink blob).",
+      "gold_source": [
+        "09_git_and_repository_management/github_git_trees_api.md"
+      ],
+      "gold_section": [
+        "Parameters for Create a tree"
+      ],
+      "gold_evidence": [
+        "100644",
+        "100755",
+        "040000",
+        "160000",
+        "120000"
+      ],
+      "category": "09_git_and_repository_management",
+      "question_type": "api_design",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_086",
+      "question": "In the GitHub Create a Tree API, what two mutually exclusive fields can specify a file's contents or object?",
+      "answerable": true,
+      "expected_answer": "`content` (raw text written as a blob) or `sha` (`tree.sha`).",
+      "gold_source": [
+        "09_git_and_repository_management/github_git_trees_api.md"
+      ],
+      "gold_section": [
+        "Parameters for Create a tree"
+      ],
+      "gold_evidence": [
+        "content",
+        "tree.sha"
+      ],
+      "category": "09_git_and_repository_management",
+      "question_type": "api_design",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_087",
+      "question": "How does the GitHub tree creation API behave when you specify both a `tree` and a nested path modifying that tree?",
+      "answerable": true,
+      "expected_answer": "It accepts nested entries and overwrites the contents of the tree with the new path.",
+      "gold_source": [
+        "09_git_and_repository_management/github_git_trees_api.md"
+      ],
+      "gold_section": [
+        "Create a tree"
+      ],
+      "gold_evidence": [
+        "nested entries",
+        "overwrite the contents"
+      ],
+      "category": "09_git_and_repository_management",
+      "question_type": "api_design",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_088",
+      "question": "How should the `repo` path parameter be formatted for the GitHub Git Trees API regarding `.git` and case sensitivity?",
+      "answerable": true,
+      "expected_answer": "Provide the repository name without the `.git` extension; the name is not case sensitive.",
+      "gold_source": [
+        "09_git_and_repository_management/github_git_trees_api.md"
+      ],
+      "gold_section": [
+        "Parameters for Create a tree"
+      ],
+      "gold_evidence": [
+        "without the .git extension",
+        "not case sensitive"
+      ],
+      "category": "09_git_and_repository_management",
+      "question_type": "api_design",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_089",
+      "question": "Which `git bisect run` exit code tells Git to skip an untestable commit during binary search?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: git bisect is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "09_git_and_repository_management",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_090",
+      "question": "What GitHub REST API endpoint creates an annotated Git tag object?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: GitHub Git Tags API is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "09_git_and_repository_management",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_091",
+      "question": "How does Google's Error Messages course define the impact of good error messages on support and user self-help?",
+      "answerable": true,
+      "expected_answer": "Good error messages provide actionable information and reduce support burdens by enabling user self-help.",
+      "gold_source": [
+        "10_technical_writing/google_tech_writing_error_messages.md"
+      ],
+      "gold_section": [
+        "Why take this course?"
+      ],
+      "gold_evidence": [
+        "actionable information",
+        "reducing support burdens",
+        "self-help"
+      ],
+      "category": "10_technical_writing",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_092",
+      "question": "Does Google's Writing Helpful Error Messages course delve into technical implementation details like logging frameworks?",
+      "answerable": true,
+      "expected_answer": "No; it teaches writing and reviewing error messages that explain the problem and guide users, without delving into technical implementation.",
+      "gold_source": [
+        "10_technical_writing/google_tech_writing_error_messages.md"
+      ],
+      "gold_section": [
+        "Learning non-objectives"
+      ],
+      "gold_evidence": [
+        "does not delve into the technical implementation"
+      ],
+      "category": "10_technical_writing",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_093",
+      "question": "How many strategies to shorten sentences does Google Technical Writing One aim to teach?",
+      "answerable": true,
+      "expected_answer": "At least four strategies to shorten sentences.",
+      "gold_source": [
+        "10_technical_writing/google_tech_writing_one.md"
+      ],
+      "gold_section": [
+        "Learning objectives"
+      ],
+      "gold_evidence": [
+        "at least four strategies to shorten sentences"
+      ],
+      "category": "10_technical_writing",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_094",
+      "question": "Where should writers place key points in a technical document according to Google Technical Writing One?",
+      "answerable": true,
+      "expected_answer": "State key points at the start of each document.",
+      "gold_source": [
+        "10_technical_writing/google_tech_writing_one.md"
+      ],
+      "gold_section": [
+        "Learning objectives"
+      ],
+      "gold_evidence": [
+        "State key points at the start of each document"
+      ],
+      "category": "10_technical_writing",
+      "question_type": "procedural",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_095",
+      "question": "What OpenAPI `x-codeSamples` vendor extension renders multi-language snippets in Redoc?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Redoc x-codeSamples is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "10_technical_writing",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_096",
+      "question": "Which Diataxis quadrant separates reference documentation from how-to guides?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Diataxis framework is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "10_technical_writing",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_097",
+      "question": "What delivery timescale does the Agile Manifesto Principles recommend for delivering working software?",
+      "answerable": true,
+      "expected_answer": "From a couple of weeks to a couple of months, with a preference to the shorter timescale.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/agile_manifesto_principles.md"
+      ],
+      "gold_section": [
+        "Principles behind the Agile Manifesto"
+      ],
+      "gold_evidence": [
+        "couple of weeks to a couple of months"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_098",
+      "question": "What does the Agile Manifesto Principles say projects should give motivated individuals?",
+      "answerable": true,
+      "expected_answer": "Give them the environment and support they need, and trust them to get the job done.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/agile_manifesto_principles.md"
+      ],
+      "gold_section": [
+        "Principles behind the Agile Manifesto"
+      ],
+      "gold_evidence": [
+        "environment and support they need"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_099",
+      "question": "What does 'self-managing' mean for a Scrum Team in the 2020 Scrum Guide?",
+      "answerable": true,
+      "expected_answer": "They internally decide who does what, when, and how.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/scrum_guide_2020.md"
+      ],
+      "gold_section": [
+        "Scrum Team"
+      ],
+      "gold_evidence": [
+        "self-managing",
+        "internally decide"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_100",
+      "question": "Why is the Sprint considered a container event in the 2020 Scrum Guide?",
+      "answerable": true,
+      "expected_answer": "It is a container for all other Scrum events, each serving as a formal opportunity to inspect and adapt Scrum artifacts.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/scrum_guide_2020.md"
+      ],
+      "gold_section": [
+        "The Sprint"
+      ],
+      "gold_evidence": [
+        "container for all other events",
+        "inspect and adapt Scrum artifacts"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_101",
+      "question": "How does the 2020 Scrum Guide describe the flexibility of the Sprint Goal commitment?",
+      "answerable": true,
+      "expected_answer": "Although the Sprint Goal is a commitment by the Developers, it provides flexibility in terms of the exact work needed to achieve it.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/scrum_guide_2020.md"
+      ],
+      "gold_section": [
+        "Sprint Goal"
+      ],
+      "gold_evidence": [
+        "Sprint Goal is a commitment",
+        "flexibility in terms of the exact work"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_102",
+      "question": "How do the Agile Manifesto and the 2020 Scrum Guide empower teams to organize their own work?",
+      "answerable": true,
+      "expected_answer": "The Agile Manifesto notes that the best architectures, requirements, and designs emerge from self-organizing teams, while the 2020 Scrum Guide defines Scrum Teams as self-managing and cross-functional.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/agile_manifesto_principles.md",
+        "11_business_analysis_and_project_management/scrum_guide_2020.md"
+      ],
+      "gold_section": [
+        "Principles",
+        "Scrum Team"
+      ],
+      "gold_evidence": [
+        "best architectures, requirements, and designs",
+        "cross-functional",
+        "self-managing"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "multi_doc",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_103",
+      "question": "What Monte Carlo throughput simulation percentile does Kanban Guide suggest for Sprint forecasting?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Monte Carlo throughput forecasting is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_104",
+      "question": "Which BABOK v3 elicitation technique compares RACI matrices against stakeholder influence?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: BABOK v3 and RACI matrices are not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_105",
+      "question": "Which hash algorithm does scikit-learn's `HashingVectorizer` use under the hood?",
+      "answerable": true,
+      "expected_answer": "MurmurHash3.",
+      "gold_source": [
+        "12_ai_and_machine_learning/sklearn_tfidf_feature_extraction.md"
+      ],
+      "gold_section": [
+        "HashingVectorizer"
+      ],
+      "gold_evidence": [
+        "MurmurHash3"
+      ],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_106",
+      "question": "How does scikit-learn's `CountVectorizer` handle words in a test document that were not seen in the training corpus?",
+      "answerable": true,
+      "expected_answer": "Words not seen in the training corpus are completely ignored in future calls to the `transform` method.",
+      "gold_source": [
+        "12_ai_and_machine_learning/sklearn_tfidf_feature_extraction.md"
+      ],
+      "gold_section": [
+        "Common Vectorizer usage"
+      ],
+      "gold_evidence": [
+        "not seen in the training corpus"
+      ],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_107",
+      "question": "What should you do if documents are already pre-tokenized by an external package before passing them to scikit-learn's vectorizer?",
+      "answerable": true,
+      "expected_answer": "Store them in an appropriate structure and configure a custom analyzer/preprocessor (or pass a no-op callable).",
+      "gold_source": [
+        "12_ai_and_machine_learning/sklearn_tfidf_feature_extraction.md"
+      ],
+      "gold_section": [
+        "Customizing the vectorizer classes"
+      ],
+      "gold_evidence": [
+        "pre-tokenized by an external package"
+      ],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "procedural",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_108",
+      "question": "Why does scikit-learn's `CountVectorizer` return sparse matrices for token counts?",
+      "answerable": true,
+      "expected_answer": "Because most documents only use a small subset of vocabulary words, resulting in high-dimensional vectors with most entries valued at zero.",
+      "gold_source": [
+        "12_ai_and_machine_learning/sklearn_tfidf_feature_extraction.md"
+      ],
+      "gold_section": [
+        "Sparsity"
+      ],
+      "gold_evidence": [
+        "valued to zero"
+      ],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_109",
+      "question": "Who are the first two listed authors on the 'Attention Is All You Need' arXiv paper?",
+      "answerable": true,
+      "expected_answer": "Ashish Vaswani and Noam Shazeer.",
+      "gold_source": [
+        "12_ai_and_machine_learning/attention_is_all_you_need_arxiv.md"
+      ],
+      "gold_section": [
+        "Authors"
+      ],
+      "gold_evidence": [
+        "Ashish Vaswani",
+        "Noam Shazeer"
+      ],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_110",
+      "question": "What FlashAttention-2 SRAM tile block size eliminates HBM attention matrix writes?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: FlashAttention-2 is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_111",
+      "question": "Which scikit-learn `CalibratedClassifierCV` method fits Platt scaling sigmoid curves?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: CalibratedClassifierCV is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_112",
+      "question": "Which two arXiv subject classifications are assigned to Lewis et al.'s RAG paper (`2005.11401`)?",
+      "answerable": true,
+      "expected_answer": "Computation and Language (`cs.CL`) and Machine Learning (`cs.LG`).",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/lewis_rag_paper_arxiv.md"
+      ],
+      "gold_section": [
+        "Subjects"
+      ],
+      "gold_evidence": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_113",
+      "question": "At which conference was Li et al.'s 2010 LinUCB contextual-bandit paper presented?",
+      "answerable": true,
+      "expected_answer": "The Nineteenth International Conference on World Wide Web (WWW 2010) in Raleigh, NC, USA.",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/li_linucb_paper_arxiv.md"
+      ],
+      "gold_section": [
+        "Journal reference"
+      ],
+      "gold_evidence": [
+        "World Wide Web (WWW 2010)",
+        "Raleigh"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bv2_114",
+      "question": "How can multimodal AI introduce unique prompt injection risks according to OWASP LLM01?",
+      "answerable": true,
+      "expected_answer": "Malicious actors can exploit interactions between modalities (processing multiple data types simultaneously) to hide instructions.",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/owasp_llm_prompt_injection.md"
+      ],
+      "gold_section": [
+        "Multimodal AI"
+      ],
+      "gold_evidence": [
+        "multimodal AI",
+        "multiple data types"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_115",
+      "question": "How can an attacker use a hidden prompt inside a webpage summarized by an LLM to exfiltrate private conversation data?",
+      "answerable": true,
+      "expected_answer": "Hidden instructions cause the LLM to insert an image linking to an external URL, exfiltrating the private conversation.",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/owasp_llm_prompt_injection.md"
+      ],
+      "gold_section": [
+        "Scenarios"
+      ],
+      "gold_evidence": [
+        "insert an image linking to a URL",
+        "exfiltration"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "troubleshooting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_116",
+      "question": "What is a split malicious prompt attack in the OWASP LLM01 resume screening scenario?",
+      "answerable": true,
+      "expected_answer": "An attacker uploads a resume with split malicious prompts whose combined instructions manipulate the model into giving a positive evaluation.",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/owasp_llm_prompt_injection.md"
+      ],
+      "gold_section": [
+        "Scenarios"
+      ],
+      "gold_evidence": [
+        "split malicious prompts",
+        "resume"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "troubleshooting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_117",
+      "question": "How does OWASP LLM01's recommendation to segregate external content apply to RAG systems retrieving external documents?",
+      "answerable": true,
+      "expected_answer": "Segregating and identifying external content (such as retrieved documents) helps prevent untrusted data from altering model behavior or leaking sensitive system infrastructure.",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/owasp_llm_prompt_injection.md",
+        "13_RAG_and_agentic_systems/lewis_rag_paper_arxiv.md"
+      ],
+      "gold_section": [
+        "Prevention and Mitigation Strategies",
+        "Title"
+      ],
+      "gold_evidence": [
+        "Segregate and identify external content",
+        "Retrieval-Augmented Generation"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "multi_doc",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bv2_118",
+      "question": "What DSPy `MIPROv2` Bayesian optimizer hyperparameter tunes few-shot instruction candidates?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: DSPy MIPROv2 is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_119",
+      "question": "Which Milvus `IVF_PQ` index parameter controls sub-vector codebook centroids?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: Milvus IVF_PQ is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bv2_120",
+      "question": "What LlamaIndex `SubQuestionQueryEngine` callback emits synthesis span latencies?",
+      "answerable": false,
+      "expected_answer": "UNANSWERABLE: LlamaIndex SubQuestionQueryEngine is not in the KB.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "unanswerable_near_domain",
+      "difficulty": "medium"
+    }
+  ]
+}

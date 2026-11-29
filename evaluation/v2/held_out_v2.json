@@ -1,0 +1,250 @@
+{
+  "version": "2.0-campusdesk-held-out-frozen",
+  "corpus": "sample_docs/v2",
+  "chunk_config": {
+    "chunk_size": 100,
+    "overlap": 25
+  },
+  "questions": [
+    {
+      "id": "v2_held_01",
+      "category": "architectural",
+      "question": "How does Nginx route incoming HTTPS traffic between the API and static UI assets?",
+      "answerable": true,
+      "gold_chunk_ids": [2, 3],
+      "gold_sections": ["## 3. Inter-Component Data Flow"],
+      "gold_evidence_snippets": ["443", "/api/*", "campusdesk-api:8000"],
+      "reference_answer": "Nginx listens on port 443, forwards /api/* traffic to campusdesk-api:8000, and serves static Vite bundles for other paths."
+    },
+    {
+      "id": "v2_held_02",
+      "category": "architectural",
+      "question": "Which package handles Pydantic request validation and OpenAPI schema generation?",
+      "answerable": true,
+      "gold_chunk_ids": [1, 2],
+      "gold_sections": ["## 2. Internal Module Responsibilities"],
+      "gold_evidence_snippets": ["app/routers/", "OpenAPI"],
+      "reference_answer": "The app/routers/ package handles FastAPI route handlers, Pydantic request validation, and OpenAPI schema generation."
+    },
+    {
+      "id": "v2_held_03",
+      "category": "direct_technical",
+      "question": "What error code is returned with 409 Conflict when a room booking overlaps an existing reservation?",
+      "answerable": true,
+      "gold_chunk_ids": [5],
+      "gold_sections": ["## 2. Room Reservation Endpoints"],
+      "gold_evidence_snippets": ["ERR_SLOT_OCCUPIED", "409 Conflict"],
+      "reference_answer": "POST /api/v2/bookings returns 409 Conflict with error code ERR_SLOT_OCCUPIED."
+    },
+    {
+      "id": "v2_held_04",
+      "category": "direct_technical",
+      "question": "Which four claims are embedded inside CampusDesk JWT access tokens?",
+      "answerable": true,
+      "gold_chunk_ids": [7, 8],
+      "gold_sections": ["## 1. Password Hashing & Token Issuance"],
+      "gold_evidence_snippets": ["sub", "role", "dept", "exp"],
+      "reference_answer": "Access tokens carry the claims sub, role, dept, and exp."
+    },
+    {
+      "id": "v2_held_05",
+      "category": "architectural",
+      "question": "What capabilities are exclusive to ROLE_ADMIN in the CampusDesk RBAC hierarchy?",
+      "answerable": true,
+      "gold_chunk_ids": [9],
+      "gold_sections": ["## 3. Role-Based Access Control (RBAC)"],
+      "gold_evidence_snippets": ["ROLE_ADMIN", "audit log exports"],
+      "reference_answer": "ROLE_ADMIN grants room inventory creation, technician assignment overrides, and audit log exports."
+    },
+    {
+      "id": "v2_held_06",
+      "category": "direct_technical",
+      "question": "What rate limit applies specifically to the /api/v2/auth/token login endpoint?",
+      "answerable": true,
+      "gold_chunk_ids": [9, 10],
+      "gold_sections": ["## 4. API Rate Limiting & CORS"],
+      "gold_evidence_snippets": ["10 requests per minute", "/api/v2/auth/token"],
+      "reference_answer": "Redis enforces a limit of 10 requests per minute per client IP on /api/v2/auth/token."
+    },
+    {
+      "id": "v2_held_07",
+      "category": "lexical_gap",
+      "question": "Which environment variable controls which browser origins may call the backend across domains?",
+      "answerable": true,
+      "gold_chunk_ids": [10],
+      "gold_sections": ["## 4. API Rate Limiting & CORS"],
+      "gold_evidence_snippets": ["CORS_ALLOWED_ORIGINS"],
+      "reference_answer": "Cross-origin requests are restricted to origins listed in CORS_ALLOWED_ORIGINS (default http://localhost:3000)."
+    },
+    {
+      "id": "v2_held_08",
+      "category": "direct_technical",
+      "question": "What four lifecycle states can a row in the bookings table transition through?",
+      "answerable": true,
+      "gold_chunk_ids": [11, 12],
+      "gold_sections": ["## 1. Core PostgreSQL Tables"],
+      "gold_evidence_snippets": ["PENDING_CONFIRMATION", "CONFIRMED", "CANCELLED", "EXPIRED"],
+      "reference_answer": "The bookings status enum supports PENDING_CONFIRMATION, CONFIRMED, CANCELLED, and EXPIRED."
+    },
+    {
+      "id": "v2_held_09",
+      "category": "direct_technical",
+      "question": "Where are Alembic migration revision files stored in the repository?",
+      "answerable": true,
+      "gold_chunk_ids": [12, 13],
+      "gold_sections": ["## 3. Alembic Schema Migrations"],
+      "gold_evidence_snippets": ["backend/alembic/versions/", "0001_init_schema.py"],
+      "reference_answer": "Alembic revision scripts live in backend/alembic/versions/ using sequential prefixes like 0001_init_schema.py."
+    },
+    {
+      "id": "v2_held_10",
+      "category": "lexical_gap",
+      "question": "Which command runs the backend unit and integration test suite?",
+      "answerable": true,
+      "gold_chunk_ids": [15],
+      "gold_sections": ["## 2. Local Container & Test Commands"],
+      "gold_evidence_snippets": ["pytest -q tests/api"],
+      "reference_answer": "Backend tests run via pytest -q tests/api inside the campusdesk-api directory."
+    },
+    {
+      "id": "v2_held_11",
+      "category": "architectural",
+      "question": "How does the API expose Prometheus telemetry for latency and booking conflicts?",
+      "answerable": true,
+      "gold_chunk_ids": [16],
+      "gold_sections": ["## 3. Production Docker & Kubernetes Setup"],
+      "gold_evidence_snippets": ["GET /metrics", "Prometheus"],
+      "reference_answer": "GET /metrics exposes Prometheus-format counters for HTTP latency and booking conflicts."
+    },
+    {
+      "id": "v2_held_12",
+      "category": "lexical_gap",
+      "question": "What operational issue can cause valid JWTs to fail prematurely with 401 on worker nodes?",
+      "answerable": true,
+      "gold_chunk_ids": [18],
+      "gold_sections": ["## 2. Authentication & Rate-Limit Errors"],
+      "gold_evidence_snippets": ["30 seconds", "chronyd"],
+      "reference_answer": "If worker node clocks drift by more than 30 seconds, synchronize NTP using chronyd."
+    },
+    {
+      "id": "v2_held_13",
+      "category": "lexical_gap",
+      "question": "Which configuration library loads environment variables from .env into campusdesk-api?",
+      "answerable": true,
+      "gold_chunk_ids": [14],
+      "gold_sections": ["## 1. Required Environment Variables"],
+      "gold_evidence_snippets": ["pydantic-settings"],
+      "reference_answer": "campusdesk-api reads configuration via pydantic-settings from environment variables or .env."
+    },
+    {
+      "id": "v2_held_14",
+      "category": "architectural",
+      "question": "Which asynchronous PostgreSQL driver and URI scheme are configured in DATABASE_URL?",
+      "answerable": true,
+      "gold_chunk_ids": [14],
+      "gold_sections": ["## 1. Required Environment Variables"],
+      "gold_evidence_snippets": ["DATABASE_URL", "postgresql+asyncpg"],
+      "reference_answer": "DATABASE_URL uses the postgresql+asyncpg async connection string scheme."
+    },
+    {
+      "id": "v2_held_15",
+      "category": "unanswerable",
+      "question": "What is the maximum file size limit for uploading building floorplan PDFs?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_16",
+      "category": "unanswerable",
+      "question": "Which Jaeger collector endpoint receives OpenTelemetry distributed trace spans?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_17",
+      "category": "unanswerable",
+      "question": "What Google Calendar API scope synchronizes room reservations to student calendars?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_18",
+      "category": "unanswerable",
+      "question": "How is Memcached configured for caching static building directory lookups?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_19",
+      "category": "unanswerable",
+      "question": "What is the university's annual cloud hosting budget for CampusDesk?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_20",
+      "category": "unanswerable",
+      "question": "Which DynamoDB global table replicates ticket audit events across regions?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_21",
+      "category": "unanswerable",
+      "question": "What Helm chart version deploys the Istio service mesh sidecar proxy?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_22",
+      "category": "unanswerable",
+      "question": "Which WebAuthn FIDO2 relying-party ID enables hardware passkey login?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_23",
+      "category": "unanswerable",
+      "question": "What Jenkinsfile stage publishes nightly Selenium browser test artifacts?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_held_24",
+      "category": "unanswerable",
+      "question": "How many GPU workers are allocated for automated ticket summarization?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    }
+  ]
+}

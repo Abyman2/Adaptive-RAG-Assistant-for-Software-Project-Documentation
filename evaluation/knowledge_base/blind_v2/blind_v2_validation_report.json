@@ -1,0 +1,105 @@
+{
+  "dataset": "blind_v2",
+  "total_questions": 120,
+  "answerable": 84,
+  "unanswerable": 36,
+  "profiles_validated": [
+    "original",
+    "boilerplate_only",
+    "full_cleaning"
+  ],
+  "existing_questions_checked": 270,
+  "category_distribution": {
+    "01_requirements_engineering": {
+      "total": 9,
+      "answerable": 6,
+      "unanswerable": 3
+    },
+    "02_software_architecture": {
+      "total": 9,
+      "answerable": 6,
+      "unanswerable": 3
+    },
+    "03_api_and_backend": {
+      "total": 12,
+      "answerable": 9,
+      "unanswerable": 3
+    },
+    "04_frontend_engineering": {
+      "total": 9,
+      "answerable": 6,
+      "unanswerable": 3
+    },
+    "05_database_engineering": {
+      "total": 10,
+      "answerable": 7,
+      "unanswerable": 3
+    },
+    "06_security": {
+      "total": 15,
+      "answerable": 11,
+      "unanswerable": 4
+    },
+    "07_testing_and_quality": {
+      "total": 8,
+      "answerable": 6,
+      "unanswerable": 2
+    },
+    "08_devops_and_cloud": {
+      "total": 12,
+      "answerable": 8,
+      "unanswerable": 4
+    },
+    "09_git_and_repository_management": {
+      "total": 6,
+      "answerable": 4,
+      "unanswerable": 2
+    },
+    "10_technical_writing": {
+      "total": 6,
+      "answerable": 4,
+      "unanswerable": 2
+    },
+    "11_business_analysis_and_project_management": {
+      "total": 8,
+      "answerable": 6,
+      "unanswerable": 2
+    },
+    "12_ai_and_machine_learning": {
+      "total": 7,
+      "answerable": 5,
+      "unanswerable": 2
+    },
+    "13_RAG_and_agentic_systems": {
+      "total": 9,
+      "answerable": 6,
+      "unanswerable": 3
+    }
+  },
+  "question_type_distribution": {
+    "procedural": 11,
+    "conceptual": 19,
+    "direct_factual": 26,
+    "multi_doc": 5,
+    "unanswerable_near_domain": 36,
+    "troubleshooting": 10,
+    "api_design": 10,
+    "comparison": 3
+  },
+  "evidence_failures": [],
+  "max_word_jaccard_vs_all_prior": 0.4783,
+  "max_word_jaccard_pair": [
+    "bv2_085",
+    "blind_v1.json:blind_086",
+    0.4783
+  ],
+  "jaccard_violations_ge_0_50": [],
+  "max_semantic_cosine_vs_all_prior": 0.7788,
+  "max_semantic_pair": [
+    "bv2_073",
+    "blind_v1.json:blind_073",
+    0.7788
+  ],
+  "semantic_violations_ge_0_78": [],
+  "status": "PASS"
+}

@@ -1,0 +1,330 @@
+{
+  "version": "2.0-bandit-train",
+  "document": "sample_docs/sample_project.md",
+  "chunk_config": {
+    "chunk_size": 100,
+    "overlap": 25
+  },
+  "questions": [
+    {
+      "id": "train_01",
+      "category": "direct_technical",
+      "question": "What is the primary relational database system utilized by UniServe?",
+      "answerable": true,
+      "gold_chunk_ids": [1, 6],
+      "gold_sections": ["## 2. Technology Stack & Frameworks", "## 6. Database Architecture and Schema Migrations"],
+      "gold_evidence_snippets": ["PostgreSQL 15"],
+      "reference_answer": "PostgreSQL 15 relational database cluster."
+    },
+    {
+      "id": "train_02",
+      "category": "direct_technical",
+      "question": "Which backend Java framework and version is running in the core service?",
+      "answerable": true,
+      "gold_chunk_ids": [0, 1],
+      "gold_sections": ["## 2. Technology Stack & Frameworks"],
+      "gold_evidence_snippets": ["Spring Boot 3.2", "Java 17 LTS"],
+      "reference_answer": "Spring Boot 3.2 built on Java 17 LTS runtime."
+    },
+    {
+      "id": "train_03",
+      "category": "direct_technical",
+      "question": "What port does the frontend Vite dev server bind to locally?",
+      "answerable": true,
+      "gold_chunk_ids": [2],
+      "gold_sections": ["## 3. Frontend Architecture and Client Configuration"],
+      "gold_evidence_snippets": ["port 5173", "5173"],
+      "reference_answer": "Port 5173 (http://localhost:5173)."
+    },
+    {
+      "id": "train_04",
+      "category": "lexical_gap",
+      "question": "Which terminal command executes pending database migrations outside normal startup?",
+      "answerable": true,
+      "gold_chunk_ids": [6],
+      "gold_sections": ["## 6. Database Architecture and Schema Migrations"],
+      "gold_evidence_snippets": ["./mvnw flyway:migrate"],
+      "reference_answer": "./mvnw flyway:migrate executes pending migrations."
+    },
+    {
+      "id": "train_05",
+      "category": "lexical_gap",
+      "question": "Which security component intercepts incoming requests to inspect cryptographic tokens?",
+      "answerable": true,
+      "gold_chunk_ids": [5],
+      "gold_sections": ["## 5. Security, Authentication, and Access Control"],
+      "gold_evidence_snippets": ["JwtAuthenticationFilter", "Bearer token"],
+      "reference_answer": "JwtAuthenticationFilter intercepts requests to validate Bearer tokens."
+    },
+    {
+      "id": "train_06",
+      "category": "architectural",
+      "question": "What is the maximum pool size configured for the HikariCP connection pool?",
+      "answerable": true,
+      "gold_chunk_ids": [6, 7],
+      "gold_sections": ["## 6. Database Architecture and Schema Migrations"],
+      "gold_evidence_snippets": ["HikariCP", "maximum pool size of 20"],
+      "reference_answer": "HikariCP has a default maximum pool size of 20 connections."
+    },
+    {
+      "id": "train_07",
+      "category": "architectural",
+      "question": "Which controller coordinates real-time customer and provider communications?",
+      "answerable": true,
+      "gold_chunk_ids": [7],
+      "gold_sections": ["## 7. Event-Driven Messaging and Real-Time Communication"],
+      "gold_evidence_snippets": ["MessageController"],
+      "reference_answer": "MessageController manages real-time messaging."
+    },
+    {
+      "id": "train_08",
+      "category": "direct_technical",
+      "question": "What is the expiration window for JWT access tokens and refresh tokens?",
+      "answerable": true,
+      "gold_chunk_ids": [5],
+      "gold_sections": ["## 5. Security, Authentication, and Access Control"],
+      "gold_evidence_snippets": ["60-minute expiry", "7 days"],
+      "reference_answer": "Access tokens expire in 60 minutes and refresh tokens in 7 days."
+    },
+    {
+      "id": "train_09",
+      "category": "direct_technical",
+      "question": "Which HTTP endpoint allows checking basic application health status?",
+      "answerable": true,
+      "gold_chunk_ids": [9],
+      "gold_sections": ["## 8. Deployment, CI/CD, and Observability"],
+      "gold_evidence_snippets": ["/actuator/health"],
+      "reference_answer": "Application health status is accessible at /actuator/health."
+    },
+    {
+      "id": "train_10",
+      "category": "direct_technical",
+      "question": "What base Linux image is used in Docker multi-stage container builds?",
+      "answerable": true,
+      "gold_chunk_ids": [8],
+      "gold_sections": ["## 8. Deployment, CI/CD, and Observability"],
+      "gold_evidence_snippets": ["Eclipse Temurin 17 Alpine Linux"],
+      "reference_answer": "Eclipse Temurin 17 Alpine Linux."
+    },
+    {
+      "id": "train_11",
+      "category": "architectural",
+      "question": "Which Kafka topic publishes events when new service orders are created?",
+      "answerable": true,
+      "gold_chunk_ids": [8],
+      "gold_sections": ["## 7. Event-Driven Messaging and Real-Time Communication"],
+      "gold_evidence_snippets": ["orders.events"],
+      "reference_answer": "The orders.events topic receives service request updates."
+    },
+    {
+      "id": "train_12",
+      "category": "architectural",
+      "question": "Which Kafka topic is consumed by downstream notification microservices?",
+      "answerable": true,
+      "gold_chunk_ids": [8],
+      "gold_sections": ["## 7. Event-Driven Messaging and Real-Time Communication"],
+      "gold_evidence_snippets": ["notifications.events"],
+      "reference_answer": "The notifications.events topic is consumed to dispatch SMS and email updates."
+    },
+    {
+      "id": "train_13",
+      "category": "lexical_gap",
+      "question": "What in-memory database caches active session state and provider locations?",
+      "answerable": true,
+      "gold_chunk_ids": [1],
+      "gold_sections": ["## 2. Technology Stack & Frameworks"],
+      "gold_evidence_snippets": ["Redis 7"],
+      "reference_answer": "Redis 7 cluster provides session storage and geospatial provider indexing."
+    },
+    {
+      "id": "train_14",
+      "category": "direct_technical",
+      "question": "What build script compiles frontend production release assets?",
+      "answerable": true,
+      "gold_chunk_ids": [3],
+      "gold_sections": ["## 3. Frontend Architecture and Client Configuration"],
+      "gold_evidence_snippets": ["npm run build"],
+      "reference_answer": "Production build artifacts are compiled via npm run build."
+    },
+    {
+      "id": "train_15",
+      "category": "direct_technical",
+      "question": "Which endpoint accepts credentials for user authentication?",
+      "answerable": true,
+      "gold_chunk_ids": [5],
+      "gold_sections": ["## 5. Security, Authentication, and Access Control"],
+      "gold_evidence_snippets": ["POST /api/v1/auth/login"],
+      "reference_answer": "POST /api/v1/auth/login handles client authentication."
+    },
+    {
+      "id": "train_16",
+      "category": "architectural",
+      "question": "What state management tool handles client-side UI state?",
+      "answerable": true,
+      "gold_chunk_ids": [3],
+      "gold_sections": ["## 3. Frontend Architecture and Client Configuration"],
+      "gold_evidence_snippets": ["Zustand"],
+      "reference_answer": "Zustand handles client-side state."
+    },
+    {
+      "id": "train_17",
+      "category": "architectural",
+      "question": "Which tier encapsulates business logic and dispatch domain events?",
+      "answerable": true,
+      "gold_chunk_ids": [3, 4],
+      "gold_sections": ["## 4. Backend Architecture and Layered Design"],
+      "gold_evidence_snippets": ["transactional business logic"],
+      "reference_answer": "The Service Tier encapsulates transactional business logic and domain invariants."
+    },
+    {
+      "id": "train_18",
+      "category": "direct_technical",
+      "question": "What port does the Spring Boot backend server listen on locally?",
+      "answerable": true,
+      "gold_chunk_ids": [4],
+      "gold_sections": ["## 4. Backend Architecture and Layered Design"],
+      "gold_evidence_snippets": ["port 8080"],
+      "reference_answer": "The Spring Boot backend listens on port 8080."
+    },
+    {
+      "id": "train_19",
+      "category": "direct_technical",
+      "question": "Which cloud provider hosts staging builds with automated PR previews?",
+      "answerable": true,
+      "gold_chunk_ids": [2, 9],
+      "gold_sections": ["## 2. Technology Stack & Frameworks", "## 8. Deployment, CI/CD, and Observability"],
+      "gold_evidence_snippets": ["Railway"],
+      "reference_answer": "Railway cloud infrastructure hosts automated PR preview environments."
+    },
+    {
+      "id": "train_20",
+      "category": "lexical_gap",
+      "question": "What coordination service manages the Apache Kafka distributed broker cluster?",
+      "answerable": true,
+      "gold_chunk_ids": [1],
+      "gold_sections": ["## 2. Technology Stack & Frameworks"],
+      "gold_evidence_snippets": ["Zookeeper"],
+      "reference_answer": "Apache Kafka distributed broker operates with Zookeeper coordination."
+    },
+    {
+      "id": "train_21",
+      "category": "unanswerable",
+      "question": "What is the AWS monthly budget ceiling allocated for cloud infrastructure?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_22",
+      "category": "unanswerable",
+      "question": "What Stripe secret key or webhook signing secret is configured for payments?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_23",
+      "category": "unanswerable",
+      "question": "How are GraphQL resolvers structured for querying technician profiles?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_24",
+      "category": "unanswerable",
+      "question": "Which MongoDB replica set hosts customer audit logs?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_25",
+      "category": "unanswerable",
+      "question": "What is the password hashing algorithm used for legacy user accounts?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_26",
+      "category": "unanswerable",
+      "question": "How do engineers trigger blue-green canary deployments via Spinnaker pipelines?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_27",
+      "category": "unanswerable",
+      "question": "What Elasticsearch index stores full-text invoice settlement records?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_28",
+      "category": "unanswerable",
+      "question": "Which RabbitMQ exchange routes customer SMS notifications?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_29",
+      "category": "unanswerable",
+      "question": "What Python FastAPI microservice calculates technician travel duration?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_30",
+      "category": "unanswerable",
+      "question": "What OAuth2 client ID is used for Google Social Login integration?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_31",
+      "category": "unanswerable",
+      "question": "What Redis memory eviction policy is enforced when cache capacity hits 90%?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "train_32",
+      "category": "unanswerable",
+      "question": "Which gRPC protocol buffer definition governs the invoice calculation service?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    }
+  ]
+}

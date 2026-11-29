@@ -22,6 +22,14 @@ os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
 from src.document_loader import load_document, load_directory, SUPPORTED_EXTENSIONS
 from src.chunker import process_documents
+from src.ingestion import (
+    DEFAULT_CLEANING_PROFILE,
+    DEFAULT_KB_DIR,
+    ingest_directory,
+    ingest_documents,
+    ingest_single_file,
+)
+from src.kb_cleaner import VALID_CLEANING_PROFILES
 from src.retriever import SemanticRetriever
 from src.adaptive_retrieval import AdaptiveRetriever
 from src.generator import AnswerGenerator
@@ -185,7 +193,7 @@ st.markdown("""
 def load_models():
     """Load and cache the dense retriever, adaptive controller, generator, and baseline."""
     semantic = SemanticRetriever()
-    adaptive = AdaptiveRetriever(semantic, min_threshold=0.31)
+    adaptive = AdaptiveRetriever(semantic, min_threshold=0.42)
     generator = AnswerGenerator()
     baseline = TfidfBaseline()
     
@@ -206,19 +214,32 @@ def clean_generated_answer(raw_answer: str) -> str:
     return ans
 
 
-def ensure_workspace_initialized(semantic, baseline):
-    """Auto-load UniServe sample project on first startup if workspace is empty."""
+def ensure_workspace_initialized(semantic, baseline, profile: str = DEFAULT_CLEANING_PROFILE):
+    """Auto-load the validated Knowledge Base (boilerplate_only by default) on startup."""
+    if "cleaning_profile" not in st.session_state:
+        st.session_state.cleaning_profile = profile
     if "documents" not in st.session_state or not st.session_state.get("indexed", False):
-        sample_path = Path("sample_docs/sample_project.md")
-        if sample_path.exists():
-            doc = load_document(sample_path)
-            st.session_state.documents = [doc]
-            st.session_state.active_project_name = "UniServe Architecture"
-            st.session_state.chunks = process_documents([doc], chunk_size=100, overlap=25)
-            semantic.index(st.session_state.chunks)
-            baseline.index(st.session_state.chunks)
+        active_profile = st.session_state.cleaning_profile
+        if DEFAULT_KB_DIR.is_dir():
+            docs, chunks, _ = ingest_directory(DEFAULT_KB_DIR, profile=active_profile)
+            st.session_state.documents = docs
+            st.session_state.active_project_name = f"SE Knowledge Base ({active_profile})"
+            st.session_state.chunks = chunks
+            semantic.index(chunks)
+            baseline.index(chunks)
             st.session_state.indexed = True
             st.session_state.query_history = []
+        else:
+            sample_path = Path("sample_docs/sample_project.md")
+            if sample_path.exists():
+                docs, chunks, _ = ingest_single_file(sample_path, profile=active_profile)
+                st.session_state.documents = docs
+                st.session_state.active_project_name = f"UniServe Architecture ({active_profile})"
+                st.session_state.chunks = chunks
+                semantic.index(chunks)
+                baseline.index(chunks)
+                st.session_state.indexed = True
+                st.session_state.query_history = []
 
 
 def main():
@@ -232,7 +253,7 @@ def main():
     if "expanded_thresh" not in st.session_state:
         st.session_state.expanded_thresh = 0.35
     if "min_thresh" not in st.session_state:
-        st.session_state.min_thresh = 0.31
+        st.session_state.min_thresh = 0.42
 
     # Sync adaptive retriever with current session thresholds
     adaptive.focused_threshold = st.session_state.focused_thresh
@@ -395,34 +416,83 @@ def main():
             st.caption("Manage active documentation, ingest code repositories, or upload specification files.")
 
             with st.expander("📥 Ingest New Project or Local Directory", expanded=False):
-                dir_path = st.text_input("Enter local project folder path:", placeholder="e.g. C:/Projects/my-app")
-                if st.button("Scan & Index Local Folder", use_container_width=True) and dir_path:
-                    target_dir = Path(dir_path)
-                    if target_dir.is_dir():
-                        with st.spinner("Indexing directory files..."):
-                            docs = load_directory(target_dir)
-                            if docs:
-                                st.session_state.documents = docs
-                                st.session_state.active_project_name = target_dir.name
-                                st.session_state.chunks = process_documents(docs, chunk_size=100, overlap=25)
-                                semantic.index(st.session_state.chunks)
-                                baseline.index(st.session_state.chunks)
-                                st.session_state.indexed = True
-                                st.toast(f"Indexed {len(docs)} files!", icon="🚀")
-                                st.rerun()
-                            else:
-                                st.error("No supported documentation files found.")
-                    else:
-                        st.error("Directory not found.")
+                selected_profile = st.selectbox(
+                    "Cleaning Profile:",
+                    list(VALID_CLEANING_PROFILES),
+                    index=list(VALID_CLEANING_PROFILES).index(
+                        st.session_state.get("cleaning_profile", DEFAULT_CLEANING_PROFILE)
+                    ),
+                    help="boilerplate_only is the validated Stage 10 production default.",
+                )
+                if selected_profile != st.session_state.get("cleaning_profile"):
+                    st.session_state.cleaning_profile = selected_profile
 
-                if st.button("Reset to Default UniServe Specification", use_container_width=True):
+                dir_path = st.text_input("Enter local project folder path:", placeholder="e.g. C:/Projects/my-app")
+                col_replace, col_append = st.columns(2)
+                with col_replace:
+                    if st.button("Replace & Index Folder", use_container_width=True) and dir_path:
+                        target_dir = Path(dir_path)
+                        if target_dir.is_dir():
+                            with st.spinner("Indexing directory files..."):
+                                docs, chunks, dupes = ingest_directory(target_dir, profile=selected_profile)
+                                if docs:
+                                    st.session_state.documents = docs
+                                    st.session_state.active_project_name = f"{target_dir.name} ({selected_profile})"
+                                    st.session_state.chunks = chunks
+                                    semantic.index(chunks)
+                                    baseline.index(chunks)
+                                    st.session_state.indexed = True
+                                    st.toast(f"Indexed {len(docs)} files ({len(dupes)} duplicates skipped)!", icon="🚀")
+                                    st.rerun()
+                                else:
+                                    st.error("No supported documentation files found.")
+                        else:
+                            st.error("Directory not found.")
+                with col_append:
+                    if st.button("Append New Docs (Dedup)", use_container_width=True) and dir_path:
+                        target_dir = Path(dir_path)
+                        if target_dir.is_dir():
+                            with st.spinner("Appending non-duplicate files..."):
+                                existing_hashes = {d.get("orig_sha256") for d in st.session_state.documents if d.get("orig_sha256")}
+                                new_docs, new_chunks, dupes = ingest_directory(
+                                    target_dir,
+                                    profile=selected_profile,
+                                    existing_hashes=existing_hashes,
+                                    start_doc_id=len(st.session_state.documents),
+                                )
+                                if new_docs:
+                                    st.session_state.documents.extend(new_docs)
+                                    base_gid = len(st.session_state.chunks)
+                                    for offset, c in enumerate(new_chunks):
+                                        c["global_id"] = base_gid + offset
+                                    st.session_state.chunks.extend(new_chunks)
+                                    semantic.index(st.session_state.chunks)
+                                    baseline.index(st.session_state.chunks)
+                                    st.toast(f"Added {len(new_docs)} new files ({len(dupes)} duplicates skipped)!", icon="✅")
+                                    st.rerun()
+                                else:
+                                    st.info(f"No new documents added ({len(dupes)} duplicates skipped).")
+                        else:
+                            st.error("Directory not found.")
+
+                if st.button("Reload Default SE Knowledge Base", use_container_width=True) and DEFAULT_KB_DIR.is_dir():
+                    docs, chunks, _ = ingest_directory(DEFAULT_KB_DIR, profile=selected_profile)
+                    st.session_state.documents = docs
+                    st.session_state.active_project_name = f"SE Knowledge Base ({selected_profile})"
+                    st.session_state.chunks = chunks
+                    semantic.index(chunks)
+                    baseline.index(chunks)
+                    st.toast(f"Loaded {len(docs)} KB docs ({selected_profile})!", icon="✅")
+                    st.rerun()
+
+                if st.button("Load UniServe Sample Specification", use_container_width=True):
                     sample_path = Path("sample_docs/sample_project.md")
-                    doc = load_document(sample_path)
-                    st.session_state.documents = [doc]
-                    st.session_state.active_project_name = "UniServe Architecture"
-                    st.session_state.chunks = process_documents([doc], chunk_size=100, overlap=25)
-                    semantic.index(st.session_state.chunks)
-                    baseline.index(st.session_state.chunks)
+                    docs, chunks, _ = ingest_single_file(sample_path, profile=selected_profile)
+                    st.session_state.documents = docs
+                    st.session_state.active_project_name = f"UniServe Architecture ({selected_profile})"
+                    st.session_state.chunks = chunks
+                    semantic.index(chunks)
+                    baseline.index(chunks)
                     st.toast("UniServe loaded!", icon="✅")
                     st.rerun()
 
@@ -500,23 +570,26 @@ def main():
 
         if st.button("🚀 Analyze & Generate Answer", type="primary", use_container_width=True) and user_query.strip():
             with st.spinner("Analyzing with selected adaptive engine..."):
-                if "Contextual Bandit" in engine_mode:
-                    bandit_res = bandit_rag.answer_question(user_query, update_policy=False)
-                    st.session_state["last_bandit_qa"] = bandit_res
-                else:
-                    adaptive_res = adaptive.retrieve(user_query)
-                    gen_res = generator.generate(user_query, adaptive_res["results"], sufficient_evidence=adaptive_res["sufficient_evidence"])
-                    st.session_state["last_heuristic_qa"] = {
-                        "query": user_query,
-                        "answer": clean_generated_answer(gen_res["answer"]),
-                        "adaptive": adaptive_res,
-                        "generator": gen_res,
-                        "sufficient": adaptive_res["sufficient_evidence"],
-                        "confidence": adaptive_res["confidence"],
-                        "top_k": adaptive_res["top_k"],
-                        "mode": adaptive_res["mode"],
-                        "results": adaptive_res["results"]
-                    }
+                try:
+                    if "Contextual Bandit" in engine_mode:
+                        bandit_res = bandit_rag.answer_question(user_query, update_policy=False)
+                        st.session_state["last_bandit_qa"] = bandit_res
+                    else:
+                        adaptive_res = adaptive.retrieve(user_query)
+                        gen_res = generator.generate(user_query, adaptive_res["results"], sufficient_evidence=adaptive_res["sufficient_evidence"])
+                        st.session_state["last_heuristic_qa"] = {
+                            "query": user_query,
+                            "answer": clean_generated_answer(gen_res["answer"]),
+                            "adaptive": adaptive_res,
+                            "generator": gen_res,
+                            "sufficient": adaptive_res["sufficient_evidence"],
+                            "confidence": adaptive_res["confidence"],
+                            "top_k": adaptive_res["top_k"],
+                            "mode": adaptive_res["mode"],
+                            "results": adaptive_res["results"]
+                        }
+                except Exception as exc:
+                    st.error(f"⚠️ Generation or retrieval service unavailable: {exc}")
 
         # Render Bandit QA
         if "Contextual Bandit" in engine_mode and "last_bandit_qa" in st.session_state:
@@ -547,12 +620,15 @@ def main():
                     top_chunk = b_qa["retrieved_chunks"][0]["chunk"] if b_qa["retrieved_chunks"] else {"text": "", "sections": []}
                     sec_breadcrumb = " > ".join(top_chunk.get("sections", [])) if top_chunk.get("sections") else "Overview"
                     top_text = top_chunk.get("text", "")[:280] + "..." if len(top_chunk.get("text", "")) > 280 else top_chunk.get("text", "")
+                    is_grounded = bool(b_qa.get("grounded", bool(b_qa.get("citations"))))
+                    status_label = "VERIFIED ANSWER SUMMARY" if is_grounded else "⚠️ UNCERTAIN / UNSUPPORTED ANSWER"
+                    status_color = "#60a5fa" if is_grounded else "#f59e0b"
 
                     st.markdown(f"""
                     <div class="answer-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                             <div style="display:flex; align-items:center; gap:8px;">
-                                <span style="color:#60a5fa; font-weight:700; font-size:0.85rem; letter-spacing:0.5px;">VERIFIED ANSWER SUMMARY</span>
+                                <span style="color:{status_color}; font-weight:700; font-size:0.85rem; letter-spacing:0.5px;">{status_label}</span>
                             </div>
                             <span class="badge-pill badge-expanded">🎰 {b_qa['action_name'].upper()}</span>
                         </div>
@@ -632,15 +708,21 @@ def main():
                     </div>
                     """, unsafe_allow_html=True)
                 else:
+                    h_grounded = bool(h_qa.get("generator", {}).get("grounded", False))
+                    h_uncertain = (not h_grounded) or (h_qa["confidence"] < st.session_state.min_thresh + 0.05)
+                    h_label = "⚠️ UNCERTAIN / LOW-CONFIDENCE ANSWER" if h_uncertain else "VERIFIED ANSWER SUMMARY"
+                    h_color = "#f59e0b" if h_uncertain else "#60a5fa"
+                    h_cites = "".join([f'<span style="background:#1e293b; color:#94a3b8; border-radius:4px; padding:3px 8px; font-size:0.75rem; margin-right:6px; font-family:monospace;">📄 {c}</span>' for c in h_qa.get("generator", {}).get("citations", [])])
                     st.markdown(f"""
                     <div class="answer-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                            <span style="color:#60a5fa; font-weight:700; font-size:0.85rem;">VERIFIED ANSWER SUMMARY</span>
+                            <span style="color:{h_color}; font-weight:700; font-size:0.85rem;">{h_label}</span>
                             <span class="badge-pill badge-focused">{h_qa['mode'].upper()} MODE</span>
                         </div>
-                        <div style="font-size:1.05rem; color:#f8fafc; font-weight:500; line-height:1.6;">
+                        <div style="font-size:1.05rem; color:#f8fafc; font-weight:500; line-height:1.6; margin-bottom:10px;">
                             {h_qa['answer']}
                         </div>
+                        <div style="margin-top:8px;">{h_cites}</div>
                     </div>
                     """, unsafe_allow_html=True)
 

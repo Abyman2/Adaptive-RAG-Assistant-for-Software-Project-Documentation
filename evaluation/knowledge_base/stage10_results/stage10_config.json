@@ -1,0 +1,18 @@
+{
+  "stage": "Stage 10",
+  "dataset": "evaluation/knowledge_base/blind_v2/blind_v2.json",
+  "n_questions": 120,
+  "profiles": [
+    "original",
+    "boilerplate_only",
+    "full_cleaning"
+  ],
+  "generator_model": "google/flan-t5-small",
+  "prompt_template": "Prompt V1",
+  "max_input_tokens": 1024,
+  "retrieval": "Adaptive Hybrid RRF (TF-IDF + all-MiniLM-L6-v2, RRF k=60, pool=20)",
+  "abstention_threshold_tau": 0.42,
+  "seed": 42,
+  "bootstrap_resamples": 10000,
+  "permutation_resamples": 10000
+}

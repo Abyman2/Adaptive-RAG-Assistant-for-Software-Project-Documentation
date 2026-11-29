@@ -1,0 +1,172 @@
+{
+  "suite_version": "se-tasks-v1",
+  "cleaning_profile": "boilerplate_only",
+  "tau": 0.42,
+  "total_tasks": 10,
+  "passed_tasks": 9,
+  "pass_rate": 0.9,
+  "tasks": [
+    {
+      "id": "se_task_01",
+      "task_type": "explain_concept",
+      "title": "Explain a technical concept using cited documentation",
+      "passed": true,
+      "top1_conf": 0.6974,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 1.0,
+      "citations": [
+        "02_software_architecture/azure_circuit_breaker_pattern.md"
+      ],
+      "answer": "The Half-Open state helps prevent a recovering service from suddenly being flooded with requests."
+    },
+    {
+      "id": "se_task_02",
+      "task_type": "generate_api_spec",
+      "title": "Generate an API specification from requirements",
+      "passed": true,
+      "top1_conf": 0.7401,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 1.0,
+      "citations": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "answer": "OpenAPI v3.1"
+    },
+    {
+      "id": "se_task_03",
+      "task_type": "missing_srs_requirements",
+      "title": "Identify missing requirements in an SRS",
+      "passed": true,
+      "top1_conf": 0.7397,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 0.6667,
+      "citations": [
+        "01_requirements_engineering/nasa_technical_requirements.md"
+      ],
+      "answer": "Software Requirements Specification"
+    },
+    {
+      "id": "se_task_04",
+      "task_type": "compare_architectures",
+      "title": "Compare two architectural approaches",
+      "passed": true,
+      "top1_conf": 0.7504,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 1.0,
+      "citations": [
+        "02_software_architecture/azure_circuit_breaker_pattern.md"
+      ],
+      "answer": "## Solution The Circuit Breaker pattern helps prevent an application from repeatedly trying to run an operation that's likely to fail. The Circuit Breaker pattern enables an application to continue running without waiting for the fault to be fixed or wasting CPU cycles on determining that the fault is persistent. The Circuit Breaker pattern enables an application to retry an operation with the expectation that it eventually succeeds. The Circuit Breaker pattern prevents an application from performing an operation that's likely to fail. An application can combine these two patterns by using the Retry pattern to invoke an operation through a circuit breaker. However, the retry logic should be sensitive to any exceptions that the circuit breaker returns and stop"
+    },
+    {
+      "id": "se_task_05",
+      "task_type": "explain_unfamiliar_project",
+      "title": "Explain an unfamiliar software project",
+      "passed": true,
+      "top1_conf": 0.5717,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 1.0,
+      "citations": [
+        "sample_project.md"
+      ],
+      "answer": "an enterprise distributed platform connecting field service providers with business clients in real-time"
+    },
+    {
+      "id": "se_task_06",
+      "task_type": "identify_contradictions",
+      "title": "Identify contradictions between documents",
+      "passed": true,
+      "top1_conf": 0.739,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 1.0,
+      "citations": [
+        "fixtures/legacy_auth_policy.md",
+        "06_security/owasp_password_storage_cheatsheet.md"
+      ],
+      "answer": "Passwords are stored using bcrypt with no maximum password length limit"
+    },
+    {
+      "id": "se_task_07",
+      "task_type": "summarize_document",
+      "title": "Summarize a technical document",
+      "passed": true,
+      "top1_conf": 0.5314,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 5,
+      "source_hit": true,
+      "evidence_coverage": 0.6667,
+      "citations": [
+        "04_frontend_engineering/react_thinking_in_react.md"
+      ],
+      "answer": "Using the JSON API, you can build a searchable product data table with React."
+    },
+    {
+      "id": "se_task_08",
+      "task_type": "multi_source_qa",
+      "title": "Answer questions requiring multiple documentation sources",
+      "passed": true,
+      "top1_conf": 0.7188,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 0.5,
+      "citations": [
+        "03_api_and_backend/fastapi_oauth2_jwt.md",
+        "06_security/owasp_password_storage_cheatsheet.md"
+      ],
+      "answer": "Using strong, slow hashing algorithms."
+    },
+    {
+      "id": "se_task_09",
+      "task_type": "identify_unsupported_assumptions",
+      "title": "Identify unsupported assumptions",
+      "passed": true,
+      "top1_conf": 0.7137,
+      "abstained": false,
+      "should_abstain": false,
+      "k_retrieved": 3,
+      "source_hit": true,
+      "evidence_coverage": 0.5,
+      "citations": [
+        "06_security/owasp_csrf_prevention_cheatsheet.md"
+      ],
+      "answer": "# OWASP CSRF Prevention Cheat Sheet # Cross-Site Request Forgery Prevention Cheat Sheet ## Introduction A [Cross-Site Request Forgery (CSRF)](https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Session_Management_Testing/05-Testing_for_Cross_Site_Request_Forgery_Prevention_Cheat_Sheet.html#token-based-mitigation) and [SameSite cookies](https://cheatsheetseries.owasp"
+    },
+    {
+      "id": "se_task_10",
+      "task_type": "abstain_missing_docs",
+      "title": "Abstain when documentation does not contain the answer",
+      "passed": false,
+      "top1_conf": 0.4677,
+      "abstained": false,
+      "should_abstain": true,
+      "k_retrieved": 5,
+      "source_hit": null,
+      "evidence_coverage": null,
+      "citations": [
+        "06_security/owasp_secrets_management_cheatsheet.md"
+      ],
+      "answer": "S3"
+    }
+  ]
+}

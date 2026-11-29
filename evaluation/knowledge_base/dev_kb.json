@@ -1,0 +1,1042 @@
+{
+  "version": "kb-v1-dev",
+  "questions": [
+    {
+      "id": "kb_dev_01",
+      "question": "What is the initial process within the NASA Systems Engineering engine that establishes the foundation for system design?",
+      "answerable": true,
+      "expected_answer": "The Stakeholder Expectations Definition Process.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_stakeholder_expectations.md"
+      ],
+      "gold_section": [
+        "## 4.1 Stakeholder Expectations Definition"
+      ],
+      "gold_evidence": [
+        "Stakeholder Expectations Definition Process",
+        "foundation"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_02",
+      "question": "Which three categories of inputs feed into NASA's Stakeholder Expectations Definition Process?",
+      "answerable": true,
+      "expected_answer": "Initial Customer Expectations, Other Stakeholder Expectations, and Customer Flow-down Requirements.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_stakeholder_expectations.md"
+      ],
+      "gold_section": [
+        "## 4.1 Stakeholder Expectations Definition"
+      ],
+      "gold_evidence": [
+        "Initial Customer Expectations",
+        "Other Stakeholder Expectations",
+        "Customer Flow-down Requirements"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "requirements_extraction",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_03",
+      "question": "What does the NASA Technical Requirements Definition Process transform stakeholder expectations into?",
+      "answerable": true,
+      "expected_answer": "A definition of the problem and a complete set of validated technical requirements.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_technical_requirements.md"
+      ],
+      "gold_section": [
+        "## 4.2 Technical Requirements Definition"
+      ],
+      "gold_evidence": [
+        "Technical Requirements Definition Process",
+        "validated technical requirements"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_04",
+      "question": "Why must engineering teams not rely solely on initial received requirements according to NASA SE 4.2?",
+      "answerable": true,
+      "expected_answer": "Communication and iteration with relevant stakeholders are required to transform expectations into validated technical requirements.",
+      "gold_source": [
+        "01_requirements_engineering/nasa_technical_requirements.md"
+      ],
+      "gold_section": [
+        "## 4.2 Technical Requirements Definition"
+      ],
+      "gold_evidence": [
+        "Communication and iteration",
+        "stakeholders"
+      ],
+      "category": "01_requirements_engineering",
+      "question_type": "requirements_extraction",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_05",
+      "question": "How many template sections organize the arc42 software architecture documentation?",
+      "answerable": true,
+      "expected_answer": "Twelve sections (Section 01 through Section 12).",
+      "gold_source": [
+        "02_software_architecture/arc42_overview.md"
+      ],
+      "gold_section": [
+        "## The template sections"
+      ],
+      "gold_evidence": [
+        "twelve arc42 template sections"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_06",
+      "question": "What four hierarchical abstractions does the C4 model use to visualize software architecture?",
+      "answerable": true,
+      "expected_answer": "Software systems, containers, components, and code.",
+      "gold_source": [
+        "02_software_architecture/c4_model_overview.md"
+      ],
+      "gold_section": [
+        "# The C4 model for visualising software architecture"
+      ],
+      "gold_evidence": [
+        "software systems",
+        "containers",
+        "components",
+        "code"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "architecture_analysis",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_07",
+      "question": "What problem does the Circuit Breaker pattern solve in distributed systems?",
+      "answerable": true,
+      "expected_answer": "It temporarily blocks access to a remote service after failures reach a threshold instead of repeatedly retrying an operation likely to fail.",
+      "gold_source": [
+        "02_software_architecture/azure_circuit_breaker_pattern.md"
+      ],
+      "gold_section": [
+        "## Context and problem"
+      ],
+      "gold_evidence": [
+        "Circuit Breaker",
+        "transient faults",
+        "threshold"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "architecture_analysis",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_08",
+      "question": "What is the primary purpose of the OpenAPI Specification (OAS)?",
+      "answerable": true,
+      "expected_answer": "It defines a standard, language-agnostic interface to HTTP APIs so humans and computers can discover and understand service capabilities.",
+      "gold_source": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "## Introduction"
+      ],
+      "gold_evidence": [
+        "language-agnostic interface to HTTP APIs",
+        "OpenAPI Specification"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_09",
+      "question": "Which three characters MUST NOT appear unescaped inside OpenAPI path template parameter values?",
+      "answerable": true,
+      "expected_answer": "Forward slashes (/), question marks (?), and hashes (#).",
+      "gold_source": [
+        "03_api_and_backend/openapi_v3_1_summary.md"
+      ],
+      "gold_section": [
+        "##### Path Templating"
+      ],
+      "gold_evidence": [
+        "forward slashes",
+        "question marks",
+        "hashes"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "api_design",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_10",
+      "question": "Which FastAPI function declares a dependency inside a path operation function?",
+      "answerable": true,
+      "expected_answer": "Depends is imported and used to declare dependencies in FastAPI.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_dependencies.md"
+      ],
+      "gold_section": [
+        "### Import `Depends`"
+      ],
+      "gold_evidence": [
+        "Depends",
+        "Dependency Injection"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "technical_implementation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_11",
+      "question": "Which exception class does FastAPI provide to return HTTP error status codes and details to API clients?",
+      "answerable": true,
+      "expected_answer": "HTTPException.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_handling_errors.md"
+      ],
+      "gold_section": [
+        "## Use `HTTPException`"
+      ],
+      "gold_evidence": [
+        "HTTPException"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "api_design",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_12",
+      "question": "Why are JWT payloads readable by anyone even though JWTs are used for authentication in FastAPI?",
+      "answerable": true,
+      "expected_answer": "JWTs are signed rather than encrypted, so anyone can decode the contents while only the issuer can verify the signature.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_oauth2_jwt.md"
+      ],
+      "gold_section": [
+        "## About JWT"
+      ],
+      "gold_evidence": [
+        "not encrypted",
+        "signed"
+      ],
+      "category": "03_api_and_backend",
+      "question_type": "security",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_13",
+      "question": "What mechanism does CORS use to let a server allow cross-origin browser requests?",
+      "answerable": true,
+      "expected_answer": "CORS is an HTTP-header based mechanism allowing a server to indicate permitted origins (domain, scheme, or port).",
+      "gold_source": [
+        "04_frontend_engineering/mdn_cors_guide.md"
+      ],
+      "gold_section": [
+        "# Cross-Origin Resource Sharing (CORS)"
+      ],
+      "gold_evidence": [
+        "HTTP-header based mechanism",
+        "origins"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_14",
+      "question": "What is the first step recommended by React documentation when building a UI from a mockup?",
+      "answerable": true,
+      "expected_answer": "Break the UI into a component hierarchy.",
+      "gold_source": [
+        "04_frontend_engineering/react_thinking_in_react.md"
+      ],
+      "gold_section": [
+        "## Step 1: Break the UI into a component hierarchy"
+      ],
+      "gold_evidence": [
+        "component hierarchy"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "technical_implementation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_15",
+      "question": "What does Step 3 of Thinking in React recommend regarding UI state?",
+      "answerable": true,
+      "expected_answer": "Find the minimal but complete representation of UI state.",
+      "gold_source": [
+        "04_frontend_engineering/react_thinking_in_react.md"
+      ],
+      "gold_section": [
+        "## Step 3: Find the minimal but complete representation of UI state"
+      ],
+      "gold_evidence": [
+        "minimal but complete representation of UI state"
+      ],
+      "category": "04_frontend_engineering",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_16",
+      "question": "What SQL statements are used in PostgreSQL to group multiple steps into a single all-or-nothing transaction?",
+      "answerable": true,
+      "expected_answer": "BEGIN and COMMIT (or ROLLBACK to abort).",
+      "gold_source": [
+        "05_database_engineering/postgres_transactions.md"
+      ],
+      "gold_section": [
+        "## 3.4. Transactions"
+      ],
+      "gold_evidence": [
+        "BEGIN",
+        "COMMIT"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "technical_implementation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_17",
+      "question": "What is the primary purpose of a PostgreSQL CHECK constraint?",
+      "answerable": true,
+      "expected_answer": "To specify that the value in a column or group of columns must satisfy a Boolean expression.",
+      "gold_source": [
+        "05_database_engineering/postgres_constraints.md"
+      ],
+      "gold_section": [
+        "### 5.5.1. Check Constraints"
+      ],
+      "gold_evidence": [
+        "Check Constraints",
+        "Boolean"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_18",
+      "question": "How do PostgreSQL indexes improve query performance?",
+      "answerable": true,
+      "expected_answer": "Indexes let the database walk a search tree to locate matching rows instead of scanning the entire table row by row.",
+      "gold_source": [
+        "05_database_engineering/postgres_indexes.md"
+      ],
+      "gold_section": [
+        "## 11.1. Introduction"
+      ],
+      "gold_evidence": [
+        "indexes",
+        "search tree"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_19",
+      "question": "What are the main backup approaches documented in PostgreSQL Chapter 25?",
+      "answerable": true,
+      "expected_answer": "SQL dump, file system level backup, and continuous archiving.",
+      "gold_source": [
+        "05_database_engineering/postgres_backup_restore.md"
+      ],
+      "gold_section": [
+        "## Chapter 25. Backup and Restore"
+      ],
+      "gold_evidence": [
+        "SQL dump",
+        "Continuous Archiving"
+      ],
+      "category": "05_database_engineering",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_20",
+      "question": "How does the OWASP Authentication Cheat Sheet distinguish Authentication (AuthN) from Identity Proofing?",
+      "answerable": true,
+      "expected_answer": "Authentication verifies an entity is who it claims to be, whereas Identity Proofing binds a digital identity to a real-world subject.",
+      "gold_source": [
+        "06_security/owasp_authentication_cheatsheet.md"
+      ],
+      "gold_section": [
+        "## Introduction"
+      ],
+      "gold_evidence": [
+        "Authentication",
+        "Identity Proofing"
+      ],
+      "category": "06_security",
+      "question_type": "security",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_21",
+      "question": "What password hashing algorithm does OWASP recommend first for modern password storage?",
+      "answerable": true,
+      "expected_answer": "Argon2id.",
+      "gold_source": [
+        "06_security/owasp_password_storage_cheatsheet.md"
+      ],
+      "gold_section": [
+        "## Password Hashing Algorithms"
+      ],
+      "gold_evidence": [
+        "Argon2id"
+      ],
+      "category": "06_security",
+      "question_type": "security",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_22",
+      "question": "What is the primary defense recommended by OWASP against SQL Injection?",
+      "answerable": true,
+      "expected_answer": "Use of Prepared Statements with parameterized queries.",
+      "gold_source": [
+        "06_security/owasp_sql_injection_cheatsheet.md"
+      ],
+      "gold_section": [
+        "## Primary Defenses"
+      ],
+      "gold_evidence": [
+        "Prepared Statements",
+        "Parameterized Queries"
+      ],
+      "category": "06_security",
+      "question_type": "security",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_23",
+      "question": "Why does OWASP recommend output encoding to prevent Cross-Site Scripting (XSS)?",
+      "answerable": true,
+      "expected_answer": "Output encoding converts untrusted input into a safe form where the browser displays it as data rather than executing it as code.",
+      "gold_source": [
+        "06_security/owasp_xss_prevention_cheatsheet.md"
+      ],
+      "gold_section": [
+        "## Introduction"
+      ],
+      "gold_evidence": [
+        "output encoding",
+        "Cross-Site Scripting"
+      ],
+      "category": "06_security",
+      "question_type": "security",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_24",
+      "question": "Why are browser applications vulnerable to CSRF when using cookie-based authentication?",
+      "answerable": true,
+      "expected_answer": "Browsers automatically include all cookies, including session cookies, with cross-site requests.",
+      "gold_source": [
+        "06_security/owasp_csrf_prevention_cheatsheet.md"
+      ],
+      "gold_section": [
+        "## Introduction"
+      ],
+      "gold_evidence": [
+        "automatically include all cookies",
+        "session cookies"
+      ],
+      "category": "06_security",
+      "question_type": "security",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_25",
+      "question": "Which principle does the OWASP Authorization Cheat Sheet emphasize first to prevent Broken Access Control?",
+      "answerable": true,
+      "expected_answer": "Enforce Least Privileges (and deny by default).",
+      "gold_source": [
+        "06_security/owasp_authorization_cheatsheet.md"
+      ],
+      "gold_section": [
+        "### Enforce Least Privileges"
+      ],
+      "gold_evidence": [
+        "Enforce Least Privileges",
+        "Broken Access Control"
+      ],
+      "category": "06_security",
+      "question_type": "security",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_26",
+      "question": "How does pytest discover test functions and test files by default?",
+      "answerable": true,
+      "expected_answer": "pytest searches for files named test_*.py or *_test.py and functions prefixed with test_.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_getting_started.rst"
+      ],
+      "gold_section": [
+        "# Getting Started"
+      ],
+      "gold_evidence": [
+        "test_"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "technical_implementation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_27",
+      "question": "What is the role of fixtures in pytest?",
+      "answerable": true,
+      "expected_answer": "Fixtures provide a fixed baseline and reusable setup/teardown resources for tests.",
+      "gold_source": [
+        "07_testing_and_quality/pytest_fixtures_howto.rst"
+      ],
+      "gold_section": [
+        "# How to use fixtures"
+      ],
+      "gold_evidence": [
+        "fixture"
+      ],
+      "category": "07_testing_and_quality",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_28",
+      "question": "What is the main benefit of Docker multi-stage builds?",
+      "answerable": true,
+      "expected_answer": "Multi-stage builds keep final container images small by separating build-time dependencies from runtime artifacts.",
+      "gold_source": [
+        "08_devops_and_cloud/docker_multistage_builds.md"
+      ],
+      "gold_section": [
+        "# Multi-stage builds"
+      ],
+      "gold_evidence": [
+        "multi-stage",
+        "FROM"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_29",
+      "question": "What file format does Docker Compose use to define multi-container applications?",
+      "answerable": true,
+      "expected_answer": "A YAML configuration file (compose.yaml).",
+      "gold_source": [
+        "08_devops_and_cloud/docker_compose_intro.md"
+      ],
+      "gold_section": [
+        "# Docker Compose overview"
+      ],
+      "gold_evidence": [
+        "YAML",
+        "multi-container"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_30",
+      "question": "Which Kubernetes control plane component acts as the front end and exposes the Kubernetes API?",
+      "answerable": true,
+      "expected_answer": "kube-apiserver.",
+      "gold_source": [
+        "08_devops_and_cloud/k8s_cluster_components.md"
+      ],
+      "gold_section": [
+        "## Control Plane Components"
+      ],
+      "gold_evidence": [
+        "kube-apiserver"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "direct_factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_31",
+      "question": "Why does Kubernetes use a Service abstraction in front of Pods?",
+      "answerable": true,
+      "expected_answer": "Pods are ephemeral and their IP addresses change, so a Service provides a stable network endpoint to expose a set of Pods.",
+      "gold_source": [
+        "08_devops_and_cloud/k8s_services.md"
+      ],
+      "gold_section": [
+        "# Service"
+      ],
+      "gold_evidence": [
+        "Service",
+        "Pods"
+      ],
+      "category": "08_devops_and_cloud",
+      "question_type": "architecture_analysis",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_32",
+      "question": "What HTTP method and endpoint does the GitHub Git Trees API use to retrieve a tree object?",
+      "answerable": true,
+      "expected_answer": "GET /repos/{owner}/{repo}/git/trees/{tree_sha}.",
+      "gold_source": [
+        "09_git_and_repository_management/github_git_trees_api.md"
+      ],
+      "gold_section": [
+        "## Get a tree"
+      ],
+      "gold_evidence": [
+        "/repos/{owner}/{repo}/git/trees/{tree_sha}"
+      ],
+      "category": "09_git_and_repository_management",
+      "question_type": "api_design",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_33",
+      "question": "What query parameter on the GitHub Git Trees API fetches an entire directory tree recursively?",
+      "answerable": true,
+      "expected_answer": "The recursive parameter (e.g., recursive=1).",
+      "gold_source": [
+        "09_git_and_repository_management/github_git_trees_api.md"
+      ],
+      "gold_section": [
+        "## Get a tree"
+      ],
+      "gold_evidence": [
+        "recursive"
+      ],
+      "category": "09_git_and_repository_management",
+      "question_type": "technical_implementation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_34",
+      "question": "Which three core qualities does Google Technical Writing One emphasize?",
+      "answerable": true,
+      "expected_answer": "Clarity, conciseness, and audience awareness.",
+      "gold_source": [
+        "10_technical_writing/google_tech_writing_one.md"
+      ],
+      "gold_section": [
+        "## Page Summary"
+      ],
+      "gold_evidence": [
+        "clarity",
+        "conciseness",
+        "audience"
+      ],
+      "category": "10_technical_writing",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_35",
+      "question": "Why are good error messages important in developer-facing documentation and software?",
+      "answerable": true,
+      "expected_answer": "They provide actionable information and reduce support burdens by enabling user self-help.",
+      "gold_source": [
+        "10_technical_writing/google_tech_writing_error_messages.md"
+      ],
+      "gold_section": [
+        "# Error Messages"
+      ],
+      "gold_evidence": [
+        "actionable information",
+        "self-help"
+      ],
+      "category": "10_technical_writing",
+      "question_type": "troubleshooting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_36",
+      "question": "What is the highest priority stated in the Principles behind the Agile Manifesto?",
+      "answerable": true,
+      "expected_answer": "To satisfy the customer through early and continuous delivery of valuable software.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/agile_manifesto_principles.md"
+      ],
+      "gold_section": [
+        "# Principles behind the Agile Manifesto"
+      ],
+      "gold_evidence": [
+        "highest priority",
+        "satisfy the customer"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_37",
+      "question": "What are the three formal accountabilities defined in a Scrum Team?",
+      "answerable": true,
+      "expected_answer": "Product Owner, Scrum Master, and Developers.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/scrum_guide_2020.md"
+      ],
+      "gold_section": [
+        "## Scrum Team"
+      ],
+      "gold_evidence": [
+        "Product Owner",
+        "Scrum Master",
+        "Developers"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_38",
+      "question": "What are the three empirical pillars of Scrum Theory?",
+      "answerable": true,
+      "expected_answer": "Transparency, inspection, and adaptation.",
+      "gold_source": [
+        "11_business_analysis_and_project_management/scrum_guide_2020.md"
+      ],
+      "gold_section": [
+        "## Scrum Theory"
+      ],
+      "gold_evidence": [
+        "Transparency",
+        "inspection",
+        "adaptation"
+      ],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_39",
+      "question": "What architectural mechanism replaces recurrence and convolutions in the Transformer model?",
+      "answerable": true,
+      "expected_answer": "Attention mechanisms.",
+      "gold_source": [
+        "12_ai_and_machine_learning/attention_is_all_you_need_arxiv.md"
+      ],
+      "gold_section": [
+        "# Title:Attention Is All You Need"
+      ],
+      "gold_evidence": [
+        "Transformer",
+        "attention mechanisms"
+      ],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "conceptual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_40",
+      "question": "What does TfidfTransformer compute from a count matrix in scikit-learn?",
+      "answerable": true,
+      "expected_answer": "Term frequency-inverse document frequency (TF-IDF) normalized weights.",
+      "gold_source": [
+        "12_ai_and_machine_learning/sklearn_tfidf_feature_extraction.md"
+      ],
+      "gold_section": [
+        "# scikit-learn: Text Feature Extraction (TF-IDF)"
+      ],
+      "gold_evidence": [
+        "TfidfTransformer",
+        "tf-idf"
+      ],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "technical_implementation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_41",
+      "question": "How does Retrieval-Augmented Generation (RAG) combine memory types according to Lewis et al.?",
+      "answerable": true,
+      "expected_answer": "It combines parametric memory (a pre-trained seq2seq model) with non-parametric memory (a dense vector index of Wikipedia accessed with a neural retriever).",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/lewis_rag_paper_arxiv.md"
+      ],
+      "gold_section": [
+        "# Title:Retrieval-Augmented Generation"
+      ],
+      "gold_evidence": [
+        "parametric",
+        "non-parametric"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "conceptual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_42",
+      "question": "What click-through lift did Li et al. (2010)'s contextual bandit algorithm achieve on the Yahoo! Front Page dataset?",
+      "answerable": true,
+      "expected_answer": "A 12.5% click lift compared to a standard context-free bandit algorithm across over 33 million events.",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/li_linucb_paper_arxiv.md"
+      ],
+      "gold_section": [
+        "# Title:A Contextual-Bandit Approach"
+      ],
+      "gold_evidence": [
+        "12.5% click lift",
+        "contextual bandit"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "direct_factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_43",
+      "question": "What is the difference between direct and indirect prompt injection in OWASP LLM01?",
+      "answerable": true,
+      "expected_answer": "Direct prompt injection alters model behavior via user input, whereas indirect prompt injection embeds malicious instructions in external data sources retrieved by the LLM.",
+      "gold_source": [
+        "13_RAG_and_agentic_systems/owasp_llm_prompt_injection.md"
+      ],
+      "gold_section": [
+        "### Types of Prompt Injection Vulnerabilities"
+      ],
+      "gold_evidence": [
+        "Direct",
+        "Indirect"
+      ],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "security",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_44",
+      "question": "How do FastAPI's JWT guidance and OWASP's Password Storage Cheat Sheet complement each other for authentication?",
+      "answerable": true,
+      "expected_answer": "FastAPI handles signed JWT bearer tokens while OWASP specifies hashing stored user passwords with Argon2id.",
+      "gold_source": [
+        "03_api_and_backend/fastapi_oauth2_jwt.md",
+        "06_security/owasp_password_storage_cheatsheet.md"
+      ],
+      "gold_section": [
+        "## About JWT",
+        "## Password Hashing Algorithms"
+      ],
+      "gold_evidence": [
+        "signed",
+        "Argon2id"
+      ],
+      "category": "06_security",
+      "question_type": "multi_document",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_45",
+      "question": "Compare how arc42 Section 03 and the C4 Model represent system boundaries.",
+      "answerable": true,
+      "expected_answer": "arc42 Section 03 documents business and technical context with external interfaces, while the C4 Model uses System Context diagrams.",
+      "gold_source": [
+        "02_software_architecture/arc42_overview.md",
+        "02_software_architecture/c4_model_overview.md"
+      ],
+      "gold_section": [
+        "## The template sections",
+        "# The C4 model for visualising software architecture"
+      ],
+      "gold_evidence": [
+        "Context and Scope",
+        "system context"
+      ],
+      "category": "02_software_architecture",
+      "question_type": "comparative",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_46",
+      "question": "What is the exact AWS EKS pricing per cluster hour in us-west-2?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "08_devops_and_cloud",
+      "question_type": "unanswerable",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_47",
+      "question": "Which GraphQL federation directive resolves Apollo subgraph keys?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "03_api_and_backend",
+      "question_type": "unanswerable",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_48",
+      "question": "What MongoDB WiredTiger cache eviction threshold triggers dirty page flushing?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "05_database_engineering",
+      "question_type": "unanswerable",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_49",
+      "question": "How do you configure Jenkins Declarative Pipeline parallel matrix stages?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "08_devops_and_cloud",
+      "question_type": "unanswerable",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_50",
+      "question": "What Terraform state locking DynamoDB table schema is required for remote backends?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "08_devops_and_cloud",
+      "question_type": "unanswerable",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_51",
+      "question": "Which SvelteKit load function hook executes server-only form actions?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "04_frontend_engineering",
+      "question_type": "unanswerable",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_52",
+      "question": "What is the Stripe Connect platform fee percentage for marketplace payouts?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "11_business_analysis_and_project_management",
+      "question_type": "unanswerable",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kb_dev_53",
+      "question": "How does Elasticsearch BM25 k1 parameter tuning affect Lucene shard scoring?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "13_RAG_and_agentic_systems",
+      "question_type": "unanswerable",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_54",
+      "question": "What exact LoRA rank and alpha values were used to fine-tune Llama-3-8B?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "12_ai_and_machine_learning",
+      "question_type": "unanswerable",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_55",
+      "question": "Which Kafka Raft (KRaft) quorum controller port replaces ZooKeeper?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "02_software_architecture",
+      "question_type": "unanswerable",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_56",
+      "question": "What Selenium WebDriver ChromeOptions flag disables headless GPU rasterization?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "07_testing_and_quality",
+      "question_type": "unanswerable",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_57",
+      "question": "How do you configure HashiCorp Vault PKI intermediate CA rotation intervals?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "06_security",
+      "question_type": "unanswerable",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_58",
+      "question": "What IEEE 29148 clause mandates bilingual glossary appendices in government contracts?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "01_requirements_engineering",
+      "question_type": "unanswerable",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kb_dev_59",
+      "question": "Which Git rebase --autosquash commit prefix merges fixup commits automatically?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "09_git_and_repository_management",
+      "question_type": "unanswerable",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kb_dev_60",
+      "question": "What Vale linter YAML rule enforces Oxford commas in Markdown prose?",
+      "answerable": false,
+      "expected_answer": "Insufficient evidence in knowledge base.",
+      "gold_source": [],
+      "gold_section": [],
+      "gold_evidence": [],
+      "category": "10_technical_writing",
+      "question_type": "unanswerable",
+      "difficulty": "medium"
+    }
+  ]
+}

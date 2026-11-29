@@ -1,0 +1,410 @@
+{
+  "version": "2.0-campusdesk-train",
+  "corpus": "sample_docs/v2",
+  "chunk_config": {
+    "chunk_size": 100,
+    "overlap": 25
+  },
+  "questions": [
+    {
+      "id": "v2_train_01",
+      "category": "direct_technical",
+      "question": "Which terminal command launches the CampusDesk web frontend in local development mode?",
+      "answerable": true,
+      "gold_chunk_ids": [0],
+      "gold_sections": ["## 1. System Purpose & Core Components"],
+      "gold_evidence_snippets": ["npm run dev:web", "3000"],
+      "reference_answer": "Run npm run dev:web to serve the React and Vite frontend on port 3000."
+    },
+    {
+      "id": "v2_train_02",
+      "category": "direct_technical",
+      "question": "What relational database engine and version persists CampusDesk user accounts and bookings?",
+      "answerable": true,
+      "gold_chunk_ids": [1],
+      "gold_sections": ["## 1. System Purpose & Core Components"],
+      "gold_evidence_snippets": ["PostgreSQL 16"],
+      "reference_answer": "PostgreSQL 16 stores user accounts, room inventories, booking reservations, and helpdesk tickets."
+    },
+    {
+      "id": "v2_train_03",
+      "category": "architectural",
+      "question": "Which Python package inside campusdesk-api implements domain logic for booking overlap detection?",
+      "answerable": true,
+      "gold_chunk_ids": [1, 2],
+      "gold_sections": ["## 2. Internal Module Responsibilities"],
+      "gold_evidence_snippets": ["app/services/", "BookingConflictService"],
+      "reference_answer": "The app/services/ package contains BookingConflictService for overlap detection."
+    },
+    {
+      "id": "v2_train_04",
+      "category": "lexical_gap",
+      "question": "How long do unconfirmed room reservations remain held before automatic cleanup removes them?",
+      "answerable": true,
+      "gold_chunk_ids": [2],
+      "gold_sections": ["## 2. Internal Module Responsibilities"],
+      "gold_evidence_snippets": ["15 minutes", "APScheduler"],
+      "reference_answer": "Background APScheduler jobs in app/workers/ auto-expire unconfirmed room holds after 15 minutes."
+    },
+    {
+      "id": "v2_train_05",
+      "category": "architectural",
+      "question": "How does CampusDesk prevent two users from reserving the same room at the same time?",
+      "answerable": true,
+      "gold_chunk_ids": [2, 3],
+      "gold_sections": ["## 3. Inter-Component Data Flow"],
+      "gold_evidence_snippets": ["SERIALIZABLE", "advisory lock"],
+      "reference_answer": "Synchronous reservation checks acquire a PostgreSQL SERIALIZABLE advisory lock on (room_id, booking_date)."
+    },
+    {
+      "id": "v2_train_06",
+      "category": "direct_technical",
+      "question": "What HTTP status code does the logout endpoint return after revoking a refresh token?",
+      "answerable": true,
+      "gold_chunk_ids": [4, 5],
+      "gold_sections": ["## 1. Authentication & Session Endpoints"],
+      "gold_evidence_snippets": ["POST /api/v2/auth/logout", "204 No Content"],
+      "reference_answer": "POST /api/v2/auth/logout revokes the refresh token in Redis and returns 204 No Content."
+    },
+    {
+      "id": "v2_train_07",
+      "category": "direct_technical",
+      "question": "What is the maximum page_size allowed when querying reservable rooms?",
+      "answerable": true,
+      "gold_chunk_ids": [5],
+      "gold_sections": ["## 2. Room Reservation Endpoints"],
+      "gold_evidence_snippets": ["GET /api/v2/rooms", "100"],
+      "reference_answer": "GET /api/v2/rooms supports a default page_size of 20 and a maximum of 100."
+    },
+    {
+      "id": "v2_train_08",
+      "category": "direct_technical",
+      "question": "Which HTTP method and path cancels an existing room reservation?",
+      "answerable": true,
+      "gold_chunk_ids": [5, 6],
+      "gold_sections": ["## 2. Room Reservation Endpoints"],
+      "gold_evidence_snippets": ["DELETE /api/v2/bookings/{booking_id}", "CANCELLED"],
+      "reference_answer": "DELETE /api/v2/bookings/{booking_id} cancels the reservation and returns 200 OK with status CANCELLED."
+    },
+    {
+      "id": "v2_train_09",
+      "category": "lexical_gap",
+      "question": "What happens if a student attempts to assign an IT helpdesk ticket to a technician?",
+      "answerable": true,
+      "gold_chunk_ids": [6],
+      "gold_sections": ["## 3. IT Helpdesk Ticket Endpoints"],
+      "gold_evidence_snippets": ["403 Forbidden", "ROLE_STUDENT"],
+      "reference_answer": "PATCH /api/v2/tickets/{ticket_id}/assign requires ROLE_TECHNICIAN or ROLE_ADMIN and returns 403 Forbidden for ROLE_STUDENT."
+    },
+    {
+      "id": "v2_train_10",
+      "category": "direct_technical",
+      "question": "Which cryptographic algorithm and library hash user passwords before database storage?",
+      "answerable": true,
+      "gold_chunk_ids": [7],
+      "gold_sections": ["## 1. Password Hashing & Token Issuance"],
+      "gold_evidence_snippets": ["Argon2id", "argon2-cffi"],
+      "reference_answer": "Passwords are salted and hashed using Argon2id via argon2-cffi."
+    },
+    {
+      "id": "v2_train_11",
+      "category": "direct_technical",
+      "question": "How long are CampusDesk refresh tokens valid and where are they stored?",
+      "answerable": true,
+      "gold_chunk_ids": [8],
+      "gold_sections": ["## 1. Password Hashing & Token Issuance"],
+      "gold_evidence_snippets": ["14 days", "rt:active:{user_id}"],
+      "reference_answer": "Refresh tokens are valid for 14 days and stored in Redis under key prefix rt:active:{user_id}."
+    },
+    {
+      "id": "v2_train_12",
+      "category": "architectural",
+      "question": "Which FastAPI dependency validates incoming Bearer tokens on protected endpoints?",
+      "answerable": true,
+      "gold_chunk_ids": [8],
+      "gold_sections": ["## 2. Request Verification Middleware"],
+      "gold_evidence_snippets": ["verify_bearer_jwt", "Ed25519"],
+      "reference_answer": "The verify_bearer_jwt dependency extracts the Bearer token and verifies its Ed25519 signature."
+    },
+    {
+      "id": "v2_train_13",
+      "category": "direct_technical",
+      "question": "How many concurrent room bookings can a user with ROLE_STUDENT hold at once?",
+      "answerable": true,
+      "gold_chunk_ids": [8, 9],
+      "gold_sections": ["## 3. Role-Based Access Control (RBAC)"],
+      "gold_evidence_snippets": ["ROLE_STUDENT", "3 concurrent room bookings"],
+      "reference_answer": "ROLE_STUDENT users can create up to 3 concurrent room bookings."
+    },
+    {
+      "id": "v2_train_14",
+      "category": "lexical_gap",
+      "question": "How many requests per minute are permitted per IP across general /api/v2/ endpoints?",
+      "answerable": true,
+      "gold_chunk_ids": [9],
+      "gold_sections": ["## 4. API Rate Limiting & CORS"],
+      "gold_evidence_snippets": ["120 requests per minute", "429 Too Many Requests"],
+      "reference_answer": "Redis enforces a sliding-window limit of 120 requests per minute per IP on /api/v2/* routes."
+    },
+    {
+      "id": "v2_train_15",
+      "category": "architectural",
+      "question": "Which four primary tables exist in the CampusDesk PostgreSQL database?",
+      "answerable": true,
+      "gold_chunk_ids": [11],
+      "gold_sections": ["## 1. Core PostgreSQL Tables"],
+      "gold_evidence_snippets": ["users", "rooms", "bookings", "tickets"],
+      "reference_answer": "The four primary tables are users, rooms, bookings, and tickets."
+    },
+    {
+      "id": "v2_train_16",
+      "category": "direct_technical",
+      "question": "What composite B-tree index accelerates booking time-window overlap queries?",
+      "answerable": true,
+      "gold_chunk_ids": [12],
+      "gold_sections": ["## 2. Indexing & Connection Pooling"],
+      "gold_evidence_snippets": ["idx_bookings_room_window"],
+      "reference_answer": "The composite B-tree index idx_bookings_room_window on (room_id, start_time, end_time) accelerates overlap queries."
+    },
+    {
+      "id": "v2_train_17",
+      "category": "direct_technical",
+      "question": "What command rolls back the most recent Alembic database migration?",
+      "answerable": true,
+      "gold_chunk_ids": [13],
+      "gold_sections": ["## 3. Alembic Schema Migrations"],
+      "gold_evidence_snippets": ["alembic downgrade -1"],
+      "reference_answer": "Run alembic downgrade -1 to roll back the most recent migration."
+    },
+    {
+      "id": "v2_train_18",
+      "category": "architectural",
+      "question": "How are schema migrations executed during production Kubernetes deployments?",
+      "answerable": true,
+      "gold_chunk_ids": [13],
+      "gold_sections": ["## 3. Alembic Schema Migrations"],
+      "gold_evidence_snippets": ["Kubernetes Job", "alembic upgrade head"],
+      "reference_answer": "Production CI/CD runs alembic upgrade head in a pre-deploy Kubernetes Job before rolling out new pods."
+    },
+    {
+      "id": "v2_train_19",
+      "category": "lexical_gap",
+      "question": "Where do local development digest emails get routed when using default mail settings?",
+      "answerable": true,
+      "gold_chunk_ids": [14, 15],
+      "gold_sections": ["## 1. Required Environment Variables"],
+      "gold_evidence_snippets": ["SMTP_RELAY_HOST", "mailhog", "1025"],
+      "reference_answer": "SMTP_RELAY_HOST defaults to mailhog on port 1025 locally."
+    },
+    {
+      "id": "v2_train_20",
+      "category": "direct_technical",
+      "question": "Which command starts PostgreSQL, Redis, and MailHog containers for local development?",
+      "answerable": true,
+      "gold_chunk_ids": [15],
+      "gold_sections": ["## 2. Local Container & Test Commands"],
+      "gold_evidence_snippets": ["docker compose -f compose.dev.yml up -d"],
+      "reference_answer": "Developers run docker compose -f compose.dev.yml up -d to start local backing services."
+    },
+    {
+      "id": "v2_train_21",
+      "category": "architectural",
+      "question": "What HorizontalPodAutoscaler bounds govern campusdesk-api scaling in Kubernetes?",
+      "answerable": true,
+      "gold_chunk_ids": [16],
+      "gold_sections": ["## 3. Production Docker & Kubernetes Setup"],
+      "gold_evidence_snippets": ["2 minimum replicas", "8 replicas", "70% CPU"],
+      "reference_answer": "campusdesk-api scales from 2 minimum replicas up to 8 replicas at 70% CPU utilization."
+    },
+    {
+      "id": "v2_train_22",
+      "category": "direct_technical",
+      "question": "Which HTTP endpoint verifies both PostgreSQL and Redis connectivity for Kubernetes readiness?",
+      "answerable": true,
+      "gold_chunk_ids": [16],
+      "gold_sections": ["## 3. Production Docker & Kubernetes Setup"],
+      "gold_evidence_snippets": ["GET /readyz"],
+      "reference_answer": "The readiness probe GET /readyz verifies PostgreSQL and Redis connectivity before accepting traffic."
+    },
+    {
+      "id": "v2_train_23",
+      "category": "lexical_gap",
+      "question": "Why might switching Git branches trigger an Alembic CommandError about a missing revision?",
+      "answerable": true,
+      "gold_chunk_ids": [17],
+      "gold_sections": ["## 1. Database & Migration Errors"],
+      "gold_evidence_snippets": ["CommandError", "older commit whose migration file is missing"],
+      "reference_answer": "It occurs when switching to an older commit whose migration file is missing; run alembic downgrade to the common ancestor first."
+    },
+    {
+      "id": "v2_train_24",
+      "category": "lexical_gap",
+      "question": "How should developers bypass the login rate limiter when running automated UI test suites?",
+      "answerable": true,
+      "gold_chunk_ids": [18, 19],
+      "gold_sections": ["## 2. Authentication & Rate-Limit Errors"],
+      "gold_evidence_snippets": ["RATE_LIMIT_ENABLED=false", ".env.test"],
+      "reference_answer": "Reuse a cached test JWT fixture across test cases or set RATE_LIMIT_ENABLED=false in .env.test."
+    },
+    {
+      "id": "v2_train_25",
+      "category": "lexical_gap",
+      "question": "What causes a Redis ReadOnlyError when writing session state and how do you fix it?",
+      "answerable": true,
+      "gold_chunk_ids": [19],
+      "gold_sections": ["## 3. Booking & Redis Errors"],
+      "gold_evidence_snippets": ["ReadOnlyError", "read replica", "primary master"],
+      "reference_answer": "It happens when REDIS_URL points to a Sentinel read replica instead of the primary master; update REDIS_URL to the primary host."
+    },
+    {
+      "id": "v2_train_26",
+      "category": "architectural",
+      "question": "Which background package handles scheduled email digests and hold expirations?",
+      "answerable": true,
+      "gold_chunk_ids": [2],
+      "gold_sections": ["## 2. Internal Module Responsibilities"],
+      "gold_evidence_snippets": ["app/workers/", "30 minutes"],
+      "reference_answer": "app/workers/ runs APScheduler jobs to expire room holds after 15 minutes and send SMTP digests every 30 minutes."
+    },
+    {
+      "id": "v2_train_27",
+      "category": "unanswerable",
+      "question": "What AWS S3 bucket name stores uploaded IT ticket screenshot attachments?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_28",
+      "category": "unanswerable",
+      "question": "Which GraphQL federation schema defines the CampusDesk room availability subgraph?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_29",
+      "category": "unanswerable",
+      "question": "What Stripe webhook secret validates campus lab equipment rental payments?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_30",
+      "category": "unanswerable",
+      "question": "How is Elasticsearch configured for full-text search across historical helpdesk notes?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_31",
+      "category": "unanswerable",
+      "question": "What Celery broker concurrency count is tuned for PDF invoice generation?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_32",
+      "category": "unanswerable",
+      "question": "Which Terraform module provisions the RDS Aurora cluster in us-east-1?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_33",
+      "category": "unanswerable",
+      "question": "What Shibboleth SAML identity provider metadata URL is used for faculty SSO?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_34",
+      "category": "unanswerable",
+      "question": "How many days are deleted booking records retained before cold Glacier archival?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_35",
+      "category": "unanswerable",
+      "question": "Which gRPC protobuf service streams live room occupancy sensor telemetry?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_36",
+      "category": "unanswerable",
+      "question": "What Sentry DSN project key captures frontend React error boundaries?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_37",
+      "category": "unanswerable",
+      "question": "How does the mobile iOS SwiftUI client cache offline room schedules?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_38",
+      "category": "unanswerable",
+      "question": "What MongoDB collection stores technician shift handoff logs?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_39",
+      "category": "unanswerable",
+      "question": "Which Slack webhook URL receives critical PagerDuty escalation alerts?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_train_40",
+      "category": "unanswerable",
+      "question": "What Kafka consumer group ID processes campus badge-reader swipe events?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    }
+  ]
+}

@@ -1,0 +1,522 @@
+{
+  "held_out_sample_size": 24,
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "fixed_top5": {
+    "total_reward": -9.68420192638459,
+    "mean_reward": -0.4035084135993579,
+    "answerable_coverage": 1.0,
+    "abstention_accuracy": 0.0,
+    "evidence_grounding_answered": 0.988095238095238,
+    "deterministic_accuracy_answered": 0.2261904761904762,
+    "token_f1_answered": 0.14314462627156124,
+    "deterministic_accuracy_overall": 0.2261904761904762,
+    "token_f1_overall": 0.14314462627156124,
+    "unsupported_answer_rate": 0.4166666666666667,
+    "mean_chunks_retrieved": 5.0,
+    "mean_chunks_included": 3.9583333333333335,
+    "mean_cost_penalty": 0.05000000000000001,
+    "mean_retrieval_latency_ms": 11.262379164691083,
+    "mean_generation_latency_ms": 1050.9171124989127,
+    "mean_total_latency_ms": 1062.1794916636038,
+    "action_counts": {
+      "Top-5 Retrieval": 24
+    }
+  },
+  "epsilon_greedy_v2": {
+    "method_label": "Epsilon-Greedy V2",
+    "per_seed": {
+      "42": {
+        "total_reward": 3.0852425180598555,
+        "mean_reward": 0.1285517715858273,
+        "answerable_coverage": 0.7142857142857143,
+        "abstention_accuracy": 0.9,
+        "evidence_grounding_answered": 1.0,
+        "deterministic_accuracy_answered": 0.25,
+        "token_f1_answered": 0.11706914344685242,
+        "deterministic_accuracy_overall": 0.17857142857142858,
+        "token_f1_overall": 0.08362081674775172,
+        "unsupported_answer_rate": 0.09090909090909091,
+        "mean_chunks_retrieved": 2.2916666666666665,
+        "mean_chunks_included": 1.8333333333333333,
+        "mean_cost_penalty": 0.02291666666666667,
+        "mean_retrieval_latency_ms": 17.268812497907977,
+        "mean_generation_latency_ms": 515.0000499991924,
+        "mean_total_latency_ms": 532.2688624971003,
+        "action_counts": {
+          "Abstain": 13,
+          "Top-5 Retrieval": 11
+        }
+      },
+      "123": {
+        "total_reward": 4.270579520697167,
+        "mean_reward": 0.17794081336238196,
+        "answerable_coverage": 0.7857142857142857,
+        "abstention_accuracy": 0.9,
+        "evidence_grounding_answered": 0.8181818181818182,
+        "deterministic_accuracy_answered": 0.2727272727272727,
+        "token_f1_answered": 0.21370307252660192,
+        "deterministic_accuracy_overall": 0.21428571428571427,
+        "token_f1_overall": 0.16790955698518722,
+        "unsupported_answer_rate": 0.25,
+        "mean_chunks_retrieved": 1.5,
+        "mean_chunks_included": 1.5,
+        "mean_cost_penalty": 0.015,
+        "mean_retrieval_latency_ms": 17.38867916719755,
+        "mean_generation_latency_ms": 597.8415875003217,
+        "mean_total_latency_ms": 615.2302666675192,
+        "action_counts": {
+          "Abstain": 12,
+          "Top-3 Retrieval": 12
+        }
+      },
+      "999": {
+        "total_reward": 2.9546542827657376,
+        "mean_reward": 0.12311059511523907,
+        "answerable_coverage": 0.5714285714285714,
+        "abstention_accuracy": 1.0,
+        "evidence_grounding_answered": 1.0,
+        "deterministic_accuracy_answered": 0.25,
+        "token_f1_answered": 0.11692466460268319,
+        "deterministic_accuracy_overall": 0.14285714285714285,
+        "token_f1_overall": 0.06681409405867611,
+        "unsupported_answer_rate": 0.0,
+        "mean_chunks_retrieved": 1.6666666666666667,
+        "mean_chunks_included": 1.3333333333333333,
+        "mean_cost_penalty": 0.016666666666666666,
+        "mean_retrieval_latency_ms": 15.870958332622346,
+        "mean_generation_latency_ms": 428.8258458315492,
+        "mean_total_latency_ms": 444.6968041641715,
+        "action_counts": {
+          "Abstain": 16,
+          "Top-5 Retrieval": 8
+        }
+      }
+    },
+    "training_summaries": {
+      "42": {
+        "total_steps": 160,
+        "current_epsilon": 0.03,
+        "cumulative_reward": 27.43135019366596,
+        "arm_pull_counts": {
+          "Top-3 Retrieval": 7,
+          "Top-5 Retrieval": 74,
+          "Top-8 Retrieval": 6,
+          "Abstain": 73
+        },
+        "weights": {
+          "Top-3 Retrieval": [
+            -0.1308,
+            -0.0207,
+            -0.0035,
+            -0.0181,
+            -0.0711,
+            0.0609
+          ],
+          "Top-5 Retrieval": [
+            -0.1929,
+            1.2647,
+            -0.0276,
+            -0.7263,
+            -0.3753,
+            0.8088
+          ],
+          "Top-8 Retrieval": [
+            -0.2089,
+            0.2533,
+            0.0234,
+            -0.0359,
+            -0.0367,
+            0.2031
+          ],
+          "Abstain": [
+            0.9232,
+            -1.3905,
+            -0.8243,
+            -0.5041,
+            1.1669,
+            -0.7723
+          ]
+        }
+      },
+      "123": {
+        "total_steps": 160,
+        "current_epsilon": 0.03,
+        "cumulative_reward": 41.9807720628676,
+        "arm_pull_counts": {
+          "Top-3 Retrieval": 84,
+          "Top-5 Retrieval": 1,
+          "Top-8 Retrieval": 8,
+          "Abstain": 67
+        },
+        "weights": {
+          "Top-3 Retrieval": [
+            -0.108,
+            0.8491,
+            -0.1084,
+            -0.324,
+            -0.0367,
+            0.8973
+          ],
+          "Top-5 Retrieval": [
+            -0.4311,
+            -0.0833,
+            -0.0002,
+            -0.2371,
+            -0.1176,
+            -0.0627
+          ],
+          "Top-8 Retrieval": [
+            -0.2475,
+            0.3367,
+            0.2134,
+            -0.0907,
+            0.0085,
+            0.1603
+          ],
+          "Abstain": [
+            0.9078,
+            -1.2001,
+            -0.678,
+            -0.544,
+            1.3103,
+            -0.763
+          ]
+        }
+      },
+      "999": {
+        "total_steps": 160,
+        "current_epsilon": 0.03,
+        "cumulative_reward": 9.30027751196173,
+        "arm_pull_counts": {
+          "Top-3 Retrieval": 6,
+          "Top-5 Retrieval": 88,
+          "Top-8 Retrieval": 5,
+          "Abstain": 61
+        },
+        "weights": {
+          "Top-3 Retrieval": [
+            -0.5047,
+            0.0769,
+            0.1135,
+            -0.2837,
+            -0.0569,
+            0.0795
+          ],
+          "Top-5 Retrieval": [
+            -0.5072,
+            1.6414,
+            0.0627,
+            -0.6484,
+            -0.252,
+            0.8715
+          ],
+          "Top-8 Retrieval": [
+            -0.5376,
+            0.0436,
+            0.0511,
+            -0.1367,
+            -0.125,
+            0.062
+          ],
+          "Abstain": [
+            0.8826,
+            -1.321,
+            -0.7321,
+            -0.562,
+            1.1976,
+            -0.7638
+          ]
+        }
+      }
+    },
+    "aggregated": {
+      "total_reward_mean": 3.4368254405075866,
+      "total_reward_std": 0.5919587381306728,
+      "mean_reward_mean": 0.14320106002114946,
+      "mean_reward_std": 0.02466494742211137,
+      "answerable_coverage_mean": 0.6904761904761904,
+      "answerable_coverage_std": 0.08908708063747481,
+      "abstention_accuracy_mean": 0.9333333333333332,
+      "abstention_accuracy_std": 0.04714045207910316,
+      "evidence_grounding_answered_mean": 0.9393939393939394,
+      "evidence_grounding_answered_std": 0.08570991287109665,
+      "deterministic_accuracy_answered_mean": 0.25757575757575757,
+      "deterministic_accuracy_answered_std": 0.010713739108887075,
+      "token_f1_answered_mean": 0.14923229352537917,
+      "token_f1_answered_std": 0.04558776317757855,
+      "deterministic_accuracy_overall_mean": 0.17857142857142858,
+      "deterministic_accuracy_overall_std": 0.02916059217599021,
+      "token_f1_overall_mean": 0.10611482259720502,
+      "token_f1_overall_std": 0.04423089704756036,
+      "unsupported_answer_rate_mean": 0.11363636363636365,
+      "unsupported_answer_rate_std": 0.10331955831049892,
+      "mean_chunks_retrieved_mean": 1.8194444444444444,
+      "mean_chunks_retrieved_std": 0.3407734485107026,
+      "mean_chunks_included_mean": 1.5555555555555554,
+      "mean_chunks_included_std": 0.2078698548207745,
+      "mean_cost_penalty_mean": 0.018194444444444444,
+      "mean_cost_penalty_std": 0.003407734485107028,
+      "mean_retrieval_latency_ms_mean": 16.84281666590929,
+      "mean_retrieval_latency_ms_std": 0.6889477336664004,
+      "mean_generation_latency_ms_mean": 513.8891611103544,
+      "mean_generation_latency_ms_std": 69.00485871083676,
+      "mean_total_latency_ms_mean": 530.7319777762636,
+      "mean_total_latency_ms_std": 69.62847582863893
+    }
+  },
+  "linucb_v2": {
+    "method_label": "LinUCB V2",
+    "per_seed": {
+      "42": {
+        "total_reward": 4.270579520697167,
+        "mean_reward": 0.17794081336238196,
+        "answerable_coverage": 0.7857142857142857,
+        "abstention_accuracy": 0.9,
+        "evidence_grounding_answered": 0.8181818181818182,
+        "deterministic_accuracy_answered": 0.2727272727272727,
+        "token_f1_answered": 0.21370307252660192,
+        "deterministic_accuracy_overall": 0.21428571428571427,
+        "token_f1_overall": 0.16790955698518722,
+        "unsupported_answer_rate": 0.25,
+        "mean_chunks_retrieved": 1.5,
+        "mean_chunks_included": 1.5,
+        "mean_cost_penalty": 0.015,
+        "mean_retrieval_latency_ms": 18.729754167604067,
+        "mean_generation_latency_ms": 599.3682125038807,
+        "mean_total_latency_ms": 618.0979666714848,
+        "action_counts": {
+          "Abstain": 12,
+          "Top-3 Retrieval": 12
+        }
+      },
+      "123": {
+        "total_reward": 4.270579520697167,
+        "mean_reward": 0.17794081336238196,
+        "answerable_coverage": 0.7857142857142857,
+        "abstention_accuracy": 0.9,
+        "evidence_grounding_answered": 0.8181818181818182,
+        "deterministic_accuracy_answered": 0.2727272727272727,
+        "token_f1_answered": 0.21370307252660192,
+        "deterministic_accuracy_overall": 0.21428571428571427,
+        "token_f1_overall": 0.16790955698518722,
+        "unsupported_answer_rate": 0.25,
+        "mean_chunks_retrieved": 1.5,
+        "mean_chunks_included": 1.5,
+        "mean_cost_penalty": 0.015,
+        "mean_retrieval_latency_ms": 18.505120836077065,
+        "mean_generation_latency_ms": 614.034512501045,
+        "mean_total_latency_ms": 632.5396333371222,
+        "action_counts": {
+          "Abstain": 12,
+          "Top-3 Retrieval": 12
+        }
+      },
+      "999": {
+        "total_reward": 4.270579520697167,
+        "mean_reward": 0.17794081336238196,
+        "answerable_coverage": 0.7857142857142857,
+        "abstention_accuracy": 0.9,
+        "evidence_grounding_answered": 0.8181818181818182,
+        "deterministic_accuracy_answered": 0.2727272727272727,
+        "token_f1_answered": 0.21370307252660192,
+        "deterministic_accuracy_overall": 0.21428571428571427,
+        "token_f1_overall": 0.16790955698518722,
+        "unsupported_answer_rate": 0.25,
+        "mean_chunks_retrieved": 1.5,
+        "mean_chunks_included": 1.5,
+        "mean_cost_penalty": 0.015,
+        "mean_retrieval_latency_ms": 18.985391668441782,
+        "mean_generation_latency_ms": 675.067154166148,
+        "mean_total_latency_ms": 694.0525458345898,
+        "action_counts": {
+          "Abstain": 12,
+          "Top-3 Retrieval": 12
+        }
+      }
+    },
+    "training_summaries": {
+      "42": {
+        "learner": "LinUCBBandit",
+        "alpha": 1.5,
+        "ridge_alpha": 1.0,
+        "warm_start_rounds": 6,
+        "total_steps": 160,
+        "cumulative_reward": 42.316243827330965,
+        "arm_pull_counts": {
+          "Top-3 Retrieval": 79,
+          "Top-5 Retrieval": 6,
+          "Top-8 Retrieval": 7,
+          "Abstain": 68
+        },
+        "weights": {
+          "Top-3 Retrieval": [
+            -0.1067,
+            0.6624,
+            -0.0768,
+            -0.1695,
+            0.1339,
+            0.8526
+          ],
+          "Top-5 Retrieval": [
+            -0.2221,
+            0.0111,
+            0.0512,
+            -0.1696,
+            0.0182,
+            0.0507
+          ],
+          "Top-8 Retrieval": [
+            -0.2282,
+            0.282,
+            0.1782,
+            -0.1625,
+            -0.2895,
+            0.045
+          ],
+          "Abstain": [
+            0.7835,
+            -1.1927,
+            -0.6264,
+            -0.2928,
+            1.2271,
+            -0.6542
+          ]
+        }
+      },
+      "123": {
+        "learner": "LinUCBBandit",
+        "alpha": 1.5,
+        "ridge_alpha": 1.0,
+        "warm_start_rounds": 6,
+        "total_steps": 160,
+        "cumulative_reward": 28.289269886239367,
+        "arm_pull_counts": {
+          "Top-3 Retrieval": 85,
+          "Top-5 Retrieval": 8,
+          "Top-8 Retrieval": 7,
+          "Abstain": 60
+        },
+        "weights": {
+          "Top-3 Retrieval": [
+            -0.2855,
+            0.8555,
+            -0.094,
+            -0.2272,
+            0.294,
+            1.0791
+          ],
+          "Top-5 Retrieval": [
+            -0.3987,
+            0.5293,
+            0.2061,
+            -0.2707,
+            -0.3472,
+            0.2324
+          ],
+          "Top-8 Retrieval": [
+            -0.5286,
+            0.097,
+            0.0682,
+            0.1208,
+            -0.255,
+            -0.037
+          ],
+          "Abstain": [
+            0.7731,
+            -1.2254,
+            -0.6572,
+            -0.4621,
+            1.3261,
+            -0.4416
+          ]
+        }
+      },
+      "999": {
+        "learner": "LinUCBBandit",
+        "alpha": 1.5,
+        "ridge_alpha": 1.0,
+        "warm_start_rounds": 6,
+        "total_steps": 160,
+        "cumulative_reward": 24.331070339754113,
+        "arm_pull_counts": {
+          "Top-3 Retrieval": 79,
+          "Top-5 Retrieval": 9,
+          "Top-8 Retrieval": 8,
+          "Abstain": 64
+        },
+        "weights": {
+          "Top-3 Retrieval": [
+            -0.3273,
+            0.9956,
+            -0.0802,
+            -0.1685,
+            -0.0323,
+            0.9068
+          ],
+          "Top-5 Retrieval": [
+            -0.4272,
+            0.3527,
+            0.2393,
+            -0.3237,
+            0.0678,
+            0.2258
+          ],
+          "Top-8 Retrieval": [
+            -0.4156,
+            0.3488,
+            0.1983,
+            -0.2535,
+            -0.1981,
+            0.0416
+          ],
+          "Abstain": [
+            0.8077,
+            -1.3085,
+            -0.5341,
+            -0.5053,
+            1.3085,
+            -0.6645
+          ]
+        }
+      }
+    },
+    "aggregated": {
+      "total_reward_mean": 4.270579520697167,
+      "total_reward_std": 0.0,
+      "mean_reward_mean": 0.17794081336238196,
+      "mean_reward_std": 0.0,
+      "answerable_coverage_mean": 0.7857142857142857,
+      "answerable_coverage_std": 0.0,
+      "abstention_accuracy_mean": 0.9,
+      "abstention_accuracy_std": 0.0,
+      "evidence_grounding_answered_mean": 0.8181818181818182,
+      "evidence_grounding_answered_std": 0.0,
+      "deterministic_accuracy_answered_mean": 0.2727272727272727,
+      "deterministic_accuracy_answered_std": 0.0,
+      "token_f1_answered_mean": 0.21370307252660192,
+      "token_f1_answered_std": 0.0,
+      "deterministic_accuracy_overall_mean": 0.21428571428571427,
+      "deterministic_accuracy_overall_std": 0.0,
+      "token_f1_overall_mean": 0.16790955698518725,
+      "token_f1_overall_std": 2.7755575615628914e-17,
+      "unsupported_answer_rate_mean": 0.25,
+      "unsupported_answer_rate_std": 0.0,
+      "mean_chunks_retrieved_mean": 1.5,
+      "mean_chunks_retrieved_std": 0.0,
+      "mean_chunks_included_mean": 1.5,
+      "mean_chunks_included_std": 0.0,
+      "mean_cost_penalty_mean": 0.015,
+      "mean_cost_penalty_std": 0.0,
+      "mean_retrieval_latency_ms_mean": 18.74008889070764,
+      "mean_retrieval_latency_ms_std": 0.1962058833322709,
+      "mean_generation_latency_ms_mean": 629.4899597236913,
+      "mean_generation_latency_ms_std": 32.779420157936904,
+      "mean_total_latency_ms_mean": 648.2300486143989,
+      "mean_total_latency_ms_std": 32.9334315717949
+    }
+  }
+}

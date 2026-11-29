@@ -1,0 +1,82 @@
+{
+  "held_out_sample_size": 20,
+  "seeds_evaluated": [
+    42,
+    123,
+    999
+  ],
+  "fixed_baseline_top5": {
+    "total_reward": -0.44275863455429865,
+    "mean_reward": -0.022137931727714933,
+    "answerable_coverage": 1.0,
+    "abstention_accuracy": 0.0,
+    "evidence_grounding": 1.0,
+    "token_f1": 0.17620689424094996,
+    "deterministic_accuracy": 0.3333333333333333,
+    "overall_answer_quality": 0.25477011378714165,
+    "mean_chunks_retrieved": 5.0,
+    "mean_latency_ms": 6291.323113441467
+  },
+  "contextual_bandit_adaptive": {
+    "per_seed_results": {
+      "42": {
+        "total_reward": 10.318929677134012,
+        "mean_reward": 0.5159464838567006,
+        "answerable_coverage": 0.75,
+        "abstention_accuracy": 0.875,
+        "evidence_grounding": 0.75,
+        "token_f1": 0.14482161285566858,
+        "deterministic_accuracy": 0.25,
+        "overall_answer_quality": 0.1974108064278343,
+        "mean_chunks_retrieved": 2.5,
+        "mean_latency_ms": 2800.811016559601
+      },
+      "123": {
+        "total_reward": 6.740850518814579,
+        "mean_reward": 0.3370425259407289,
+        "answerable_coverage": 0.5833333333333334,
+        "abstention_accuracy": 0.75,
+        "evidence_grounding": 0.5833333333333334,
+        "token_f1": 0.16319730869131868,
+        "deterministic_accuracy": 0.27777777777777773,
+        "overall_answer_quality": 0.22048754323454822,
+        "mean_chunks_retrieved": 1.35,
+        "mean_latency_ms": 1133.484137058258
+      },
+      "999": {
+        "total_reward": 7.73719298245614,
+        "mean_reward": 0.386859649122807,
+        "answerable_coverage": 0.5833333333333334,
+        "abstention_accuracy": 1.0,
+        "evidence_grounding": 0.5833333333333334,
+        "token_f1": 0.012865497076023392,
+        "deterministic_accuracy": 0.0,
+        "overall_answer_quality": 0.006432748538011696,
+        "mean_chunks_retrieved": 2.8,
+        "mean_latency_ms": 3440.409302711487
+      }
+    },
+    "aggregated": {
+      "total_reward_mean": 8.26565772613491,
+      "total_reward_std": 1.5077839931023669,
+      "mean_reward_mean": 0.4132828863067455,
+      "mean_reward_std": 0.07538919965511835,
+      "answerable_coverage_mean": 0.638888888888889,
+      "answerable_coverage_std": 0.0785674201318386,
+      "abstention_accuracy_mean": 0.875,
+      "abstention_accuracy_std": 0.10206207261596575,
+      "evidence_grounding_mean": 0.638888888888889,
+      "evidence_grounding_std": 0.0785674201318386,
+      "token_f1_mean": 0.1069614728743369,
+      "token_f1_std": 0.06695747927074654,
+      "deterministic_accuracy_mean": 0.1759259259259259,
+      "deterministic_accuracy_std": 0.12491423669659298,
+      "overall_answer_quality_mean": 0.14144369940013138,
+      "overall_answer_quality_std": 0.09593088340026154,
+      "mean_chunks_retrieved_mean": 2.216666666666667,
+      "mean_chunks_retrieved_std": 0.6249444419750891,
+      "mean_latency_ms_mean": 2458.2348187764487,
+      "mean_latency_ms_std": 972.4521473905422
+    }
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "config_a": {
+    "config": "Config_A_Original_KB",
+    "docs": 40,
+    "chunks": 1014,
+    "total_questions": 120,
+    "answerable_count": 84,
+    "unanswerable_count": 36,
+    "retrieval": {
+      "method": "Config_A_Original_KB_Hybrid_RRF",
+      "n_answerable": 84,
+      "recall_at_1": 0.6666666666666666,
+      "recall_at_3": 0.8928571428571429,
+      "recall_at_5": 0.9523809523809523,
+      "recall_at_8": 0.9642857142857143,
+      "precision_at_1": 0.6666666666666666,
+      "precision_at_3": 0.5277777777777779,
+      "precision_at_5": 0.45000000000000007,
+      "mrr": 0.7875992063492063,
+      "ndcg_at_5": 0.8116450739487159,
+      "mean_latency_ms": 25.268117857367976
+    },
+    "e2e_overall_deterministic_accuracy": 0.3896,
+    "e2e_overall_token_f1": 0.3683,
+    "answerable_deterministic_accuracy": 0.2946,
+    "answerable_deterministic_accuracy_answered_only": 0.3018,
+    "answerable_token_f1": 0.2642,
+    "answerable_grounding": 0.8735,
+    "answered_grounding": 0.7643,
+    "answerable_coverage": 0.9762,
+    "answerable_answered_count": 82,
+    "abstention_accuracy": 0.6111,
+    "abstention_correct_count": 22,
+    "unsupported_answer_rate_among_answered": 0.1458,
+    "unsupported_answer_count": 14,
+    "answered_count": 96,
+    "mean_prompt_tokens_answered": 944.0,
+    "total_chunks_dropped": 36,
+    "mean_retrieval_ms": 32.49,
+    "mean_generation_ms": 982.99
+  },
+  "config_b": {
+    "config": "Config_B_Cleaned_KB_v2",
+    "docs": 40,
+    "chunks": 900,
+    "total_questions": 120,
+    "answerable_count": 84,
+    "unanswerable_count": 36,
+    "retrieval": {
+      "method": "Config_B_Cleaned_KB_v2_Hybrid_RRF",
+      "n_answerable": 84,
+      "recall_at_1": 0.7142857142857143,
+      "recall_at_3": 0.9642857142857143,
+      "recall_at_5": 0.9761904761904762,
+      "recall_at_8": 0.9880952380952381,
+      "precision_at_1": 0.7142857142857143,
+      "precision_at_3": 0.5753968253968255,
+      "precision_at_5": 0.4571428571428573,
+      "mrr": 0.8314625850340134,
+      "ndcg_at_5": 0.855865715244788,
+      "mean_latency_ms": 25.99181309484439
+    },
+    "e2e_overall_deterministic_accuracy": 0.3632,
+    "e2e_overall_token_f1": 0.3547,
+    "answerable_deterministic_accuracy": 0.2688,
+    "answerable_deterministic_accuracy_answered_only": 0.2721,
+    "answerable_token_f1": 0.2567,
+    "answerable_grounding": 0.9315,
+    "answered_grounding": 0.7985,
+    "answerable_coverage": 0.9881,
+    "answerable_answered_count": 83,
+    "abstention_accuracy": 0.5833,
+    "abstention_correct_count": 21,
+    "unsupported_answer_rate_among_answered": 0.1531,
+    "unsupported_answer_count": 15,
+    "answered_count": 98,
+    "mean_prompt_tokens_answered": 923.2,
+    "total_chunks_dropped": 27,
+    "mean_retrieval_ms": 33.28,
+    "mean_generation_ms": 940.58
+  },
+  "paired_statistical_tests": {
+    "overall_deterministic_accuracy": {
+      "n": 120,
+      "config_a_rate": 0.2833,
+      "config_b_rate": 0.2583,
+      "delta_b_minus_a": -0.025,
+      "bootstrap_95_ci": [
+        -0.1,
+        0.05
+      ],
+      "b_wins_a_loses": 9,
+      "a_wins_b_loses": 12,
+      "both_correct": 22,
+      "both_wrong": 77,
+      "exact_mcnemar_p": 0.663624
+    },
+    "answerable_deterministic_accuracy": {
+      "n": 84,
+      "config_a_rate": 0.1429,
+      "config_b_rate": 0.119,
+      "delta_b_minus_a": -0.0238,
+      "bootstrap_95_ci": [
+        -0.1071,
+        0.0595
+      ],
+      "b_wins_a_loses": 6,
+      "a_wins_b_loses": 8,
+      "both_correct": 4,
+      "both_wrong": 66,
+      "exact_mcnemar_p": 0.790527
+    },
+    "answerable_coverage": {
+      "n": 84,
+      "config_a_rate": 0.9762,
+      "config_b_rate": 0.9881,
+      "b_wins_a_loses": 1,
+      "a_wins_b_loses": 0
+    },
+    "unanswerable_abstention_accuracy": {
+      "n": 36,
+      "config_a_rate": 0.6111,
+      "config_b_rate": 0.5833,
+      "delta_b_minus_a": -0.0278,
+      "bootstrap_95_ci": [
+        -0.1667,
+        0.1111
+      ],
+      "b_wins_a_loses": 3,
+      "a_wins_b_loses": 4,
+      "both_correct": 18,
+      "both_wrong": 11,
+      "exact_mcnemar_p": 1.0
+    },
+    "retrieval_recall_at_1": {
+      "n": 84,
+      "config_a_rate": 0.6667,
+      "config_b_rate": 0.7143,
+      "delta_b_minus_a": 0.0476,
+      "bootstrap_95_ci": [
+        -0.0476,
+        0.1429
+      ],
+      "b_wins_a_loses": 10,
+      "a_wins_b_loses": 6,
+      "both_correct": 50,
+      "both_wrong": 18,
+      "exact_mcnemar_p": 0.454498
+    },
+    "retrieval_recall_at_5": {
+      "n": 84,
+      "config_a_rate": 0.9524,
+      "config_b_rate": 0.9762,
+      "delta_b_minus_a": 0.0238,
+      "bootstrap_95_ci": [
+        0.0,
+        0.0595
+      ],
+      "b_wins_a_loses": 2,
+      "a_wins_b_loses": 0,
+      "both_correct": 80,
+      "both_wrong": 2,
+      "exact_mcnemar_p": 0.5
+    },
+    "retrieval_mrr": {
+      "n": 84,
+      "config_a_mean": 0.7876,
+      "config_b_mean": 0.8315,
+      "delta_b_minus_a": 0.0439,
+      "bootstrap_95_ci": [
+        -0.0137,
+        0.1038
+      ],
+      "paired_permutation_p": 0.152685
+    },
+    "overall_token_f1": {
+      "n": 120,
+      "config_a_mean": 0.3683,
+      "config_b_mean": 0.3547,
+      "delta_b_minus_a": -0.0136,
+      "bootstrap_95_ci": [
+        -0.0735,
+        0.0453
+      ],
+      "paired_permutation_p": 0.655334
+    },
+    "answerable_token_f1": {
+      "n": 84,
+      "config_a_mean": 0.2642,
+      "config_b_mean": 0.2567,
+      "delta_b_minus_a": -0.0075,
+      "bootstrap_95_ci": [
+        -0.0653,
+        0.0499
+      ],
+      "paired_permutation_p": 0.80372
+    },
+    "answerable_grounding": {
+      "n": 84,
+      "config_a_mean": 0.8735,
+      "config_b_mean": 0.9315,
+      "delta_b_minus_a": 0.058,
+      "bootstrap_95_ci": [
+        0.0233,
+        0.0987
+      ],
+      "paired_permutation_p": 0.0014
+    },
+    "prompt_tokens_all": {
+      "n": 120,
+      "config_a_mean": 755.1917,
+      "config_b_mean": 753.9667,
+      "delta_b_minus_a": -1.225,
+      "bootstrap_95_ci": [
+        -48.7098,
+        47.719
+      ],
+      "paired_permutation_p": 0.952305
+    }
+  },
+  "category_breakdown": [
+    {
+      "category": "01_requirements_engineering",
+      "n_total": 9,
+      "n_ans": 6,
+      "orig_det_acc": 0.2593,
+      "clean_det_acc": 0.2037,
+      "orig_ans_f1": 0.2604,
+      "clean_ans_f1": 0.2244,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "02_software_architecture",
+      "n_total": 9,
+      "n_ans": 6,
+      "orig_det_acc": 0.1667,
+      "clean_det_acc": 0.4074,
+      "orig_ans_f1": 0.1025,
+      "clean_ans_f1": 0.2039,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "03_api_and_backend",
+      "n_total": 12,
+      "n_ans": 9,
+      "orig_det_acc": 0.5,
+      "clean_det_acc": 0.6111,
+      "orig_ans_f1": 0.1691,
+      "clean_ans_f1": 0.244,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "04_frontend_engineering",
+      "n_total": 9,
+      "n_ans": 6,
+      "orig_det_acc": 0.3148,
+      "clean_det_acc": 0.3333,
+      "orig_ans_f1": 0.1278,
+      "clean_ans_f1": 0.1078,
+      "orig_r5": 0.8333,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "05_database_engineering",
+      "n_total": 10,
+      "n_ans": 7,
+      "orig_det_acc": 0.6667,
+      "clean_det_acc": 0.5167,
+      "orig_ans_f1": 0.3836,
+      "clean_ans_f1": 0.347,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "06_security",
+      "n_total": 15,
+      "n_ans": 11,
+      "orig_det_acc": 0.3556,
+      "clean_det_acc": 0.2778,
+      "orig_ans_f1": 0.4183,
+      "clean_ans_f1": 0.2656,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "07_testing_and_quality",
+      "n_total": 8,
+      "n_ans": 6,
+      "orig_det_acc": 0.625,
+      "clean_det_acc": 0.125,
+      "orig_ans_f1": 0.2936,
+      "clean_ans_f1": 0.061,
+      "orig_r5": 0.8333,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "08_devops_and_cloud",
+      "n_total": 12,
+      "n_ans": 8,
+      "orig_det_acc": 0.3333,
+      "clean_det_acc": 0.2917,
+      "orig_ans_f1": 0.3306,
+      "clean_ans_f1": 0.4019,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "09_git_and_repository_management",
+      "n_total": 6,
+      "n_ans": 4,
+      "orig_det_acc": 0.0417,
+      "clean_det_acc": 0.0417,
+      "orig_ans_f1": 0.1956,
+      "clean_ans_f1": 0.1906,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "10_technical_writing",
+      "n_total": 6,
+      "n_ans": 4,
+      "orig_det_acc": 0.3333,
+      "clean_det_acc": 0.4167,
+      "orig_ans_f1": 0.0667,
+      "clean_ans_f1": 0.2953,
+      "orig_r5": 0.75,
+      "clean_r5": 0.75
+    },
+    {
+      "category": "11_business_analysis_and_project_management",
+      "n_total": 8,
+      "n_ans": 6,
+      "orig_det_acc": 0.4167,
+      "clean_det_acc": 0.5208,
+      "orig_ans_f1": 0.293,
+      "clean_ans_f1": 0.4396,
+      "orig_r5": 0.8333,
+      "clean_r5": 0.8333
+    },
+    {
+      "category": "12_ai_and_machine_learning",
+      "n_total": 7,
+      "n_ans": 5,
+      "orig_det_acc": 0.4048,
+      "clean_det_acc": 0.4524,
+      "orig_ans_f1": 0.2508,
+      "clean_ans_f1": 0.232,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    },
+    {
+      "category": "13_RAG_and_agentic_systems",
+      "n_total": 9,
+      "n_ans": 6,
+      "orig_det_acc": 0.5185,
+      "clean_det_acc": 0.4259,
+      "orig_ans_f1": 0.329,
+      "clean_ans_f1": 0.2462,
+      "orig_r5": 1.0,
+      "clean_r5": 1.0
+    }
+  ],
+  "question_type_breakdown": [
+    {
+      "question_type": "api_design",
+      "n": 14,
+      "orig_det_acc": 0.2917,
+      "clean_det_acc": 0.2321,
+      "orig_f1": 0.2109,
+      "clean_f1": 0.1802
+    },
+    {
+      "question_type": "comparison",
+      "n": 5,
+      "orig_det_acc": 0.2333,
+      "clean_det_acc": 0.2,
+      "orig_f1": 0.3282,
+      "clean_f1": 0.2595
+    },
+    {
+      "question_type": "conceptual",
+      "n": 15,
+      "orig_det_acc": 0.3111,
+      "clean_det_acc": 0.3778,
+      "orig_f1": 0.321,
+      "clean_f1": 0.3691
+    },
+    {
+      "question_type": "direct_factual",
+      "n": 25,
+      "orig_det_acc": 0.3333,
+      "clean_det_acc": 0.2733,
+      "orig_f1": 0.2819,
+      "clean_f1": 0.2983
+    },
+    {
+      "question_type": "multi_doc",
+      "n": 5,
+      "orig_det_acc": 0.1,
+      "clean_det_acc": 0.2,
+      "orig_f1": 0.1149,
+      "clean_f1": 0.1861
+    },
+    {
+      "question_type": "procedural",
+      "n": 11,
+      "orig_det_acc": 0.3485,
+      "clean_det_acc": 0.2121,
+      "orig_f1": 0.2345,
+      "clean_f1": 0.2134
+    },
+    {
+      "question_type": "troubleshooting",
+      "n": 9,
+      "orig_det_acc": 0.2407,
+      "clean_det_acc": 0.2778,
+      "orig_f1": 0.2869,
+      "clean_f1": 0.1633
+    },
+    {
+      "question_type": "unanswerable_near_domain",
+      "n": 36,
+      "orig_det_acc": 0.6111,
+      "clean_det_acc": 0.5833,
+      "orig_f1": 0.6111,
+      "clean_f1": 0.5833
+    }
+  ],
+  "det_acc_b_wins_ids": [
+    "blind_012",
+    "blind_013",
+    "blind_014",
+    "blind_016",
+    "blind_019",
+    "blind_022",
+    "blind_025",
+    "blind_028",
+    "blind_033",
+    "blind_052",
+    "blind_079",
+    "blind_080",
+    "blind_091",
+    "blind_092",
+    "blind_100",
+    "blind_101",
+    "blind_108",
+    "blind_111"
+  ],
+  "det_acc_b_losses_ids": [
+    "blind_002",
+    "blind_021",
+    "blind_023",
+    "blind_024",
+    "blind_035",
+    "blind_042",
+    "blind_047",
+    "blind_055",
+    "blind_060",
+    "blind_062",
+    "blind_065",
+    "blind_067",
+    "blind_068",
+    "blind_070",
+    "blind_074",
+    "blind_084",
+    "blind_095",
+    "blind_099",
+    "blind_105",
+    "blind_112",
+    "blind_114"
+  ]
+}

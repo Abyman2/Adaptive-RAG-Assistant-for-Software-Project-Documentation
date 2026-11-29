@@ -1,0 +1,78 @@
+{
+  "experiment_version": "2.0-campusdesk",
+  "datasets": {
+    "train": {
+      "path": "evaluation\\v2\\train_v2.json",
+      "sha256": "86a414cc357cc3995bd3704be9b665abc1776797057fbbb84615f965ba3bebd8",
+      "count": 40
+    },
+    "dev": {
+      "path": "evaluation\\v2\\dev_v2.json",
+      "sha256": "fc2e56e82259a57e103ace2522cfd07b391ebb607479f681f9e89d0e0b3f70a1"
+    },
+    "held_out": {
+      "path": "evaluation\\v2\\held_out_v2.json",
+      "sha256": "6e865ac5b03dc4104471e5787bb45e6cde61354f9e3512bd145a3b193f9a34cb",
+      "count": 24,
+      "frozen": true
+    }
+  },
+  "corpus": {
+    "dir": "sample_docs/v2",
+    "file_hashes": {
+      "01_architecture_overview.md": "e3d02f16efdc2173b45cc97d6243f9c8770b3ea75b49c5666b748d4c7762cc78",
+      "02_api_endpoints.md": "bbb72e12d4a9c395244bcdf49ed2a3ee0b6e44f585dad9b4277197203efe5718",
+      "03_auth_and_security.md": "e0045d0e9c0ae5d79145d3130db36c41cb97329790543a8ed970c56005d38ca7",
+      "04_database_and_migrations.md": "af654d8ed8493f74b853389f192c4c307ae10794bcb6b22fb0d22560bbd229c2",
+      "05_deployment_and_config.md": "ca07693eb73df6a72f9a9441a5a7b602615d59c822e119c403a8e88c87cf92c1",
+      "06_troubleshooting.md": "69a1ed1d953afcab37f5ad6aafb8497b7eb5a2819ed6beede4792eeb46e4d3f3"
+    },
+    "num_chunks": 20
+  },
+  "models": {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "generator": "google/flan-t5-small"
+  },
+  "retrieval_settings": {
+    "chunk_size": 100,
+    "overlap": 25,
+    "k_actions": [
+      3,
+      5,
+      8,
+      0
+    ]
+  },
+  "reward_parameters": {
+    "cost_weight": 0.08,
+    "correct_abstention_reward": 0.75,
+    "hallucination_penalty": -1.0,
+    "false_abstention_penalty": -0.85,
+    "grounding_failure_penalty": -0.75,
+    "zero_quality_penalty": -0.3,
+    "min_quality_threshold": 0.05
+  },
+  "learner_parameters": {
+    "epsilon_greedy": {
+      "epsilon": 0.25,
+      "epsilon_decay": 0.98,
+      "min_epsilon": 0.03,
+      "ridge_alpha": 1.0
+    },
+    "linucb": {
+      "alpha": 1.5,
+      "ridge_alpha": 1.0,
+      "warm_start_rounds": 6
+    },
+    "num_episodes": 4
+  },
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "evaluation_settings": {
+    "explore": false,
+    "update_policy": false
+  }
+}

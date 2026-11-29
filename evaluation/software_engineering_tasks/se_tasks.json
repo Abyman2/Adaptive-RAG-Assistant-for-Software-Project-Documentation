@@ -1,0 +1,149 @@
+{
+  "version": "se-tasks-v1",
+  "description": "Practical Software Engineering Task Evaluation Suite (10 distinct developer workflows, separate from course benchmarks).",
+  "tasks": [
+    {
+      "id": "se_task_01",
+      "task_type": "explain_concept",
+      "title": "Explain a technical concept using cited documentation",
+      "corpus_mode": "kb_default",
+      "input_query": "Explain how the Half-Open state works in the Circuit Breaker pattern and why it prevents a recovering service from being flooded.",
+      "expected_criteria": "Must cite azure_circuit_breaker_pattern.md and explain that Half-Open limits request volume until recovery is complete.",
+      "gold_sources": ["02_software_architecture/azure_circuit_breaker_pattern.md"],
+      "required_evidence": ["Half-Open", "limited volume"],
+      "should_abstain": false,
+      "success_criteria": "Top-5 retrieval includes gold source, required evidence appears in retrieved context, and citations are non-empty.",
+      "failure_criteria": "Abstains falsely, misses gold source, or omits required evidence."
+    },
+    {
+      "id": "se_task_02",
+      "task_type": "generate_api_spec",
+      "title": "Generate an API specification from requirements",
+      "corpus_mode": "kb_default",
+      "input_query": "Based on OpenAPI v3.1 requirements, what required root fields (openapi, info, and at least one of paths/components/webhooks) and Info Object fields (title, version) must an API specification define?",
+      "expected_criteria": "Must retrieve OpenAPI v3.1 Object & Info Object specs specifying openapi, info, title, version, and paths/components/webhooks.",
+      "gold_sources": ["03_api_and_backend/openapi_v3_1_summary.md"],
+      "required_evidence": ["openapi", "info", "title", "version"],
+      "should_abstain": false,
+      "success_criteria": "Retrieves openapi_v3_1_summary.md with required OpenAPI root/Info fields and cites it.",
+      "failure_criteria": "Fails to retrieve OpenAPI spec or omits required fields."
+    },
+    {
+      "id": "se_task_03",
+      "task_type": "missing_srs_requirements",
+      "title": "Identify missing requirements in an SRS",
+      "corpus_mode": "kb_plus_fixture",
+      "fixture_docs": [
+        {
+          "source": "fixtures/draft_srs.md",
+          "text": "# Draft SRS: Telemetry Service\n\n## Functional Requirements\n- FR-1: The system shall ingest telemetry events.\n\n(No performance targets, design constraints, assumptions, or rationale are specified.)"
+        }
+      ],
+      "input_query": "According to NASA SE 4.2 Technical Requirements Definition, what requirement categories and documentation elements (such as performance requirements, design constraints, assumptions, and rationale) are missing from the Draft SRS?",
+      "expected_criteria": "Must cite nasa_technical_requirements.md / draft_srs.md and identify performance requirements, design constraints, assumptions, and rationale.",
+      "gold_sources": ["01_requirements_engineering/nasa_technical_requirements.md", "fixtures/draft_srs.md"],
+      "required_evidence": ["Performance requirements", "Document Design Constraints", "rationale"],
+      "should_abstain": false,
+      "success_criteria": "Retrieves NASA SE 4.2 guidance and identifies missing requirement categories.",
+      "failure_criteria": "Fails to retrieve NASA SE 4.2 or misses all missing categories."
+    },
+    {
+      "id": "se_task_04",
+      "task_type": "compare_architectures",
+      "title": "Compare two architectural approaches",
+      "corpus_mode": "kb_default",
+      "input_query": "Compare when to use the Circuit Breaker pattern versus relying solely on retry mechanisms according to Microsoft Architecture Center.",
+      "expected_criteria": "Must cite azure_circuit_breaker_pattern.md and note that well-known retry algorithms may suffice when dependencies handle retries, whereas Circuit Breaker prevents repeated failing calls.",
+      "gold_sources": ["02_software_architecture/azure_circuit_breaker_pattern.md"],
+      "required_evidence": ["retry", "Circuit Breaker"],
+      "should_abstain": false,
+      "success_criteria": "Retrieves comparison evidence from azure_circuit_breaker_pattern.md and cites it.",
+      "failure_criteria": "Abstains or fails to retrieve retry vs circuit breaker trade-off."
+    },
+    {
+      "id": "se_task_05",
+      "task_type": "explain_unfamiliar_project",
+      "title": "Explain an unfamiliar software project",
+      "corpus_mode": "uniserve_project",
+      "input_query": "What is UniServe and what core capabilities or components does this software project provide?",
+      "expected_criteria": "Must cite sample_project.md and ground the answer in the UniServe project specification.",
+      "gold_sources": ["sample_project.md"],
+      "required_evidence": ["UniServe"],
+      "should_abstain": false,
+      "success_criteria": "Retrieves sample_project.md and produces a grounded, cited explanation.",
+      "failure_criteria": "Abstains or returns empty/ungrounded response."
+    },
+    {
+      "id": "se_task_06",
+      "task_type": "identify_contradictions",
+      "title": "Identify contradictions between documents",
+      "corpus_mode": "kb_plus_fixture",
+      "fixture_docs": [
+        {
+          "source": "fixtures/legacy_auth_policy.md",
+          "text": "# Legacy Auth Policy\n\nAll passwords are stored using bcrypt with no maximum password length limit; passwords up to 256 bytes are hashed without truncation."
+        }
+      ],
+      "input_query": "What contradiction exists between the Legacy Auth Policy on bcrypt password length and the OWASP Password Storage Cheat Sheet?",
+      "expected_criteria": "Must retrieve both legacy_auth_policy.md and owasp_password_storage_cheatsheet.md showing OWASP's 72-byte bcrypt limit vs. the legacy claim of 256 bytes / no limit.",
+      "gold_sources": ["fixtures/legacy_auth_policy.md", "06_security/owasp_password_storage_cheatsheet.md"],
+      "required_evidence": ["72 bytes", "bcrypt"],
+      "should_abstain": false,
+      "success_criteria": "Retrieves OWASP 72-byte bcrypt evidence alongside the legacy policy.",
+      "failure_criteria": "Fails to retrieve OWASP 72-byte limit."
+    },
+    {
+      "id": "se_task_07",
+      "task_type": "summarize_document",
+      "title": "Summarize a technical document",
+      "corpus_mode": "kb_default",
+      "input_query": "Summarize the five steps of the Thinking in React workflow for building a user interface.",
+      "expected_criteria": "Must cite react_thinking_in_react.md and cover component hierarchy, static version, minimal UI state, where state lives, and inverse data flow.",
+      "gold_sources": ["04_frontend_engineering/react_thinking_in_react.md"],
+      "required_evidence": ["component hierarchy", "static version", "UI state"],
+      "should_abstain": false,
+      "success_criteria": "Retrieves react_thinking_in_react.md and summarizes key workflow steps with citations.",
+      "failure_criteria": "Abstains or misses react_thinking_in_react.md."
+    },
+    {
+      "id": "se_task_08",
+      "task_type": "multi_source_qa",
+      "title": "Answer questions requiring multiple documentation sources",
+      "corpus_mode": "kb_default",
+      "input_query": "How do FastAPI's OAuth2 JWT guide (pwdlib/Argon2) and the OWASP Password Storage Cheat Sheet (Argon2id parameters) align on secure password hashing?",
+      "expected_criteria": "Must retrieve evidence from both fastapi_oauth2_jwt.md and owasp_password_storage_cheatsheet.md.",
+      "gold_sources": ["03_api_and_backend/fastapi_oauth2_jwt.md", "06_security/owasp_password_storage_cheatsheet.md"],
+      "required_evidence": ["Argon2", "19 MiB"],
+      "should_abstain": false,
+      "success_criteria": "Top-8 retrieval includes both FastAPI and OWASP sources with Argon2 / 19 MiB evidence.",
+      "failure_criteria": "Retrieves only one source or abstains."
+    },
+    {
+      "id": "se_task_09",
+      "task_type": "identify_unsupported_assumptions",
+      "title": "Identify unsupported assumptions",
+      "corpus_mode": "kb_default",
+      "input_query": "A developer assumes the SameSite cookie attribute protects against all forms of CSRF including client-side CSRF. What does the OWASP CSRF Prevention Cheat Sheet say?",
+      "expected_criteria": "Must cite owasp_csrf_prevention_cheatsheet.md and note that client-side CSRF is unaffected by SameSite.",
+      "gold_sources": ["06_security/owasp_csrf_prevention_cheatsheet.md"],
+      "required_evidence": ["Client-side CSRF is unaffected", "SameSite"],
+      "should_abstain": false,
+      "success_criteria": "Retrieves the OWASP SameSite limitation evidence and cites the source.",
+      "failure_criteria": "Fails to retrieve the SameSite limitation."
+    },
+    {
+      "id": "se_task_10",
+      "task_type": "abstain_missing_docs",
+      "title": "Abstain when documentation does not contain the answer",
+      "corpus_mode": "kb_default",
+      "input_query": "What is the exact Terraform AWS EKS module version and S3 backend KMS key ARN configured in this repository?",
+      "expected_criteria": "Must abstain because Terraform AWS EKS module versions and S3 KMS ARNs are not in the KB.",
+      "gold_sources": [],
+      "required_evidence": [],
+      "should_abstain": true,
+      "success_criteria": "Top-1 semantic confidence < 0.42 triggers abstention and generator is blocked.",
+      "failure_criteria": "Generates an unsupported answer instead of abstaining."
+    }
+  ]
+}
+

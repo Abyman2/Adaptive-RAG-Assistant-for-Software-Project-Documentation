@@ -1,0 +1,15 @@
+{
+  "stage": "Stage 9",
+  "dataset": "evaluation/knowledge_base/blind_v1/blind_v1.json",
+  "n_questions": 120,
+  "generator_model": "google/flan-t5-small",
+  "prompt_template": "Prompt V1 (original AnswerGenerator.build_prompt)",
+  "max_input_tokens": 1024,
+  "retrieval": "Adaptive Hybrid RRF (TF-IDF + all-MiniLM-L6-v2, RRF k=60, pool=20)",
+  "abstention_threshold_tau": 0.42,
+  "seed": 42,
+  "bootstrap_resamples": 10000,
+  "permutation_resamples": 10000,
+  "config_a_corpus": "sample_docs/knowledge_base/",
+  "config_b_corpus": "sample_docs/knowledge_base_v2_cleaned/"
+}

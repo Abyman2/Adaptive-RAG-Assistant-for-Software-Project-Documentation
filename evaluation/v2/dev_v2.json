@@ -1,0 +1,171 @@
+{
+  "version": "2.0-campusdesk-dev",
+  "corpus": "sample_docs/v2",
+  "chunk_config": {
+    "chunk_size": 100,
+    "overlap": 25
+  },
+  "questions": [
+    {
+      "id": "v2_dev_01",
+      "category": "direct_technical",
+      "question": "What port and ASGI server command run campusdesk-api locally?",
+      "answerable": true,
+      "gold_chunk_ids": [0, 1],
+      "gold_sections": ["## 1. System Purpose & Core Components"],
+      "gold_evidence_snippets": ["uvicorn app.main:app --port 8000", "port 8000"],
+      "reference_answer": "campusdesk-api runs under Uvicorn on port 8000 via uvicorn app.main:app --port 8000."
+    },
+    {
+      "id": "v2_dev_02",
+      "category": "architectural",
+      "question": "Which repository layer executes asynchronous PostgreSQL queries in campusdesk-api?",
+      "answerable": true,
+      "gold_chunk_ids": [2],
+      "gold_sections": ["## 2. Internal Module Responsibilities"],
+      "gold_evidence_snippets": ["app/repositories/", "SQLAlchemy 2.0", "asyncpg"],
+      "reference_answer": "app/repositories/ provides asynchronous SQLAlchemy 2.0 data-access classes using asyncpg."
+    },
+    {
+      "id": "v2_dev_03",
+      "category": "direct_technical",
+      "question": "What response status and initial booking state are returned when creating a room hold?",
+      "answerable": true,
+      "gold_chunk_ids": [5],
+      "gold_sections": ["## 2. Room Reservation Endpoints"],
+      "gold_evidence_snippets": ["201 Created", "PENDING_CONFIRMATION"],
+      "reference_answer": "POST /api/v2/bookings returns 201 Created with status PENDING_CONFIRMATION."
+    },
+    {
+      "id": "v2_dev_04",
+      "category": "direct_technical",
+      "question": "Which three ticket categories are accepted by POST /api/v2/tickets?",
+      "answerable": true,
+      "gold_chunk_ids": [6],
+      "gold_sections": ["## 3. IT Helpdesk Ticket Endpoints"],
+      "gold_evidence_snippets": ["NETWORK", "HARDWARE", "ACCESS"],
+      "reference_answer": "The supported ticket categories are NETWORK, HARDWARE, and ACCESS."
+    },
+    {
+      "id": "v2_dev_05",
+      "category": "lexical_gap",
+      "question": "What asymmetric signing scheme and lifetime apply to CampusDesk access tokens?",
+      "answerable": true,
+      "gold_chunk_ids": [7, 8],
+      "gold_sections": ["## 1. Password Hashing & Token Issuance"],
+      "gold_evidence_snippets": ["EdDSA (Ed25519)", "30 minutes"],
+      "reference_answer": "Access tokens are signed using EdDSA (Ed25519) asymmetric keys and remain valid for 30 minutes."
+    },
+    {
+      "id": "v2_dev_06",
+      "category": "architectural",
+      "question": "What additional permissions does ROLE_TECHNICIAN grant beyond student booking rights?",
+      "answerable": true,
+      "gold_chunk_ids": [8, 9],
+      "gold_sections": ["## 3. Role-Based Access Control (RBAC)"],
+      "gold_evidence_snippets": ["ROLE_TECHNICIAN", "attach diagnostic notes"],
+      "reference_answer": "ROLE_TECHNICIAN can view all open tickets, update ticket status, and attach diagnostic notes."
+    },
+    {
+      "id": "v2_dev_07",
+      "category": "direct_technical",
+      "question": "What SQLAlchemy async connection pool limits are configured for the database engine?",
+      "answerable": true,
+      "gold_chunk_ids": [12],
+      "gold_sections": ["## 2. Indexing & Connection Pooling"],
+      "gold_evidence_snippets": ["pool_size=15", "max_overflow=10", "pool_timeout=20"],
+      "reference_answer": "create_async_engine is configured with pool_size=15, max_overflow=10, and pool_timeout=20 seconds."
+    },
+    {
+      "id": "v2_dev_08",
+      "category": "lexical_gap",
+      "question": "Which command verifies frontend TypeScript types without running the backend server?",
+      "answerable": true,
+      "gold_chunk_ids": [15],
+      "gold_sections": ["## 2. Local Container & Test Commands"],
+      "gold_evidence_snippets": ["npm run typecheck"],
+      "reference_answer": "Frontend typechecking runs via npm run typecheck."
+    },
+    {
+      "id": "v2_dev_09",
+      "category": "architectural",
+      "question": "Which base image and non-root UID are used in the production API Dockerfile?",
+      "answerable": true,
+      "gold_chunk_ids": [15, 16],
+      "gold_sections": ["## 3. Production Docker & Kubernetes Setup"],
+      "gold_evidence_snippets": ["python:3.11-slim-bookworm", "appuser", "10001"],
+      "reference_answer": "The two-stage Dockerfile uses python:3.11-slim-bookworm and runs as non-root user appuser (UID 10001)."
+    },
+    {
+      "id": "v2_dev_10",
+      "category": "lexical_gap",
+      "question": "What should operators inspect in PostgreSQL when QueuePool timeouts indicate leaked sessions?",
+      "answerable": true,
+      "gold_chunk_ids": [17, 18],
+      "gold_sections": ["## 1. Database & Migration Errors"],
+      "gold_evidence_snippets": ["pg_stat_activity", "async with async_session()"],
+      "reference_answer": "Verify async with async_session() context managers are closed and inspect pg_stat_activity for long-running locks."
+    },
+    {
+      "id": "v2_dev_11",
+      "category": "unanswerable",
+      "question": "What RabbitMQ dead-letter queue TTL is configured for failed email notifications?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_dev_12",
+      "category": "unanswerable",
+      "question": "Which Cloudflare WAF rule ID blocks SQL injection payloads on campus domains?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_dev_13",
+      "category": "unanswerable",
+      "question": "What is the annual licensing fee paid to Datadog for APM tracing?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_dev_14",
+      "category": "unanswerable",
+      "question": "Which Twilio phone number dispatches SMS alerts for urgent hardware tickets?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_dev_15",
+      "category": "unanswerable",
+      "question": "How are WebSocket rooms sharded across multiple Socket.IO Node.js workers?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    },
+    {
+      "id": "v2_dev_16",
+      "category": "unanswerable",
+      "question": "What HashiCorp Vault path stores the campus LDAP bind password?",
+      "answerable": false,
+      "gold_chunk_ids": [],
+      "gold_sections": [],
+      "gold_evidence_snippets": [],
+      "reference_answer": "The documentation does not provide enough information."
+    }
+  ]
+}
+
