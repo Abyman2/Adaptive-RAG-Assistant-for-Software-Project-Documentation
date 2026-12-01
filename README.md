@@ -26,7 +26,7 @@ The **Adaptive RAG Assistant** is a Transformer-powered software engineering ass
 
 ## 📽️ Demo Video
 
-- **Video Link (Unlisted YouTube):** `[INSERT_YOUR_UNLISTED_DEMO_VIDEO_LINK_HERE]`
+- **Video Link (Unlisted YouTube):** `[(https://drive.google.com/file/d/1C4pTvqnE3DECEJkOyXTiEl3YS73fTALV/view?usp=sharing)]`
 - **Duration:** 5–8 minutes
 - **Contents:**
   1. Motivation & Real SE Problem (Developer onboarding, doc navigation, lexical gap).
