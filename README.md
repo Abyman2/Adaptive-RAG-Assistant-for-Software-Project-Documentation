@@ -87,7 +87,7 @@ flowchart TD
 1. **Pretrained Semantic Embedder:** `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 384-dimensional dense semantic representations). Maps queries and documentation into a shared metric space where cosine similarity represents semantic equivalence.
 2. **Grounded Generator:** `google/flan-t5-small` (77M parameters, instruction-tuned seq2seq model). Conditioned strictly on retrieved documentation chunks with explicit prompt constraints forbidding hallucination.
 3. **Non-Transformer Baseline:** `TfidfVectorizer` with sublinear term-frequency scaling, English stop-word filtering, and cosine similarity. Chunks with zero term overlap are explicitly flagged as non-matches.
-4. **Contextual Bandit Learner:** Disjoint Linear Bandit with Ridge regression updates per arm ($K=3, K=5, K=8$, Abstain) and $\epsilon$-greedy exploration decay.
+4. **Contextual Bandit Learners (`src/bandit_v2.py` / `src/bandit.py`):** Disjoint Linear Contextual Bandits (`LinUCBBandit` with per-arm Ridge regression $A_a, b_a, \theta_a$ and `EpsilonGreedyBandit` with decaying $\epsilon$-greedy exploration) selecting among $K \in \{3, 5, 8\}$ and `Abstain` ($K=0$).
 
 ---
 
@@ -195,40 +195,43 @@ Candidate abstention thresholds were swept on the Development Set to find the op
 
 ## 7. Project 2: Contextual Bandit Feedback Adaptation
 
-In Project 2, the system learns an optimal decision policy through interaction feedback. Full details are available in the dedicated report: [docs/PROJECT2_BANDIT_REPORT.md](docs/PROJECT2_BANDIT_REPORT.md).
+In Project 2, the Project 1 Transformer RAG assistant is extended with an online **Contextual Bandit** policy that learns from feedback rather than relying on static retrieval thresholds.
 
-### A. Context Features ($x \in \mathbb{R}^6$) & Action Space ($\mathcal{A}$)
+- **Primary V2 Technical Report:** [docs/PROJECT2_BANDIT_V2_REPORT.md](docs/PROJECT2_BANDIT_V2_REPORT.md)
+- **Independent Corrected Final Audit:** [docs/PROJECT2_CORRECTED_FINAL_AUDIT.md](docs/PROJECT2_CORRECTED_FINAL_AUDIT.md)
+- **Historical V1 Report (Preserved):** [docs/PROJECT2_BANDIT_REPORT.md](docs/PROJECT2_BANDIT_REPORT.md)
 
-- **Actions:** $a_0$ (Retrieve Top-3), $a_1$ (Retrieve Top-5), $a_2$ (Retrieve Top-8), $a_3$ (Abstain).
-- **Features:** Bias, Top-1 Probe Semantic Similarity, Semantic Margin, Normalized Query Length, Technical Entity Density, TF-IDF Lexical Score.
+### A. Decisions, Learners, Reward Function & Offline Feedback
 
-### B. Multi-Seed Experimental Benchmark (Seeds 42, 123, 999)
+- **Four Discrete Decisions ($\mathcal{A}$):** $a_0$ (`Top-3 Retrieval`, $K=3$), $a_1$ (`Top-5 Retrieval`, $K=5$), $a_2$ (`Top-8 Retrieval`, $K=8$), and $a_3$ (`Abstain`, $K=0$ to refuse unanswerable queries with zero generation compute).
+- **Context Features ($x \in \mathbb{R}^6$):** Bias, Top-1 probe semantic similarity, semantic score margin, normalized query length, technical entity density, and TF-IDF lexical score.
+- **Learners:** Both **LinUCB** (`LinUCBBandit`, $\alpha=1.50$, Ridge $\lambda=1.0$, 6-round training-only balanced warm-start) and **$\epsilon$-Greedy** (`EpsilonGreedyBandit`, $\epsilon=0.25 \to 0.03$) are implemented and compared in `src/bandit_v2.py`.
+- **Measurable Reward (`RAGRewardFunctionV2`) & Offline Feedback:** Trained offline over 4 episodes of `evaluation/v2/train_v2.json` (`160` feedback steps) using a calibrated multi-component reward combining answer quality ($Q = 0.6 \cdot F_{\text{entity}} + 0.4 \cdot F_1$), evidence grounding ($G$), retrieval depth cost ($c(K) = 0.08 \cdot K/8$), `correct_abstention_reward = +0.75`, `hallucination_penalty = -1.00`, `false_abstention_penalty = -0.85`, `grounding_failure_penalty = -0.75`, and `zero_quality_penalty = -0.30`.
 
-Both systems were evaluated under identical conditions on the frozen held-out test suite ($N=20$):
+### B. Held-Out Split Separation & Multi-Seed Evaluation (Seeds 42, 123, 999)
 
-| Evaluation Metric | Fixed Baseline (Top-5) | Contextual Bandit (Seed 42) | Contextual Bandit (Seed 123) | Contextual Bandit (Seed 999) | Contextual Bandit (Mean ± Std) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Total Cumulative Reward** | -0.44 | **+10.32** | **+6.74** | **+7.74** | **+8.27 ± 1.51** |
-| **Mean Reward per Query** | -0.02 | **+0.52** | **+0.34** | **+0.39** | **+0.41 ± 0.08** |
-| **Abstention Accuracy (Specificity)** | 0.0% | **87.5%** | **75.0%** | **100.0%** | **87.5% ± 10.2%** |
-| **Answerable Coverage (Recall)** | **100.0%** | 75.0% | 58.3% | 58.3% | 63.9% ± 7.9% |
-| **Evidence Grounding Score** | **1.000** | 0.750 | 0.583 | 0.583 | 0.639 ± 0.079 |
-| **Average Chunks Retrieved (K)** | 5.00 | **2.50** | **1.35** | **2.80** | **2.22 ± 0.62** |
-| **Mean Query Latency (ms)** | 6,291 ms | **2,801 ms** | **1,133 ms** | **3,440 ms** | **2,458 ± 972 ms** |
+On the CampusDesk Synthetic Benchmark v2.0 (`sample_docs/v2/`, 6 docs, 20 chunks), datasets are strictly separated with **0 cross-split near-duplicates**: `train_v2.json` ($N=40$, offline training), `dev_v2.json` ($N=16$, hyperparameter tuning), and frozen `held_out_v2.json` ($N=24$: 14 answerable, 10 unanswerable). All methods are evaluated across **Seeds `42`, `123`, and `999`** against the deterministic **Fixed Top-5** baseline (prompt-corrected results in `evaluation/results/v2_corrected/`):
 
-| Metric Comparison Across Seeds | Multi-Seed Learning Curves |
+| Method | Total Reward | Abstention Acc. | Answerable Coverage | Det. Acc. (Answered) | Unsupported Rate | Avg Ret / Inc $K$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Fixed Top-5 Baseline** | `-9.68` | `0.0%` | `100.0%` | `22.6%` | `41.7%` | `5.00 / 3.96` |
+| **$\epsilon$-Greedy V2 (Mean ± Std)** | `+3.44 ± 0.59` | `93.3% ± 4.7%` | `69.0% ± 8.9%` | `25.8% ± 1.1%` | `11.4% ± 10.3%` | `1.82 / 1.56` |
+| **LinUCB V2 (All 3 Seeds)** | **`+4.27 ± 0.00`** | **`90.0% ± 0.0%`** | `78.6% ± 0.0%` | **`27.3% ± 0.0%`** | `25.0% ± 0.0%` | **`1.50 / 1.50`** |
+
+| V2 Metric Comparison Across Seeds | V2 Training Learning Curves |
 | :---: | :---: |
-| ![Bandit Comparison](evaluation/results/bandit_vs_baseline_comparison.png) | ![Learning Curves](evaluation/results/bandit_learning_curves_multiseed.png) |
+| ![Bandit V2 Comparison](evaluation/results/v2_corrected/bandit_v2_comparison.png) | ![Bandit V2 Learning Curves](evaluation/results/v2_corrected/bandit_v2_learning_curves.png) |
 
-### C. Reward-Hacking Audit Analysis
+### C. Reward-Hacking Risks & Safeguards
 
-| Vulnerability | Investigation Check | Audit Finding | Status |
-| :--- | :--- | :--- | :---: |
-| **1. Excessive Abstention** | Evaluated blanket abstention on test set | Blanket abstention scores +0.80 vs +8.27 grounded policy | ✅ PASSED |
-| **2. Short Incomplete Answers** | Evaluated 1-word or vacuous answers | Combining deterministic entity recall with token F1 penalizes vacuous answers | ✅ PASSED |
-| **3. Unsupported Answers** | Evaluated generation without gold evidence | Lack of evidence receives severe negative penalty ($-0.60 - c$) | ✅ PASSED |
-| **4. Chunk Bloat** | Evaluated Top-8 vs Top-3 when Top-3 suffices | Context cost penalty strictly favors minimal sufficient context | ✅ PASSED |
-| **5. Cost-Degradation Trap** | Checked if cost penalty induces evidence sacrifice | Evidence reward (+1.0) is $8\times$ higher than max cost ($0.12$) | ✅ PASSED |
+Verified by unit and audit tests in `tests/test_bandit_v2.py` and `tests/test_reward_hacking.py`:
+
+| Vulnerability | Safeguard & Verification | Status |
+| :--- | :--- | :---: |
+| **1. Blanket Abstention** | `false_abstention_penalty = -0.85` makes always-abstaining strictly negative (`-1.00` on balanced split) | ✅ PASSED |
+| **2. Zero-Quality Grounding Exploit** | `zero_quality_penalty = -0.30` + quality-scaled grounding `1.25*Q + 0.35*(Q*G)` penalize empty/vacuous/refusal text even when $G=1.0$ | ✅ PASSED |
+| **3. Unsupported Answers** | `grounding_failure_penalty = -0.75` and `hallucination_penalty = -1.00` penalize ungrounded or unanswerable generation | ✅ PASSED |
+| **4. Chunk Bloat vs. Evidence Sacrifice** | Depth penalty `cost_weight = 0.08` breaks ties toward smaller $K$ without sacrificing evidence (`+1.25*Q` dominates `0.08` max cost) | ✅ PASSED |
 
 ---
 
@@ -285,21 +288,29 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Run Pipeline & Bandit Tests (Pytest)
+### 3. Run Pipeline, Bandit & Reward-Hacking Tests (Pytest)
 
 ```bash
 pytest -v
 ```
 
-*Expected: All 21 unit, integration, and reward-hacking audit tests pass.*
+*Expected: All 37 unit, integration, and reward-hacking audit tests pass (including `tests/test_bandit_v2.py`, `tests/test_bandit.py`, and `tests/test_reward_hacking.py`).*
 
-### 4. Run Multi-Seed Contextual Bandit Benchmark
+### 4. Validate V2 Splits, Train Learners & Run Multi-Seed Benchmark
 
 ```bash
-python evaluation/evaluate_bandit.py
+# Validate V2 dataset labels and split isolation
+python evaluation/v2/validate_v2_labels.py
+
+# Run offline V2 training & dev-set tuning (Epsilon-Greedy V2 & LinUCB)
+python evaluation/v2/train_bandit_v2.py
+
+# Run 3-seed (42, 123, 999) held-out V2 evaluation vs Fixed Top-5 baseline
+# (Pass --output-dir to preserve committed evaluation/results/v2_corrected/ artifacts)
+python evaluation/v2/evaluate_bandit_v2.py --output-dir evaluation/results/v2_repro
 ```
 
-*Trains the bandit across Seeds 42, 123, 999, evaluates on frozen held-out test data, and generates publication plots.*
+*Trains `EpsilonGreedyBandit` and `LinUCBBandit` on `evaluation/v2/train_v2.json` across Seeds 42, 123, and 999, evaluates on frozen `evaluation/v2/held_out_v2.json` ($N=24$), and writes metrics, CSV predictions, and plots.*
 
 ### 5. Launch the Web Application
 
@@ -322,33 +333,42 @@ Adaptive-RAG-Assistant-for-Software-Project-Documentation/
 ├── README.md                      # Comprehensive documentation & report
 ├── .gitignore                     # Excludes .venv, cache files, skills.md, progress.md
 ├── docs/
-│   └── PROJECT2_BANDIT_REPORT.md  # Detailed Project 2 research report
+│   ├── PROJECT2_BANDIT_V2_REPORT.md      # Primary Project 2 V2 technical report
+│   ├── PROJECT2_CORRECTED_FINAL_AUDIT.md # Independent V2 experiment integrity audit
+│   └── PROJECT2_BANDIT_REPORT.md         # Historical V1 Project 2 report (preserved)
 ├── src/
 │   ├── __init__.py
 │   ├── document_loader.py         # Multi-format parser with folder ignore rules
 │   ├── chunker.py                 # Overlapping sliding window chunking with header tags
 │   ├── retriever.py               # Pretrained all-MiniLM-L6-v2 semantic search (384d)
 │   ├── adaptive_retrieval.py      # Confidence calibration & dynamic Top-K (Project 1)
-│   ├── generator.py               # Grounded google/flan-t5-small generator
+│   ├── generator.py               # Grounded google/flan-t5-small generator (prompt-corrected)
 │   ├── baseline.py                # Non-Transformer TF-IDF baseline (zero-score handled)
-│   └── bandit.py                  # Contextual Bandit, Feature Extractor & Reward Engine (Project 2)
+│   ├── bandit_v2.py               # V2 LinUCB, Epsilon-Greedy & RAGRewardFunctionV2 (Project 2)
+│   └── bandit.py                  # Historical V1 Contextual Bandit & Reward Engine
 ├── evaluation/
-│   ├── dataset.json               # Historical V1 evaluation set
-│   ├── dev_v2.json                # Development calibration set (N=12)
-│   ├── train_bandit.json          # Project 2 training dataset (N=32)
-│   ├── held_out_v2.json           # Frozen held-out test set (N=20)
-│   ├── validate_gold_labels.py    # Ground truth validation script
-│   ├── evaluate.py                # Automated calibration & benchmarking script (V2)
-│   ├── train_bandit.py            # Offline bandit training script
-│   ├── evaluate_bandit.py         # Multi-seed experimental comparison benchmark
-│   └── results/                   # Generated metrics, plots, and CSV tables
+│   ├── v2/
+│   │   ├── train_v2.json          # V2 offline training dataset (N=40)
+│   │   ├── dev_v2.json            # V2 development calibration set (N=16)
+│   │   ├── held_out_v2.json       # Frozen V2 held-out test set (N=24)
+│   │   ├── validate_v2_labels.py  # V2 gold label & split-isolation validator
+│   │   ├── train_bandit_v2.py     # Offline V2 bandit training & dev tuning script
+│   │   └── evaluate_bandit_v2.py  # 3-seed V2 held-out benchmark vs Fixed Top-5
+│   ├── results/v2_corrected/      # Audited V2 metrics, CSV predictions & plots
+│   ├── evaluate.py                # Project 1 calibration & benchmarking script
+│   ├── train_bandit.py            # Historical V1 offline bandit training script
+│   └── evaluate_bandit.py         # Historical V1 multi-seed benchmark
 ├── tests/
 │   ├── test_pipeline.py           # Core pipeline unit tests, edge cases & integrity
 │   ├── test_retriever.py          # Semantic & baseline integration tests
-│   ├── test_bandit.py             # Contextual bandit unit & integration tests
-│   └── test_reward_hacking.py     # Reward-hacking audit suite (5 vulnerability checks)
+│   ├── test_bandit.py             # Historical V1 contextual bandit unit & integration tests
+│   ├── test_bandit_v2.py          # V2 reward, LinUCB & prompt-preservation tests
+│   ├── test_reward_hacking.py     # Reward-hacking audit suite (5 vulnerability checks)
+│   ├── test_kb_cleaner.py         # KB cleaning profile preservation tests
+│   └── test_stage11_integration.py# Stage 11 production ingestion & SE task tests
 └── sample_docs/
-    └── sample_project.md          # Full UniServe software architecture documentation
+    ├── v2/                        # CampusDesk Synthetic Benchmark v2.0 (6 docs, 20 chunks)
+    └── sample_project.md          # UniServe software architecture documentation
 ```
 
 ---
@@ -358,9 +378,9 @@ Adaptive-RAG-Assistant-for-Software-Project-Documentation/
 - [x] **1. Real Problem:** Real software documentation search & Q&A assistant for developers.
 - [x] **2. Pretrained Transformer:** `all-MiniLM-L6-v2` semantic embeddings + `flan-t5-small` local generator.
 - [x] **3. Simple Baseline:** TF-IDF keyword vectorizer with explicit zero-overlap handling + Fixed Top-5 Baseline.
-- [x] **4. Adaptive Decisions & Learner:** Contextual Bandit with $\epsilon$-greedy action selection across $K \in \{3, 5, 8\}$ and Abstention.
-- [x] **5. Calibrated Multi-Component Reward:** Explicitly balances correctness, grounding, entity recall, cost, and hallucination penalties.
-- [x] **6. Held-out Multi-Seed Evaluation:** 20 unseen questions evaluated across Seeds 42, 123, and 999 with mean and standard deviation.
-- [x] **7. Reward-Hacking Analysis:** 5 automated investigations proving the system cannot game rewards through cowardice or truncation.
-- [x] **8. Engineering Quality:** Clean modular codebase, requirements.txt, 21 passing tests via `pytest -v`, run from README.
+- [x] **4. Adaptive Decisions & Learners:** Contextual Bandits (`LinUCBBandit` and `EpsilonGreedyBandit`) selecting among $K \in \{3, 5, 8\}$ and Abstention ($K=0$).
+- [x] **5. Calibrated Multi-Component Reward:** `RAGRewardFunctionV2` balances answer quality, grounding, entity recall, depth cost, and hallucination/abstention penalties.
+- [x] **6. Held-out Multi-Seed Evaluation:** 24 frozen unseen questions (`held_out_v2.json`) evaluated across Seeds 42, 123, and 999 vs. Fixed Top-5 with mean and standard deviation.
+- [x] **7. Reward-Hacking Analysis:** Automated checks in `tests/test_bandit_v2.py` and `tests/test_reward_hacking.py` verifying zero-quality grounding, blanket abstention, unsupported answers, and chunk bloat safeguards.
+- [x] **8. Engineering Quality:** Clean modular codebase, `requirements.txt`, 37 passing tests via `pytest -v`, reproducible from README.
 - [x] **9. Team Contribution:** Every member listed with student ID and distinct project responsibilities.
